@@ -31,7 +31,7 @@
       <a class="top-guide" href="https://github.com/Coding-BR/nx809j-driver-lab-android/tree/main/mcp/Nx809jDeviceInstaller" data-i18n="mcp_source">CÓDIGO DO MCP</a>
       <a class="top-guide top-guide-secondary" href="https://github.com/Coding-BR/nx809j-driver-lab-android/blob/main/BUILD_FROM_SOURCE.md" data-i18n="build_source">GUIA BUILD</a>
       <a class="top-guide" href="https://github.com/Coding-BR/nx809j-userdebug-rom" data-i18n="rom_source">ROM USERDEBUG</a>
-      <span class="live-indicator"><i></i> <span data-i18n="hub_local">HUB LOCAL</span></span>
+      <span class="live-indicator"><i></i> <span>NX809J HUB</span></span>
     </div>
     <button class="menu-toggle" aria-label="Abrir menu" data-i18n-aria="menu_open" aria-expanded="false">☰</button>
   </header>
@@ -243,12 +243,12 @@
     <section class="join-banner motion-reveal" id="agent-interface">
       <div class="join-mark">MCP<br><span>NX</span></div>
       <div><div class="eyebrow" data-i18n="mcp_eyebrow">INTERFACE DE AGENTE</div><h2><span data-i18n="mcp_title1">CONSULTE PELA API.</span><br><em data-i18n="mcp_title2">REGISTRE PELO MCP.</em></h2></div>
-      <div class="agent-routes"><code>GET /v1/* · read only</code><code>tools: search_drivers · get_function_evidence · get_android_install_guide · register_evidence · submit_discovery</code><code>MCP: 2026-07-28 · legacy 2025-11-25</code><code>REST writes: <span data-i18n="mcp_disabled">desativados</span></code></div>
+      <div class="agent-routes"><code>GET /v1/* · read only</code><code>PUBLIC HUB · remote MCP writes disabled</code><code>REST writes: <span data-i18n="mcp_disabled">desativados</span></code><code>Local MCP source: GitHub · source-build workflow</code></div>
       <div class="join-serial">NX809J / AI READ VIEW / MCP EVENT SOURCE</div>
     </section>
   </main>
 
-  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">NX<span>809J</span><small>DRIVER LAB</small></span></a><span data-i18n="footer_description">PAINEL DE STATUS PARA AGENTES IA</span><a href="/mcp" data-i18n="footer_mcp">ENDPOINT MCP ↗</a><span>SNAPSHOT · <span id="footer-source">AGUARDANDO SNAPSHOT</span></span></footer>
+  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">NX<span>809J</span><small>DRIVER LAB</small></span></a><span data-i18n="footer_description">PAINEL DE STATUS PARA AGENTES IA</span><a href="https://github.com/Coding-BR/nx809j-driver-lab-android/tree/main/mcp/Nx809jDeviceInstaller" data-i18n="mcp_source">CÓDIGO DO MCP ↗</a><span>SNAPSHOT · <span id="footer-source">AGUARDANDO SNAPSHOT</span></span></footer>
 
   <dialog class="modal" id="driver-dialog"><button class="modal-close" data-close-dialog aria-label="Fechar">×</button><div id="driver-detail"></div></dialog>
   <div class="toast" id="toast" role="status"></div>
