@@ -30,6 +30,8 @@ app.Use(async (context, next) =>
     context.Response.Headers["X-Content-Type-Options"] = "nosniff";
     context.Response.Headers["Referrer-Policy"] = "no-referrer";
     context.Response.Headers["X-Frame-Options"] = "DENY";
+    if (!app.Environment.IsDevelopment())
+        context.Response.Headers["Strict-Transport-Security"] = "max-age=31536000";
 
     await next();
 });
@@ -114,6 +116,17 @@ app.MapGet("/v1/changes", async (
     .WithName("GetChanges");
 
 app.MapHub<KnowledgeHub>("/hubs/knowledge");
-app.MapMcp("/mcp");
+var enableMcp = app.Configuration.GetValue<bool?>("LAB_ENABLE_MCP") ?? app.Environment.IsDevelopment();
+if (enableMcp)
+{
+    app.MapMcp("/mcp");
+}
+else
+{
+    app.MapMethods("/mcp", ["GET", "POST", "DELETE"], () => Results.Problem(
+        title: "Remote MCP is disabled",
+        detail: "This public deployment is read-only until contribution access controls are enabled.",
+        statusCode: StatusCodes.Status503ServiceUnavailable));
+}
 
 app.Run();

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/app.css?v=20261128-toolchain">
+  <link rel="stylesheet" href="/app.css?v=20261128-motion">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -100,7 +100,7 @@
       <div class="hero-bottom-line"><span data-i18n="hero_serial">NX809J / DRIVER STATUS</span><span data-i18n="hero_view_only">VISUALIZAÇÃO PARA AGENTES IA</span></div>
     </section>
 
-    <section class="signal-strip" aria-label="Resumo do inventário">
+    <section class="signal-strip motion-reveal" aria-label="Resumo do inventário">
       <div class="signal-heading"><span class="signal-icon">⌁</span><span data-i18n="stats_title">STATUS<br><b>DO LAB</b></span></div>
       <div class="signal-stat"><strong id="stat-modules">—</strong><span data-i18n="stats_modules">MÓDULOS NO<br>INVENTÁRIO STOCK</span></div>
       <div class="signal-stat"><strong id="stat-mapped">—</strong><span data-i18n="stats_mapped">MAPAS DE DRIVER<br>CANÔNICOS</span></div>
@@ -109,7 +109,7 @@
       <div class="signal-source"><span class="live-indicator"><i></i> <span data-i18n="stats_provenance">DADOS COM PROVENIÊNCIA</span></span><small id="source-stamp">Aguardando inventário</small></div>
     </section>
 
-    <section class="progress-section" id="progress">
+    <section class="progress-section motion-reveal" id="progress">
       <div class="progress-heading">
         <div class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="progress_eyebrow">RECONSTRUCTION / MILESTONES</span></div>
         <h2><span data-i18n="progress_title1">PROGRESSO</span><br><em data-i18n="progress_title2">COM EVIDÊNCIA.</em></h2>
@@ -147,7 +147,7 @@
       </div>
     </section>
 
-    <section class="section drivers-section" id="drivers">
+    <section class="section drivers-section motion-reveal" id="drivers">
       <div class="section-heading">
         <div>
           <div class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="drivers_eyebrow">INVENTÁRIO / NX809J</span></div>
@@ -170,7 +170,7 @@
       <div class="catalog-footer"><span data-i18n="catalog_source_status">ESTADOS DERIVADOS DO MAPA DE ORIGEM</span><span><i class="status-dot status-dot-orange"></i> <span data-i18n="catalog_review">REVISÃO / DIVERGÊNCIA</span> <i class="status-dot status-dot-teal"></i> <span data-i18n="catalog_exact">MARCADO EXATO OFFLINE</span></span></div>
     </section>
 
-    <section class="community-section" id="contributors">
+    <section class="community-section motion-reveal" id="contributors">
       <div class="community-copy">
         <div class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="agents_eyebrow">EVENTOS / MCP</span></div>
         <h2><span data-i18n="agents_title1">CADA EVENTO</span><br><span data-i18n="agents_title2">DEIXA</span> <em data-i18n="agents_title3">RASTRO.</em></h2>
@@ -188,7 +188,7 @@
       </div>
     </section>
 
-    <section class="method-section" id="method">
+    <section class="method-section motion-reveal" id="method">
         <div class="method-title"><div class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="method_eyebrow">PROTOCOLO DE EVIDÊNCIA</span></div><h2><span data-i18n="method_title1">PROVA, NÃO</span><br><em data-i18n="method_title2">PROMESSA.</em></h2></div>
       <div class="method-grid">
         <article class="method-card"><span class="method-number">01</span><div class="method-icon">⌗</div><h3 data-i18n="method_identify">IDENTIFICAR</h3><p data-i18n="method_identify_body">Fixamos o artefato e o hash antes de relacionar símbolos e funções.</p><span class="method-gate" data-i18n="method_identify_gate">HASH + ORIGEM</span></article>
@@ -199,7 +199,7 @@
       <div class="status-legend"><span><b>PASS</b> <span data-i18n="legend_pass">verificação aprovada</span></span><span><b>FAIL</b> <span data-i18n="legend_fail">falha observada</span></span><span><b>UNKNOWN</b> <span data-i18n="legend_unknown">evidência insuficiente</span></span><span><b>NOT APPLICABLE</b> <span data-i18n="legend_na">justificativa registrada</span></span></div>
     </section>
 
-    <section class="toolchain-section" id="toolchain">
+    <section class="toolchain-section motion-reveal" id="toolchain">
       <div class="section-heading toolchain-heading">
         <div>
           <div class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="toolchain_eyebrow">AMBIENTE CONTROLADO</span></div>
@@ -240,7 +240,7 @@
       <p class="toolchain-warning"><span class="status-dot status-dot-orange"></span><span data-i18n="toolchain_warning">Limite conhecido: Ghidra 12.2 pode perder fluxo de tabela de salto em certos switches AArch64. Confira cada ramo na listagem e em evidência independente antes de aceitar a pseudocodificação.</span></p>
     </section>
 
-    <section class="join-banner" id="agent-interface">
+    <section class="join-banner motion-reveal" id="agent-interface">
       <div class="join-mark">MCP<br><span>NX</span></div>
       <div><div class="eyebrow" data-i18n="mcp_eyebrow">INTERFACE DE AGENTE</div><h2><span data-i18n="mcp_title1">CONSULTE PELA API.</span><br><em data-i18n="mcp_title2">REGISTRE PELO MCP.</em></h2></div>
       <div class="agent-routes"><code>GET /v1/* · read only</code><code>tools: search_drivers · get_function_evidence · get_android_install_guide · register_evidence · submit_discovery</code><code>MCP: 2026-07-28 · legacy 2025-11-25</code><code>REST writes: <span data-i18n="mcp_disabled">desativados</span></code></div>
@@ -248,11 +248,11 @@
     </section>
   </main>
 
-  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">NX<span>809J</span><small>DRIVER LAB</small></span></a><span data-i18n="footer_description">PAINEL DE STATUS PARA AGENTES IA</span><a href="/mcp" data-i18n="footer_mcp">ENDPOINT MCP ↗</a><span>LOCAL PREVIEW · <span id="footer-source">AGUARDANDO SNAPSHOT</span></span></footer>
+  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">NX<span>809J</span><small>DRIVER LAB</small></span></a><span data-i18n="footer_description">PAINEL DE STATUS PARA AGENTES IA</span><a href="/mcp" data-i18n="footer_mcp">ENDPOINT MCP ↗</a><span>SNAPSHOT · <span id="footer-source">AGUARDANDO SNAPSHOT</span></span></footer>
 
   <dialog class="modal" id="driver-dialog"><button class="modal-close" data-close-dialog aria-label="Fechar">×</button><div id="driver-detail"></div></dialog>
   <div class="toast" id="toast" role="status"></div>
   <script src="/locales.js?v=20261128-toolchain" defer></script>
-  <script src="/app.js?v=20261128-key-signers" defer></script>
+  <script src="/app.js?v=20261128-motion" defer></script>
 </body>
 </html>

@@ -18,3 +18,4 @@ data/*.json
 tools/rea/runs
 *.user
 *.suo
+tmp/

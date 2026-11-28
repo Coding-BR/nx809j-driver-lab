@@ -1,0 +1,69 @@
+name: nx809j-redmagic
+
+services:
+  db:
+    image: postgres:18.1-alpine@sha256:aa6eb304ddb6dd26df23d05db4e5cb05af8951cda3e0dc57731b771e0ef4ab29
+    environment:
+      POSTGRES_DB: nx809jlab
+      POSTGRES_USER: labapp
+      POSTGRES_PASSWORD: ${LAB_DB_PASSWORD:?Create a server-only .env with LAB_DB_PASSWORD}
+    volumes:
+      - nx809j-redmagic-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labapp -d nx809jlab"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks:
+      - data
+
+  hub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      LAB_ENABLE_MCP: "false"
+      ConnectionStrings__Lab: Host=db;Port=5432;Database=nx809jlab;Username=labapp;Password=${LAB_DB_PASSWORD:?Create a server-only .env with LAB_DB_PASSWORD}
+      LAB_IMPORT_FILE: /app/data/legacy-import.json
+      LAB_EVIDENCE_ROOT: /var/lib/nx809j/evidence
+    volumes:
+      - ./data:/app/data:ro
+      - nx809j-redmagic-evidence:/var/lib/nx809j/evidence
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - data
+      - coolify
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: coolify
+      traefik.http.routers.nx809j-redmagic.rule: Host(`redmagic.idealcreative.com.br`)
+      traefik.http.routers.nx809j-redmagic.entrypoints: https
+      traefik.http.routers.nx809j-redmagic.tls: "true"
+      traefik.http.routers.nx809j-redmagic.tls.certresolver: letsencrypt
+      traefik.http.routers.nx809j-redmagic.service: nx809j-redmagic
+      traefik.http.routers.nx809j-redmagic-http.rule: Host(`redmagic.idealcreative.com.br`)
+      traefik.http.routers.nx809j-redmagic-http.entrypoints: http
+      traefik.http.routers.nx809j-redmagic-http.middlewares: nx809j-redmagic-https
+      traefik.http.routers.nx809j-redmagic-http.service: nx809j-redmagic
+      traefik.http.middlewares.nx809j-redmagic-https.redirectscheme.scheme: https
+      traefik.http.services.nx809j-redmagic.loadbalancer.server.port: "8080"
+
+volumes:
+  nx809j-redmagic-postgres:
+    name: nx809j-redmagic-postgres
+  nx809j-redmagic-evidence:
+    name: nx809j-redmagic-evidence
+
+networks:
+  data:
+    name: nx809j-redmagic-data
+    internal: true
+  coolify:
+    name: coolify
+    external: true

@@ -287,7 +287,27 @@ async function refreshCommunity() {
   renderActivity(activity);
 }
 
+function initializeScrollMotion() {
+  const targets = [...document.querySelectorAll(".motion-reveal")];
+  if (!targets.length) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    targets.forEach(target => target.classList.add("is-visible"));
+    return;
+  }
+  document.documentElement.classList.add("motion-ready");
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
+  targets.forEach(target => observer.observe(target));
+}
+
 async function start() {
+  initializeScrollMotion();
   wireInteractions();
   try {
     const [overview] = await Promise.all([request("/v1/overview"), loadCatalog()]);
