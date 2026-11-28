@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+data/*.json
+!data/.gitkeep
+**/bin/
+**/obj/
+__pycache__/
+*.py[cod]
+.vs/
+.idea/
+*.user
+*.suo
+tmp/

@@ -1,0 +1,9 @@
+.git
+.env
+.venv
+**/bin
+**/obj
+data/*.json
+tmp
+*.user
+*.suo

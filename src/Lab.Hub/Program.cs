@@ -1,0 +1,125 @@
+using System.Security.Claims;
+using Lab.Core;
+using Lab.Hub;
+using Lab.Persistence;
+using Microsoft.AspNetCore.SignalR;
+using ModelContextProtocol.AspNetCore;
+using Npgsql;
+
+var builder = WebApplication.CreateBuilder(args);
+
+var connectionString = builder.Configuration.GetConnectionString("Lab");
+if (string.IsNullOrWhiteSpace(connectionString))
+    throw new InvalidOperationException("ConnectionStrings:Lab precisa apontar para PostgreSQL.");
+
+builder.Services.AddSingleton(NpgsqlDataSource.Create(connectionString));
+builder.Services.AddSingleton<LabDatabase>();
+builder.Services.AddSignalR();
+builder.Services
+    .AddMcpServer()
+    .WithHttpTransport(options => options.SessionMode = HttpServerSessionMode.Stateless)
+    .WithTools<DriverTools>();
+
+var app = builder.Build();
+
+app.Use(async (context, next) =>
+{
+    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    context.Response.Headers["Referrer-Policy"] = "no-referrer";
+    context.Response.Headers["X-Frame-Options"] = "DENY";
+
+    // This identity shim exists only for the loopback development preview.
+    // A hosted deployment stays anonymous for writes until OIDC is configured.
+    if (app.Environment.IsDevelopment())
+    {
+        var claims = new[]
+        {
+            new Claim(ClaimTypes.NameIdentifier, "local:ai-agent"),
+            new Claim(ClaimTypes.Name, "Agente IA local"),
+            new Claim(ClaimTypes.Role, "agent")
+        };
+        context.User = new ClaimsPrincipal(new ClaimsIdentity(claims, "local-development"));
+    }
+
+    await next();
+});
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+var database = app.Services.GetRequiredService<LabDatabase>();
+await database.InitializeAsync();
+await database.ImportLegacyAsync(builder.Configuration["LAB_IMPORT_FILE"]);
+
+app.MapGet("/healthz", async (LabDatabase db, CancellationToken ct) =>
+{
+    var overview = await db.GetOverviewAsync(ct);
+    return Results.Ok(new { status = "ok", snapshot = overview.SnapshotId, imported = overview.InventoryModuleCount > 0 });
+});
+
+app.MapGet("/v1/overview", async (LabDatabase db, CancellationToken ct) => Results.Ok(await db.GetOverviewAsync(ct)))
+    .WithName("GetProjectStatus");
+
+app.MapGet("/v1/snapshot", async (Guid? snapshotId, LabDatabase db, CancellationToken ct) =>
+{
+    var snapshot = await db.GetSnapshotAsync(snapshotId, ct);
+    return snapshot is null ? Results.NotFound(new { code = "NOT_FOUND", snapshotId }) : Results.Ok(snapshot);
+}).WithName("GetSnapshot");
+
+app.MapGet("/v1/drivers", async (
+    string? query, string? state, string? category, int? limit, int? offset,
+    LabDatabase db, CancellationToken ct) => Results.Ok(await db.GetDriversAsync(
+        query, state, category, limit ?? 50, offset ?? 0, ct)))
+    .WithName("SearchDrivers");
+
+app.MapGet("/v1/drivers/{moduleName}", async (string moduleName, LabDatabase db, CancellationToken ct) =>
+{
+    var driver = await db.GetDriverAsync(moduleName, ct);
+    return driver is null ? Results.NotFound(new { code = "NOT_FOUND", moduleName }) : Results.Ok(driver);
+}).WithName("GetDriverStatus");
+
+app.MapGet("/v1/drivers/{moduleName}/functions", async (
+    string moduleName, string? query, string? status, int? limit, int? offset, LabDatabase db, CancellationToken ct) =>
+{
+    if (await db.GetDriverAsync(moduleName, ct) is null)
+        return Results.NotFound(new { code = "NOT_FOUND", moduleName });
+    return Results.Ok(await db.GetFunctionsAsync(moduleName, query, status, limit ?? 100, offset ?? 0, ct));
+}).WithName("SearchFunctions");
+
+app.MapGet("/v1/drivers/{moduleName}/functions/{functionKey}/evidence", async (
+    string moduleName, string functionKey, LabDatabase db, CancellationToken ct) =>
+{
+    var evidence = await db.GetFunctionEvidenceAsync(moduleName, functionKey, ct);
+    return evidence is null ? Results.NotFound(new { code = "NOT_FOUND", moduleName, functionKey }) : Results.Ok(evidence);
+}).WithName("GetFunctionEvidence");
+
+app.MapGet("/v1/drivers/{moduleName}/dependencies", async (
+    string moduleName, LabDatabase db, CancellationToken ct) =>
+{
+    var dependencies = await db.GetDependenciesAsync(moduleName, ct);
+    return dependencies is null ? Results.NotFound(new { code = "NOT_FOUND", moduleName }) : Results.Ok(dependencies);
+}).WithName("GetDependencies");
+
+app.MapGet("/v1/evidence/{evidenceId:guid}", async (Guid evidenceId, LabDatabase db, CancellationToken ct) =>
+{
+    var evidence = await db.GetEvidenceAsync(evidenceId, ct);
+    return evidence is null ? Results.NotFound(new { code = "NOT_FOUND", evidenceId }) : Results.Ok(evidence);
+}).WithName("GetEvidence");
+
+app.MapGet("/v1/contributors", async (int? limit, LabDatabase db, CancellationToken ct) =>
+    Results.Ok(await db.GetContributorsAsync(limit ?? 25, ct))).WithName("GetContributors");
+
+app.MapGet("/v1/activity", async (
+    string? moduleName, string? author, int? limit, LabDatabase db, CancellationToken ct) =>
+    Results.Ok(await db.GetContributionsAsync(moduleName, author, limit ?? 25, ct)))
+    .WithName("GetActivity");
+
+app.MapGet("/v1/changes", async (
+    long? after, int? limit, LabDatabase db, CancellationToken ct) =>
+    Results.Ok(await db.GetChangesAsync(after ?? 0, limit ?? 50, ct)))
+    .WithName("GetChanges");
+
+app.MapHub<KnowledgeHub>("/hubs/knowledge");
+app.MapMcp("/mcp");
+
+app.Run();

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nx809j-driver-lab.local/contracts/discovery.v1.schema.json",
+  "title": "NX809J DATA-001 discovery.v1",
+  "description": "Envelope de descoberta do Manual NX809J Driver Lab 3.0. O Hub também aplica limites de 64 KiB por envelope, 8 KiB para value e profundidade JSON máxima 8.",
+  "type": "object",
+  "additionalProperties": false,
+  "x-maxBytes": 65536,
+  "required": [
+    "schema_version",
+    "event_id",
+    "project_id",
+    "artifact_sha256",
+    "subject",
+    "kind",
+    "predicate",
+    "value",
+    "claim",
+    "evidence_refs",
+    "tool",
+    "run_id"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "event_id": { "type": "string", "format": "uuid" },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "const": "00000000-0000-0000-0000-000000000809"
+    },
+    "artifact_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "const": "function" },
+        "id": { "type": "string", "format": "uuid" }
+      }
+    },
+    "kind": {
+      "enum": ["hypothesis", "static_observation", "test_result", "candidate_ref", "correction"]
+    },
+    "predicate": {
+      "enum": [
+        "behavior_observed",
+        "calls_function",
+        "depends_on",
+        "function_identity",
+        "reads_state",
+        "returns_value",
+        "writes_state"
+      ]
+    },
+    "value": {
+      "description": "Qualquer valor JSON, até 8 KiB e profundidade máxima 8."
+    },
+    "claim": { "type": "string", "minLength": 1, "maxLength": 4096 },
+    "evidence_refs": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": { "type": "string", "format": "uuid" }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 80 }
+      }
+    },
+    "run_id": { "type": "string", "format": "uuid" },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "supersedes": { "type": ["string", "null"], "format": "uuid" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": { "enum": ["static_observation", "test_result", "candidate_ref", "correction"] }
+        },
+        "required": ["kind"]
+      },
+      "then": { "properties": { "evidence_refs": { "minItems": 1 } } }
+    }
+  ]
+}

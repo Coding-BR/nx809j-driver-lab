@@ -1,0 +1,139 @@
+# NX809J Driver Lab
+
+Painel local de leitura para agentes de IA e backend MCP durável para inventário, mapas de função, evidências e eventos do REDMAGIC 11 Pro+ (NX809J). A direção visual usa cartões de status inspirados no PortWatch VI; os dados e o conteúdo visual são próprios do laboratório.
+
+## O que esta primeira versão faz
+
+- Vincula o inventário ao alvo oficial Linux 6.12.23. A proveniência inclui o Makefile/configuração AArch64, o overlay qwjujube identificado como NX809J e as fontes/regras de build dos drivers de toque Qualcomm.
+- Lê o manifesto de 335 módulos `.ko` e os 24 mapas canônicos de reconstrução do repositório legado.
+- Importa nomes, hashes e metadados de mapas. Não copia módulos stock, firmware ou blobs de evidência para o aplicativo.
+- Registra snapshots imutáveis e aponta quando a árvore de origem está suja ou precisa de reconciliação.
+- Mostra estados por driver e por função sem transformar um mapa completo, um build ou uma marca `OFFLINE_EXACT` em equivalência do driver inteiro.
+- Persiste evidências e descobertas enviadas por agentes via MCP em PostgreSQL. Descobertas usam o envelope DATA-001 do Manual 3.0, UUID estável de função e referências a evidências registradas; ficam `pending_review`, sem promoção automática.
+- Mantém IDs de descoberta, revisões imutáveis, referências de evidência, autoria por evento, supersessões e requisições idempotentes em tabelas separadas. Contribuições repetidas preservam cada `event_id` e reutilizam a revisão com o mesmo hash canônico; o nível fica 0 até uma decisão auditada.
+- Publica REST somente para leitura e ferramentas MCP de busca e registro no mesmo Hub.
+- Detecta automaticamente o idioma preferido do navegador: português do Brasil, inglês, espanhol, russo, chinês simplificado, japonês, alemão, francês e coreano. Inglês é o fallback.
+
+O painel começa sem eventos MCP no banco novo e não inventa identidades. A página não possui formulário, não aceita mensagens humanas e não faz chamadas de escrita. `register_evidence` e `submit_discovery` são as ferramentas MCP de escrita; a página continua somente para consulta.
+
+## Iniciar localmente no Windows
+
+Os caminhos padrão apontam para redmagic kernel/drivers/zte-kernel-nx809j-drivers e para redmagic kernel/NX809J_Android16_kernel(6.12.23), ao lado deste projeto. Os dois podem ser substituídos pelos parâmetros -LegacyRepoPath e -KernelRootPath.
+
+Requisitos: Docker Desktop com Compose, Git e Python 3. O script assume que o repositório legado está em `drivers\zte-kernel-nx809j-drivers` e o alvo oficial ao lado deste projeto; outros caminhos podem ser informados explicitamente.
+
+```powershell
+cd "C:\Users\adria\Desktop\redmagic kernel\nx809j-driver-lab"
+.\scripts\start-local.ps1 -OpenBrowser
+```
+
+O script lê o repositório legado sem alterá-lo, grava um snapshot de metadados ignorado pelo Git em `data\legacy-import.json`, cria uma senha aleatória local em `.env` se necessário, sobe PostgreSQL e Hub no Docker e aguarda `/healthz`.
+
+O painel fica em `http://127.0.0.1:5187`. O servidor PostgreSQL não publica uma porta no host. O Hub é vinculado somente a `127.0.0.1`. `docker compose down` mantém o volume; `docker compose down --volumes` apaga os dados locais.
+
+## API e MCP
+
+O banco PostgreSQL é a fonte durável. As ferramentas MCP chamam os mesmos serviços usados pela REST, em vez de ler um JSON estático. O servidor usa o SDK C# oficial e Streamable HTTP em `/mcp`.
+
+Rotas principais:
+
+- `GET /v1/overview`
+- `GET /v1/snapshot?snapshotId=`
+- `GET /v1/drivers?query=&state=&category=&limit=&offset=`
+- `GET /v1/drivers/{moduleName}`
+- `GET /v1/drivers/{moduleName}/functions?query=&status=&limit=&offset=`
+- `GET /v1/drivers/{moduleName}/functions/{functionKey}/evidence`
+- `GET /v1/drivers/{moduleName}/dependencies`
+- `GET /v1/evidence/{evidenceId}`
+- `GET /v1/contributors` e `GET /v1/activity`
+- `GET /v1/changes?after=`
+- SignalR: `/hubs/knowledge`
+- MCP: `/mcp`
+
+As rotas REST são somente de leitura. Não existe endpoint REST de escrita nem formulário web.
+
+Tools MCP:
+
+- `get_project_status`
+- `get_snapshot`
+- `search_drivers`
+- `get_driver_status`
+- `search_functions`
+- `get_function_evidence`
+- `get_dependencies`
+- `search_contributions`
+- `get_changes`
+- `get_evidence`
+- `register_evidence` (escrita)
+- `submit_discovery`
+
+Antes de registrar uma descoberta, consulte `get_function_evidence` para obter o `subject.id` estável e `get_driver_status` para escolher um `artifact_sha256` do módulo. Registre primeiro os metadados de cada evidência com `register_evidence`; essa ferramenta recebe o objeto evidence.v1 dentro da propriedade `evidence`. `submit_discovery` recebe o envelope abaixo dentro da propriedade `discovery`. O Hub valida que as referências pertencem ao mesmo projeto e ao mesmo artefato.
+
+Exemplo ilustrativo para `submit_discovery`, compatível com `contracts/discovery.v1.schema.json`:
+
+```json
+{
+  "schema_version": 1,
+  "project_id": "00000000-0000-0000-0000-000000000809",
+  "event_id": "a912fd44-cc9f-437d-b13b-8cc9d888cc61",
+  "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "subject": {
+    "kind": "function",
+    "id": "00000000-0000-0000-0000-000000000001"
+  },
+  "kind": "static_observation",
+  "predicate": "writes_state",
+  "value": {
+    "target": "device_state",
+    "operation": "write"
+  },
+  "claim": "Observação específica ligada à função e ao artefato fixado.",
+  "evidence_refs": ["d3d9e35d-e61b-4ef7-89e9-b984bc7cf222"],
+  "tool": {
+    "name": "host-harness",
+    "version": "versão fixada"
+  },
+  "run_id": "96aa9120-a9f0-47e3-b9da-462b17811ab6",
+  "observed_at": "2026-11-28T12:00:00Z",
+  "supersedes": null
+}
+```
+
+O exemplo usa UUIDs e SHA fictícios: substitua pelos valores retornados pelas consultas MCP e pela evidência realmente registrada. `contracts/evidence.v1.schema.json` descreve os metadados registrados. O Hub não recebe nem verifica o conteúdo binário do `object_key`.
+
+O nome do agente vem do contexto do servidor, nunca dos argumentos da ferramenta. Na prévia `Development`, o servidor atribui registros ao agente fixo `Agente IA local`; a página web não pode escolher nem enviar essa identidade. Fora de `Development`, a escrita exige uma identidade autenticada.
+
+O MCP usa Streamable HTTP em modo sem sessão. Clientes modernos iniciam com `server/discover` e declaram `io.modelcontextprotocol/protocolVersion`, `io.modelcontextprotocol/clientInfo` e `io.modelcontextprotocol/clientCapabilities` em `params._meta`. Cada chamada HTTP inclui `MCP-Protocol-Version` e `Mcp-Method`; `tools/call` também exige `Mcp-Name` com o nome da ferramenta. O SDK mantém compatibilidade com o handshake legado `2025-11-25`. A interface web não chama ferramentas MCP de escrita.
+
+O registro de predicados versionado está em `contracts/predicates.v1.json`. `get_dependencies` retorna `NOT_CAPTURED` para os mapas legados que não incluem relações de dependência; o Hub não as deduz.
+
+As migrations `001`–`004` implementam o núcleo de inventário, sujeito por função, evidência, descoberta, revisão, proveniência, registros de decisão e conflito, supersessão e feed transacional. O histórico é append-only no banco. O `event_id` é idempotente via `ingest_requests`; conteúdo diferente com o mesmo ID conflita. A revisão e as referências são gravadas na mesma transação que a contribuição e o evento sequencial do projeto. Revisões ficam pendentes com nível 0 até existir fluxo de decisão auditada; decisões e conflitos ainda não têm workflows MCP de produção.
+
+## Importação do repositório legado
+
+`tools/import_legacy.py`:
+
+1. Confere que o manifesto lista 335 módulos `.ko`; ignora entradas auxiliares do manifesto.
+2. Lê apenas `kernel_development/drivers/reconstructed/*/reconstruction_map.json` e os hashes do inventário.
+3. Registra o commit, estado sujo da árvore, hashes do manifesto e dos mapas, além da contagem de funções.
+4. Lê a versão do kernel em kernel_platform/common/Makefile e fixa um hash do conjunto curado de configuração AArch64, overlay NX809J qwjujube e fontes/regras de build de vendor/qcom/opensource/touch-drivers.
+5. Mantém estados antigos e desvios explícitos; não promove candidatos nem conclui validação física.
+6. Produz uma importação idempotente com UUID derivado do commit e dos hashes de entrada.
+
+A árvore de mapas consultada está com alterações e o branch está atrás do remoto. O snapshot segue marcado UNRECONCILED_LOCAL_WORKTREE. A pasta do kernel fornecida não contém metadados Git próprios; por isso o painel marca SOURCE_BUNDLE_NO_GIT_METADATA e exibe a versão Linux 6.12.23, a pasta-alvo e o hash do conjunto curado. Esse hash documenta os arquivos selecionados, não o conteúdo integral da árvore.
+
+O inventário e os mapas por função continuam provenientes do repositório legado. A árvore oficial é registrada como alvo de build; ainda não há correspondência completa entre cada módulo dos mapas antigos e as fontes/regras de build dessa árvore. O painel não interpreta a ausência de um nome literal como ausência do driver nem afirma integração oficial sem evidência.
+
+## Estrutura
+
+- `src/Lab.Core`: contratos e regras de domínio.
+- `src/Lab.Persistence`: PostgreSQL, importação versionada e feed transacional.
+- `src/Lab.Hub`: REST, MCP, SignalR e interface web.
+- `infra/migrations`: SQL numerado.
+- `contracts`: schemas versionados de descoberta e evidência, além do registro de predicados.
+- `tools`: importador somente de metadados.
+- `scripts`: inicialização local.
+
+## Limites desta entrega
+
+Esta é uma prévia local do Hub. Identidade remota de agentes, aprovação por revisor, armazenamento privado de evidências, worker, Android e integração automática com GitHub ainda não estão ligados. O sistema não executa shell, não compila drivers e não aciona o smartphone. Para teste físico futuro, use o protocolo controlado do manual e uma aprovação explícita separada. A licença do projeto ainda precisa ser escolhida; o repositório GitHub é mantido privado até essa decisão.

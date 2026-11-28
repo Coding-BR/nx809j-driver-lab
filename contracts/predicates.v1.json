@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "project_id": "00000000-0000-0000-0000-000000000809",
+  "predicates": [
+    {
+      "id": "behavior_observed",
+      "description": "Comportamento observado em um artefato ou execução identificados."
+    },
+    {
+      "id": "calls_function",
+      "description": "Relação de chamada observada entre funções."
+    },
+    {
+      "id": "depends_on",
+      "description": "Dependência explicitamente sustentada por evidência."
+    },
+    {
+      "id": "function_identity",
+      "description": "Identidade ou correspondência de função analisada."
+    },
+    {
+      "id": "reads_state",
+      "description": "Leitura de estado identificada na implementação."
+    },
+    {
+      "id": "returns_value",
+      "description": "Valor de retorno observado ou inferido com evidência."
+    },
+    {
+      "id": "writes_state",
+      "description": "Escrita de estado identificada na implementação."
+    }
+  ]
+}

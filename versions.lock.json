@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "dotnet_sdk": {
+    "version": "10.0.404",
+    "image": "mcr.microsoft.com/dotnet/sdk:10.0.404",
+    "manifest_list_sha256": "8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d"
+  },
+  "aspnet_runtime": {
+    "version": "10.0.4",
+    "image": "mcr.microsoft.com/dotnet/aspnet:10.0.4",
+    "manifest_list_sha256": "8b75cdf59a5068d9adfd8a6d202cc7671b2dc8f5f46c51e3b88a0a632e8fad1f"
+  },
+  "postgres": {
+    "version": "18.1-alpine3.23",
+    "image": "postgres:18.1-alpine",
+    "manifest_list_sha256": "aa6eb304ddb6dd26df23d05db4e5cb05af8951cda3e0dc57731b771e0ef4ab29"
+  },
+  "nuget": {
+    "ModelContextProtocol.AspNetCore": "2.4.0",
+    "Npgsql": "10.0.4"
+  }
+}

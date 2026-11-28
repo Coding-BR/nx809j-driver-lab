@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nx809j-driver-lab.local/contracts/evidence.v1.schema.json",
+  "title": "NX809J DATA-001 evidence.v1 metadata",
+  "description": "Metadados somente. O Hub guarda hashes e localizador relativo; o binário fica fora do serviço.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "artifact_sha256",
+    "sha256",
+    "object_key",
+    "tool",
+    "run_id"
+  ],
+  "properties": {
+    "evidence_id": { "type": "string", "format": "uuid" },
+    "artifact_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "object_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Localizador relativo sem segmentos . ou ..; sua existência e conteúdo não são verificados pelo Hub."
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 80 }
+      }
+    },
+    "run_id": { "type": "string", "format": "uuid" },
+    "observed_at": { "type": "string", "format": "date-time" }
+  }
+}
