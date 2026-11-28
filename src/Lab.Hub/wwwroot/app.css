@@ -45,6 +45,8 @@ button { color: inherit; }
 .button-primary:hover { background: var(--orange-hot); }
 .button-outline { border: 1px solid rgba(241, 123, 86, .55); color: var(--orange-hot); background: transparent; }
 .button-outline:hover { background: rgba(241, 123, 86, .1); border-color: var(--orange); }
+.button-paypal { border-color: rgba(255, 209, 102, .6); color: #ffda83; }
+.button-paypal:hover { background: rgba(255, 209, 102, .1); border-color: #ffda83; }
 .button-small { min-height: 38px; padding: 0 13px; gap: 8px; font-size: 9px; }
 .button-text { min-height: 45px; color: var(--ink); padding-left: 4px; background: transparent; border-bottom: 1px solid var(--line); }
 .button-text:hover { color: var(--orange-hot); }
