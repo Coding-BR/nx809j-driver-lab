@@ -5,6 +5,15 @@ data/*.json
 !data/.gitkeep
 **/bin/
 **/obj/
+**/node_modules/
+android/.gradle/
+android/local.properties
+android/app/build/
+/android/
+/mcp/Nx809jDeviceInstaller/
+/release-manifest.json
+/scripts/install-driver-lab.ps1
+tools/rea/runs/
 __pycache__/
 *.py[cod]
 .vs/

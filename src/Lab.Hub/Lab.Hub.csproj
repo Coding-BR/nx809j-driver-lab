@@ -4,6 +4,7 @@
     <ProjectReference Include="..\Lab.Core\Lab.Core.csproj" />
     <ProjectReference Include="..\Lab.Persistence\Lab.Persistence.csproj" />
     <PackageReference Include="ModelContextProtocol.AspNetCore" />
+    <Content Include="..\..\tools\toolchain.lock.json" Link="wwwroot\toolchain.lock.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <PropertyGroup>

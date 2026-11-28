@@ -1,0 +1,34 @@
+services:
+  rea:
+    build:
+      context: ../..
+      dockerfile: tools/rea/Dockerfile
+    image: nx809j-rea:6.10.1-ghidra-12.2
+    environment:
+      JAVA_HOME: /opt/jdk
+      GHIDRA_INSTALL_DIR: /opt/ghidra
+      NX809J_KERNEL_ROOT: /workspace/kernel
+      NX809J_REFERENCE_ROOT: /workspace/reference
+    volumes:
+      - type: bind
+        source: ${NX809J_KERNEL_ROOT:?Set NX809J_KERNEL_ROOT to the official Linux 6.12.23 tree}
+        target: /workspace/kernel
+        read_only: true
+      - type: bind
+        source: ${NX809J_LEGACY_ROOT:?Set NX809J_LEGACY_ROOT to the read-only legacy evidence repository}
+        target: /workspace/reference
+        read_only: true
+      - type: bind
+        source: ./runs
+        target: /workspace/runs
+    working_dir: /workspace/runs
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=2g
+      - /home/node:rw,nosuid,nodev,size=256m,uid=1000,gid=1000,mode=700
+    cap_drop:
+      - ALL
+    network_mode: none
+    security_opt:
+      - no-new-privileges:true
+    init: true

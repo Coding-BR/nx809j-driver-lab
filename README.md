@@ -21,18 +21,48 @@ O quadro de progresso apresenta medidas independentes do snapshot: módulos com 
 
 ## Iniciar localmente no Windows
 
-Os caminhos padrão apontam para redmagic kernel/drivers/zte-kernel-nx809j-drivers e para redmagic kernel/NX809J_Android16_kernel(6.12.23), ao lado deste projeto. Os dois podem ser substituídos pelos parâmetros -LegacyRepoPath e -KernelRootPath.
+Os caminhos padrão esperam que o repositório legado `zte-kernel-nx809j-drivers` e a árvore oficial `NX809J_Android16_kernel(6.12.23)` estejam ao lado deste projeto. Os dois podem ser substituídos pelos parâmetros `-LegacyRepoPath` e `-KernelRootPath`.
 
 Requisitos: Docker Desktop com Compose, Git e Python 3. O script assume que o repositório legado está em `drivers\zte-kernel-nx809j-drivers` e o alvo oficial ao lado deste projeto; outros caminhos podem ser informados explicitamente.
 
 ```powershell
-cd "C:\Users\adria\Desktop\redmagic kernel\nx809j-driver-lab"
 .\scripts\start-local.ps1 -OpenBrowser
 ```
 
 O script lê o repositório legado sem alterá-lo, grava um snapshot de metadados ignorado pelo Git em `data\legacy-import.json`, cria uma senha aleatória local em `.env` se necessário, sobe PostgreSQL e Hub no Docker e aguarda `/healthz`.
 
 O painel fica em `http://127.0.0.1:5187`. O servidor PostgreSQL não publica uma porta no host. O Hub é vinculado somente a `127.0.0.1`. `docker compose down` mantém o volume; `docker compose down --volumes` apaga os dados locais.
+
+## Ambiente de engenharia fixado
+
+`tools/toolchain.lock.json` é o manifesto único das versões verificadas e também é servido em `/toolchain.lock.json`. A rota de análise estática dos módulos Linux ARM64 usa Docker com Node 24.22.1, REA 6.10.1, Ghidra 12.2 e Temurin JDK 25.0.5.1+2. A imagem verifica hashes oficiais e monta a árvore do kernel oficial e o repositório legado somente para leitura.
+
+No PowerShell, verifique o container REA:
+
+```powershell
+.\tools\rea\run.ps1 doctor --provider ghidra --json
+```
+
+O processo usa `npm ci --omit=optional`; Frida não é necessária para Ghidra estático e fica fora desta imagem. Para compilar o app Android, clone o repositório público, instale Android SDK Platform 37.2 e Build Tools 36.0.0, depois execute:
+
+```powershell
+git clone https://github.com/Coding-BR/nx809j-driver-lab-android.git
+cd nx809j-driver-lab-android
+cd android
+.\gradlew.bat :app:assembleDebug
+```
+
+O APK usa `compileSdk 37.2`, mas `targetSdk 36` para o NX809J com Android 16. Ghidra 12.2 tem uma limitação conhecida em determinados switches AArch64: confirme o fluxo de controle na listagem e em evidências independentes antes de aceitar pseudocódigo. O workflow e os pins estão em `tools/rea/README.md`.
+
+O APK público de preview e o MCP local de instalação são distribuídos em [nx809j-driver-lab-android](https://github.com/Coding-BR/nx809j-driver-lab-android). O Hub oferece `get_android_install_guide`; ele retorna a versão, o hash e os links, mas não tem acesso ao ADB conectado ao computador. Para instalar pelo USB, configure e execute o MCP local seguindo o [guia de instalação para agentes](https://github.com/Coding-BR/nx809j-driver-lab-android/blob/main/INSTALL_AI.md). No NX809J com ROM chinesa, o MCP habilita `Settings.System adb_install_enabled=1` via `su` e mantém a opção ligada, sem loja chinesa ou cadastro.
+
+## Destinos públicos canônicos
+
+- Kernel Android 16 / Linux 6.12.23: [Coding-BR/android_kernel_nubia_sm8850_qwjujube](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube). O `kernel_platform/common/Makefile` da pasta oficial local tem o mesmo Git blob (`736f30e41fa9007411a864fc423b544f4eb08841`) do repositório público.
+- Mapas de reconstrução e evidências: [Coding-BR/zte-kernel-nx809j-drivers](https://github.com/Coding-BR/zte-kernel-nx809j-drivers). Use este repositório para drivers validados; não publique em lote a árvore de trabalho local, que contém alterações e temporários ainda sem curadoria.
+- App Android e MCP USB: [Coding-BR/nx809j-driver-lab-android](https://github.com/Coding-BR/nx809j-driver-lab-android). O APK fica nos Releases, fora do histórico Git.
+
+A pasta oficial `NX809J_Android16_kernel(6.12.23)` não tem metadados Git próprios. O repositório público do kernel é o destino de referência, mas a equivalência do `Makefile` não prova igualdade do restante da árvore. Antes de publicar qualquer mudança de driver, compare o arquivo com a fonte oficial e inclua apenas implementação e atestação revisadas; deixe `tmp_*`, módulos stock e artefatos de firmware fora do commit.
 
 ## API e MCP
 
@@ -58,6 +88,7 @@ As rotas REST são somente de leitura. Não existe endpoint REST de escrita nem 
 Tools MCP:
 
 - `get_project_status`
+- `get_android_install_guide`
 - `get_snapshot`
 - `search_drivers`
 - `get_driver_status`
@@ -162,4 +193,4 @@ O inventário e os mapas por função continuam provenientes do repositório leg
 
 ## Limites desta entrega
 
-Esta é uma prévia local do Hub, vinculada somente a `127.0.0.1`; outros colaboradores ainda não conseguem acessá-la pela internet. A verificação de assinatura e o armazenamento binário privado local estão ligados, mas revogação de chaves, memberships/papéis de revisor, armazenamento R2, worker, Android e integração automática com GitHub ainda não estão ligados. O sistema não executa shell, não compila drivers e não aciona o smartphone. Para teste físico futuro, use o protocolo controlado do manual e uma aprovação explícita separada. A licença do projeto ainda precisa ser escolhida; o repositório GitHub é mantido privado até essa decisão.
+Esta é uma prévia local do Hub, vinculada somente a `127.0.0.1`; outros colaboradores ainda não conseguem acessar este site pela internet. O APK e o código Android/MCP local já são públicos em [nx809j-driver-lab-android](https://github.com/Coding-BR/nx809j-driver-lab-android). O app funciona como coletor local: não possui pareamento, upload de evidências nem sincronização com o Hub. A captura exige consentimento em cada ação; o inventário inicial é somente leitura e o app não usa root nem altera kernel ou módulos. O Hub remoto não executa comandos no telefone. O MCP USB separado oferece somente consulta, ativação do `adb_install_enabled` e instalação verificada por hash, exige um NX809J autorizado e usa `su` apenas para essa configuração. Revogação de chaves, memberships/papéis de revisor, armazenamento R2 e decisões MCP auditadas ainda não estão ligados. A licença do Hub ainda precisa ser escolhida; o repositório do Hub permanece privado até essa decisão.

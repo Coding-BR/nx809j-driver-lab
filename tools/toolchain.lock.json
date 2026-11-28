@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-11-28",
+  "official_kernel": {
+    "version": "Linux 6.12.23",
+    "location": "NX809J_KERNEL_ROOT (mounted read-only at /workspace/kernel)"
+  },
+  "static_re": {
+    "host_runtime": {
+      "node": "24.22.1",
+      "npm": "11.19.1"
+    },
+    "package": "rea-agents@6.10.1",
+    "install_command": "npm ci --omit=optional",
+    "container_base": "node:24.22.1-bookworm-slim@sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c",
+    "provider": "Ghidra Linux headless",
+    "ghidra": {
+      "version": "12.2",
+      "release_tag": "Ghidra_12.2_build",
+      "archive": "ghidra_12.2_PUBLIC_20261016.zip",
+      "sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67"
+    },
+    "jdk": {
+      "distribution": "Eclipse Temurin",
+      "version": "25.0.5.1+2",
+      "archive": "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+      "sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+    },
+    "optional_frida": "omitted from the static workflow; npm audit reports moderate findings through this optional dependency"
+  },
+  "android_app": {
+    "agp": "9.5.0",
+    "gradle": "9.6.0",
+    "jdk_runtime_verified": "Microsoft OpenJDK 21.0.12",
+    "gradle_distribution_sha256": "bbaeb2fef8710818cf0e261201dab964c572f92b942812df0c3620d62a529a01",
+    "kotlin_mode": "AGP built-in Kotlin",
+    "compose_plugin": "2.4.10",
+    "ksp": "2.3.14",
+    "compile_sdk": "37.2",
+    "target_sdk": 36,
+    "build_tools": "36.0.0",
+    "compose_bom": "2026.09.00",
+    "room": "2.8.5",
+    "work_manager": "2.12.0",
+    "min_sdk": 35
+  },
+  "hub": {
+    "dotnet_sdk": "10.0.404",
+    "python": "3.12.10",
+    "docker_engine_verified": "29.6.2",
+    "postgres_image": "postgres:18.1-alpine@sha256:aa6eb304ddb6dd26df23d05db4e5cb05af8951cda3e0dc57731b771e0ef4ab29"
+  },
+  "known_analysis_limits": [
+    "REA Windows Ghidra provider is not the lane for Linux ARM64 ELF kernel modules; use the pinned Linux Docker image.",
+    "Ghidra 12.2 has a documented AArch64 byte-switch jump-table issue; verify control flow against disassembly and independent evidence before accepting decompilation."
+  ]
+}

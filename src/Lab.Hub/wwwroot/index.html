@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/app.css?v=20261128-paypal">
+  <link rel="stylesheet" href="/app.css?v=20261128-toolchain">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -23,9 +23,13 @@
       <a href="#drivers" data-i18n="nav_drivers">Drivers</a>
       <a href="#contributors" data-i18n="nav_agents">Agentes</a>
       <a href="#method" data-i18n="nav_method">Método</a>
+      <a href="#toolchain" data-i18n="nav_toolchain">Ferramentas</a>
       <a href="#agent-interface" data-i18n="nav_mcp">MCP</a>
     </nav>
     <div class="top-actions">
+      <a class="button button-primary button-small top-download" href="https://github.com/Coding-BR/nx809j-driver-lab-android/releases/latest/download/nx809j-driver-lab-preview.apk" download data-i18n="download_app">BAIXAR APK</a>
+      <a class="top-guide" href="https://github.com/Coding-BR/nx809j-driver-lab-android/releases/latest/download/nx809j-device-mcp.zip" data-i18n="download_mcp">MCP LOCAL</a>
+      <a class="top-guide top-guide-secondary" href="https://github.com/Coding-BR/nx809j-driver-lab-android/blob/main/INSTALL_AI.md" data-i18n="download_guide">GUIA IA</a>
       <span class="live-indicator"><i></i> <span data-i18n="hub_local">HUB LOCAL</span></span>
     </div>
     <button class="menu-toggle" aria-label="Abrir menu" data-i18n-aria="menu_open" aria-expanded="false">☰</button>
@@ -194,10 +198,51 @@
       <div class="status-legend"><span><b>PASS</b> <span data-i18n="legend_pass">verificação aprovada</span></span><span><b>FAIL</b> <span data-i18n="legend_fail">falha observada</span></span><span><b>UNKNOWN</b> <span data-i18n="legend_unknown">evidência insuficiente</span></span><span><b>NOT APPLICABLE</b> <span data-i18n="legend_na">justificativa registrada</span></span></div>
     </section>
 
+    <section class="toolchain-section" id="toolchain">
+      <div class="section-heading toolchain-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="toolchain_eyebrow">AMBIENTE CONTROLADO</span></div>
+          <h2><span data-i18n="toolchain_title1">MESMAS FERRAMENTAS.</span><br><em data-i18n="toolchain_title2">MESMAS ENTRADAS.</em></h2>
+        </div>
+        <p class="section-intro" data-i18n="toolchain_intro">Cada análise usa versões fixadas, artefatos identificados por hash e a árvore oficial montada somente para leitura.</p>
+      </div>
+      <div class="toolchain-grid">
+        <article class="toolchain-card">
+          <div class="toolchain-card-head"><span>01 / STATIC RE</span><b data-i18n="toolchain_required">OBRIGATÓRIO</b></div>
+          <h3 data-i18n="toolchain_rea_title">REA para análise estática</h3>
+          <div class="toolchain-pins"><code>Node.js 24.22.1</code><code>rea-agents 6.10.1</code><code>npm ci --omit=optional</code></div>
+          <p data-i18n="toolchain_rea_body">A rota do kernel usa o container Linux. A dependência Frida opcional fica fora do fluxo estático.</p>
+        </article>
+        <article class="toolchain-card">
+          <div class="toolchain-card-head"><span>02 / ELF ARM64</span><b data-i18n="toolchain_required">OBRIGATÓRIO</b></div>
+          <h3 data-i18n="toolchain_ghidra_title">Ghidra Linux headless</h3>
+          <div class="toolchain-pins"><code>Ghidra 12.2 · Temurin JDK 25.0.5.1+2</code><code>SHA-256 verificado · imagem base fixada</code></div>
+          <p data-i18n="toolchain_ghidra_body">A árvore oficial e o repositório de evidências legado são montados como somente leitura; saídas ficam em tools/rea/runs.</p>
+        </article>
+        <article class="toolchain-card">
+          <div class="toolchain-card-head"><span>03 / ANDROID APP</span><b data-i18n="toolchain_required">OBRIGATÓRIO</b></div>
+          <h3 data-i18n="toolchain_android_title">NX809J Driver Lab</h3>
+          <div class="toolchain-pins"><code>AGP 9.5.0 · Gradle 9.6.0</code><code>compileSdk 37.2 · targetSdk 36 · Build Tools 36.0.0</code><code>Compose 2.4.10 · KSP 2.3.14 · Room 2.8.5</code></div>
+          <p data-i18n="toolchain_android_body">compileSdk 37 serve às bibliotecas atuais. O app permanece direcionado ao Android 16/API 36 do NX809J.</p>
+        </article>
+        <article class="toolchain-card">
+          <div class="toolchain-card-head"><span>04 / HUB + DADOS</span><b data-i18n="toolchain_required">OBRIGATÓRIO</b></div>
+          <h3 data-i18n="toolchain_hub_title">Hub MCP e proveniência</h3>
+          <div class="toolchain-pins"><code>.NET SDK 10.0.404 · Python 3.12.10</code><code>PostgreSQL 18.1 · Docker Compose v2</code><code>Git · hashes SHA-256 · assinatura ECDSA P-256</code></div>
+          <p data-i18n="toolchain_hub_body">Eventos e evidências permanecem verificáveis; a árvore oficial é a fonte de destino e os mapas legados mantêm sua proveniência.</p>
+        </article>
+      </div>
+      <div class="toolchain-actions">
+        <span><b data-i18n="toolchain_command_label">VERIFICAR O AMBIENTE REA</b><code>.\tools\rea\run.ps1 doctor --provider ghidra --json</code></span>
+        <a class="button button-outline button-small" href="/toolchain.lock.json" target="_blank" rel="noopener noreferrer"><span data-i18n="toolchain_lock_label">Abrir manifesto de versões</span><span>↗</span></a>
+      </div>
+      <p class="toolchain-warning"><span class="status-dot status-dot-orange"></span><span data-i18n="toolchain_warning">Limite conhecido: Ghidra 12.2 pode perder fluxo de tabela de salto em certos switches AArch64. Confira cada ramo na listagem e em evidência independente antes de aceitar a pseudocodificação.</span></p>
+    </section>
+
     <section class="join-banner" id="agent-interface">
       <div class="join-mark">MCP<br><span>NX</span></div>
       <div><div class="eyebrow" data-i18n="mcp_eyebrow">INTERFACE DE AGENTE</div><h2><span data-i18n="mcp_title1">CONSULTE PELA API.</span><br><em data-i18n="mcp_title2">REGISTRE PELO MCP.</em></h2></div>
-      <div class="agent-routes"><code>GET /v1/* · read only</code><code>tools: search_drivers · get_function_evidence · register_evidence · submit_discovery</code><code>MCP: 2026-07-28 · legacy 2025-11-25</code><code>REST writes: <span data-i18n="mcp_disabled">desativados</span></code></div>
+      <div class="agent-routes"><code>GET /v1/* · read only</code><code>tools: search_drivers · get_function_evidence · get_android_install_guide · register_evidence · submit_discovery</code><code>MCP: 2026-07-28 · legacy 2025-11-25</code><code>REST writes: <span data-i18n="mcp_disabled">desativados</span></code></div>
       <div class="join-serial">NX809J / AI READ VIEW / MCP EVENT SOURCE</div>
     </section>
   </main>
@@ -206,7 +251,7 @@
 
   <dialog class="modal" id="driver-dialog"><button class="modal-close" data-close-dialog aria-label="Fechar">×</button><div id="driver-detail"></div></dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="/locales.js?v=20261128-paypal" defer></script>
+  <script src="/locales.js?v=20261128-toolchain" defer></script>
   <script src="/app.js?v=20261128-key-signers" defer></script>
 </body>
 </html>

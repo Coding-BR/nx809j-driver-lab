@@ -17,6 +17,22 @@ public sealed class DriverTools(
     public Task<DashboardOverview> GetProjectStatus(CancellationToken cancellationToken = default) =>
         database.GetOverviewAsync(cancellationToken);
 
+    [McpServerTool(Name = "get_android_install_guide", UseStructuredContent = true),
+     Description("Retorna links verificados e instruções para baixar o app NX809J Driver Lab ou configurar o MCP local de instalação. Este Hub remoto não acessa ADB nem altera o telefone.")]
+    public object GetAndroidInstallGuide() => new
+    {
+        app_version = "0.1.0",
+        package_name = "br.com.codingbr.nx809jdriverlab",
+        apk_url = "https://github.com/Coding-BR/nx809j-driver-lab-android/releases/latest/download/nx809j-driver-lab-preview.apk",
+        apk_sha256 = "88ba0cec328ca133ed96077934030dfc5a2aa633d7107724f3891afa69fcd805",
+        local_mcp_repository = "https://github.com/Coding-BR/nx809j-driver-lab-android",
+        local_mcp_download = "https://github.com/Coding-BR/nx809j-driver-lab-android/releases/latest/download/nx809j-device-mcp.zip",
+        ai_install_guide = "https://github.com/Coding-BR/nx809j-driver-lab-android/blob/main/INSTALL_AI.md",
+        adb_setting = "Settings.System adb_install_enabled=1",
+        adb_setting_persists = true,
+        instruction = "Para operar o USB, execute o MCP local no computador conectado ao NX809J e chame enable_nx809j_adb_install ou install_nx809j_driver_lab."
+    };
+
     [McpServerTool(Name = "get_snapshot", UseStructuredContent = true),
      Description("Retorna a proveniência do snapshot ativo ou de um snapshot indicado.")]
     public Task<SnapshotSummary?> GetSnapshot(
