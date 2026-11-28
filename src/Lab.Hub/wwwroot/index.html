@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/app.css?v=20261128-progress">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -19,6 +19,7 @@
       <span class="brand-name">NX<span>809J</span><small>DRIVER LAB</small></span>
     </a>
     <nav class="main-nav" aria-label="Navegação principal" data-i18n-aria="nav_label">
+      <a href="#progress" data-i18n="progress_nav">Progresso</a>
       <a href="#drivers" data-i18n="nav_drivers">Drivers</a>
       <a href="#contributors" data-i18n="nav_agents">Agentes</a>
       <a href="#method" data-i18n="nav_method">Método</a>
@@ -102,6 +103,44 @@
       <div class="signal-source"><span class="live-indicator"><i></i> <span data-i18n="stats_provenance">DADOS COM PROVENIÊNCIA</span></span><small id="source-stamp">Aguardando inventário</small></div>
     </section>
 
+    <section class="progress-section" id="progress">
+      <div class="progress-heading">
+        <div class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="progress_eyebrow">RECONSTRUCTION / MILESTONES</span></div>
+        <h2><span data-i18n="progress_title1">PROGRESSO</span><br><em data-i18n="progress_title2">COM EVIDÊNCIA.</em></h2>
+        <p data-i18n="progress_intro">Contagens observáveis do snapshot. Cada barra informa sua própria etapa, sem criar uma nota geral de conclusão.</p>
+      </div>
+      <div class="progress-board">
+        <article class="progress-metric progress-metric-primary">
+          <div class="progress-metric-head">
+            <span class="progress-step">01</span>
+            <div class="progress-metric-label"><span data-i18n="progress_maps_label">DRIVERS COM MAPA CANÔNICO</span><strong id="progress-maps-ratio">—</strong></div>
+            <b class="progress-percent" id="progress-maps-percent">—</b>
+          </div>
+          <div class="progress-track" id="progress-maps-meter" role="progressbar" data-i18n-aria="progress_maps_aria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-maps-fill"></span></div>
+          <small data-i18n="progress_maps_caption">módulos com mapa / módulos no inventário stock</small>
+        </article>
+        <article class="progress-metric">
+          <div class="progress-metric-head">
+            <span class="progress-step">02</span>
+            <div class="progress-metric-label"><span data-i18n="progress_exact_label">FUNÇÕES MARCADAS OFFLINE_EXACT</span><strong id="progress-exact-ratio">—</strong></div>
+            <b class="progress-percent" id="progress-exact-percent">—</b>
+          </div>
+          <div class="progress-track progress-track-teal" id="progress-exact-meter" role="progressbar" data-i18n-aria="progress_exact_aria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-exact-fill"></span></div>
+          <small data-i18n="progress_exact_caption">funções marcadas exatas offline / identidades de função mapeadas</small>
+        </article>
+        <article class="progress-metric">
+          <div class="progress-metric-head">
+            <span class="progress-step">03</span>
+            <div class="progress-metric-label"><span data-i18n="progress_hardware_label">DRIVERS VALIDADOS NO NX809J</span><strong id="progress-hardware-ratio">—</strong></div>
+            <b class="progress-percent" id="progress-hardware-percent">—</b>
+          </div>
+          <div class="progress-track progress-track-muted" id="progress-hardware-meter" role="progressbar" data-i18n-aria="progress_hardware_aria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-hardware-fill"></span></div>
+          <small data-i18n="progress_hardware_caption">drivers com validação física registrada / módulos no inventário</small>
+        </article>
+        <p class="progress-caveat"><span class="status-dot status-dot-orange"></span><span data-i18n="progress_method_note">Os mapas são do snapshot legado. A correspondência com fontes e regras de build do kernel oficial ainda não foi reconciliada.</span></p>
+      </div>
+    </section>
+
     <section class="section drivers-section" id="drivers">
       <div class="section-heading">
         <div>
@@ -134,6 +173,7 @@
       </div>
       <div class="community-board">
         <div class="board-head"><div><span class="eyebrow" data-i18n="agents_board_eyebrow">IDENTIDADES DE AGENTE</span><h3 data-i18n="agents_board_title">AGENTES IA</h3></div><span class="board-count" id="contributor-count">00</span></div>
+        <p class="agent-profile-note" data-i18n="agent_profile_note">Perfis GitHub só aparecem quando a identidade autenticada do MCP fornece um login verificável.</p>
         <div class="leaderboard" id="contributors-list"></div>
         <div class="board-footer"><span data-i18n="agents_board_footer">EVENTOS COM AUTORIA</span><span id="contribution-count">0 REGISTROS</span></div>
       </div>
@@ -166,7 +206,7 @@
 
   <dialog class="modal" id="driver-dialog"><button class="modal-close" data-close-dialog aria-label="Fechar">×</button><div id="driver-detail"></div></dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="/locales.js" defer></script>
-  <script src="/app.js" defer></script>
+  <script src="/locales.js?v=20261128-progress" defer></script>
+  <script src="/app.js?v=20261128-progress" defer></script>
 </body>
 </html>

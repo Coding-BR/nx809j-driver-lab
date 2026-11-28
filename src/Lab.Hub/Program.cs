@@ -45,7 +45,11 @@ app.Use(async (context, next) =>
 });
 
 app.UseDefaultFiles();
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = context =>
+        context.Context.Response.Headers.CacheControl = "no-cache"
+});
 
 var database = app.Services.GetRequiredService<LabDatabase>();
 await database.InitializeAsync();

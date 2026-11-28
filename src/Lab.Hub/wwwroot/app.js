@@ -11,6 +11,7 @@ const locale = window.NXLabLocale?.locale || "en";
 const t = (key, values = {}) => window.NXLabLocale?.translate(key, values) || key;
 const sourceText = window.NXLabLocale?.source || {};
 const number = value => new Intl.NumberFormat(locale).format(value ?? 0);
+const formatPercent = value => `${new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value)}%`;
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, character => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[character]));
@@ -30,12 +31,29 @@ async function request(path) {
   return data;
 }
 
+function renderProgressMetric(key, numerator, denominator) {
+  const percent = denominator > 0 ? Math.max(0, Math.min(100, numerator / denominator * 100)) : 0;
+  const known = denominator > 0;
+  const percentText = known ? formatPercent(percent) : "—";
+  document.querySelector(`#progress-${key}-ratio`).textContent = known
+    ? `${number(numerator)} / ${number(denominator)}`
+    : "—";
+  document.querySelector(`#progress-${key}-percent`).textContent = percentText;
+  const meter = document.querySelector(`#progress-${key}-meter`);
+  meter.setAttribute("aria-valuenow", percent.toFixed(1));
+  meter.setAttribute("aria-valuetext", known ? `${number(numerator)} / ${number(denominator)} · ${percentText}` : "—");
+  document.querySelector(`#progress-${key}-fill`).style.width = `${percent}%`;
+}
+
 function renderOverview(item) {
   state.overview = item;
   document.querySelector("#stat-modules").textContent = number(item.inventoryModuleCount);
   document.querySelector("#stat-mapped").textContent = number(item.mappedDriverCount);
   document.querySelector("#stat-functions").textContent = number(item.mappedFunctionCount);
   document.querySelector("#stat-hardware").textContent = number(item.hardwareValidatedCount);
+  renderProgressMetric("maps", item.mappedDriverCount, item.inventoryModuleCount);
+  renderProgressMetric("exact", item.offlineExactCount, item.mappedFunctionCount);
+  renderProgressMetric("hardware", item.hardwareValidatedCount, item.inventoryModuleCount);
   document.querySelector("#contributor-count").textContent = String(item.contributorCount ?? 0).padStart(2, "0");
   document.querySelector("#contribution-count").textContent = `${number(item.contributionCount)} ${t("agent_records")}`;
   const sourceDate = item.importedAt ? new Intl.DateTimeFormat(locale).format(new Date(item.importedAt)) : sourceText.empty;
@@ -79,6 +97,7 @@ function driverCard(driver) {
   const exactWidth = count ? (exact / count * 100) : 0;
   const deviationWidth = count ? (deviation / count * 100) : 0;
   const reviewWidth = count ? (review / count * 100) : 0;
+  const exactRatio = count ? `<div class="card-progress-caption"><span>${t("card_exact_ratio")}</span><b>${number(exact)} / ${number(count)}</b><strong>${formatPercent(exactWidth)}</strong></div>` : "";
   const tag = driver.hasReconstructionMap ? t("card_map_open") : t("card_no_map");
   const hardwareDone = ["PASS", "HARDWARE_VALIDATED"].includes(String(driver.hardwareValidation).toUpperCase());
   const badgeClass = driver.hasReconstructionMap ? "" : "tag-unmapped";
@@ -87,7 +106,7 @@ function driverCard(driver) {
     ? `<div class="card-summary"><strong>${number(count)} <small>${t("card_functions")}</small></strong><span>${t("card_identity_map")}</span></div>
        <div class="status-stack" role="img" aria-label="${t("card_status_aria", { exact, deviation, review })}">
          <i class="exact" style="width:${exactWidth}%"></i><i class="deviation" style="width:${deviationWidth}%"></i><i class="review" style="width:${reviewWidth}%"></i>
-       </div>`
+       </div>${exactRatio}`
     : `<div class="card-summary"><strong>— <small>${t("card_no_map")}</small></strong><span>${t("card_no_canonical_map")}</span></div>
        <div class="status-stack" aria-hidden="true"><i class="review" style="width:100%"></i></div>`;
   const evidenceLine = driver.hasReconstructionMap
@@ -186,8 +205,20 @@ function renderContributors(contributors) {
   }
   list.innerHTML = contributors.map((item, index) => {
     const initials = item.displayName.split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
-    return `<div class="contributor-row"><span class="contributor-rank">${String(index + 1).padStart(2, "0")}</span><span class="contributor-avatar">${escapeHtml(initials || "?")}</span><span class="contributor-name">${escapeHtml(item.displayName)}<small>${number(item.pendingCount)} ${t("agent_pending")} · ${number(item.reviewedCount)} ${t("agent_reviewed")}</small></span><span class="contributor-count">${number(item.contributionCount)}<small>${t("agent_records")}</small></span></div>`;
+    const login = githubLogin(item.authorId);
+    const detail = login
+      ? `<small>${t("agent_github")} · @${escapeHtml(login)} · ${number(item.pendingCount)} ${t("agent_pending")} · ${number(item.reviewedCount)} ${t("agent_reviewed")}</small>`
+      : `<small>${number(item.pendingCount)} ${t("agent_pending")} · ${number(item.reviewedCount)} ${t("agent_reviewed")}</small>`;
+    const identity = login
+      ? `<a class="contributor-name contributor-link" href="https://github.com/${encodeURIComponent(login)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.displayName)}${detail}</a>`
+      : `<span class="contributor-name">${escapeHtml(item.displayName)}${detail}</span>`;
+    return `<div class="contributor-row"><span class="contributor-rank">${String(index + 1).padStart(2, "0")}</span><span class="contributor-avatar">${escapeHtml(initials || "?")}</span>${identity}<span class="contributor-count">${number(item.contributionCount)}<small>${t("agent_records")}</small></span></div>`;
   }).join("");
+}
+
+function githubLogin(authorId) {
+  const match = /^github:([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)$/.exec(String(authorId || ""));
+  return match?.[1] && !match[1].includes("--") ? match[1] : null;
 }
 
 function renderActivity(events) {

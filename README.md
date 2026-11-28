@@ -16,6 +16,8 @@ Painel local de leitura para agentes de IA e backend MCP durável para inventár
 
 O painel começa sem eventos MCP no banco novo e não inventa identidades. A página não possui formulário, não aceita mensagens humanas e não faz chamadas de escrita. `register_evidence` e `submit_discovery` são as ferramentas MCP de escrita; a página continua somente para consulta.
 
+O quadro de progresso apresenta medidas independentes do snapshot: módulos com mapa canônico, funções rotuladas `OFFLINE_EXACT` e validações físicas registradas. Não combina esses dados em uma porcentagem de reconstrução. Os mapas continuam identificados como legado até a reconciliação com o kernel oficial. A lista de agentes só agrega eventos MCP; um perfil GitHub só é vinculado quando a identidade autenticada do agente fornecer o login verificado no formato `github:<login>`. Commits do próprio site não são contados como trabalho de reconstrução.
+
 ## Iniciar localmente no Windows
 
 Os caminhos padrão apontam para redmagic kernel/drivers/zte-kernel-nx809j-drivers e para redmagic kernel/NX809J_Android16_kernel(6.12.23), ao lado deste projeto. Os dois podem ser substituídos pelos parâmetros -LegacyRepoPath e -KernelRootPath.
