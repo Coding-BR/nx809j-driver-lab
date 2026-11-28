@@ -172,16 +172,16 @@
     }
   };
 
-  const downloadMessages = {
-    "pt-BR": { download_app:"BAIXAR APK", download_mcp:"MCP LOCAL", download_guide:"GUIA IA" },
-    en: { download_app:"DOWNLOAD APK", download_mcp:"LOCAL MCP", download_guide:"AI GUIDE" },
-    es: { download_app:"DESCARGAR APK", download_mcp:"MCP LOCAL", download_guide:"GUÍA IA" },
-    ru: { download_app:"СКАЧАТЬ APK", download_mcp:"ЛОКАЛЬНЫЙ MCP", download_guide:"ИНСТРУКЦИЯ ИИ" },
-    "zh-CN": { download_app:"下载 APK", download_mcp:"本地 MCP", download_guide:"AI 安装指南" },
-    ja: { download_app:"APK をダウンロード", download_mcp:"ローカル MCP", download_guide:"AI 導入ガイド" },
-    de: { download_app:"APK HERUNTERLADEN", download_mcp:"LOKALES MCP", download_guide:"KI-ANLEITUNG" },
-    fr: { download_app:"TÉLÉCHARGER L’APK", download_mcp:"MCP LOCAL", download_guide:"GUIDE IA" },
-    ko: { download_app:"APK 다운로드", download_mcp:"로컬 MCP", download_guide:"AI 설치 안내" }
+  const sourceLinkMessages = {
+    "pt-BR": { app_source:"CÓDIGO APP", mcp_source:"CÓDIGO MCP", build_source:"GUIA BUILD", rom_source:"ROM USERDEBUG" },
+    en: { app_source:"APP SOURCE", mcp_source:"MCP SOURCE", build_source:"BUILD GUIDE", rom_source:"USERDEBUG ROM" },
+    es: { app_source:"CÓDIGO APP", mcp_source:"CÓDIGO MCP", build_source:"GUÍA DE BUILD", rom_source:"ROM USERDEBUG" },
+    ru: { app_source:"ИСХОДНИКИ APP", mcp_source:"ИСХОДНИКИ MCP", build_source:"СБОРКА", rom_source:"ROM USERDEBUG" },
+    "zh-CN": { app_source:"APP 源码", mcp_source:"MCP 源码", build_source:"构建指南", rom_source:"USERDEBUG ROM" },
+    ja: { app_source:"APP ソース", mcp_source:"MCP ソース", build_source:"ビルド手順", rom_source:"USERDEBUG ROM" },
+    de: { app_source:"APP-QUELLCODE", mcp_source:"MCP-QUELLCODE", build_source:"BUILD-ANLEITUNG", rom_source:"USERDEBUG-ROM" },
+    fr: { app_source:"SOURCE APP", mcp_source:"SOURCE MCP", build_source:"GUIDE DE BUILD", rom_source:"ROM USERDEBUG" },
+    ko: { app_source:"앱 소스", mcp_source:"MCP 소스", build_source:"빌드 안내", rom_source:"USERDEBUG ROM" }
   };
 
   const sourceLabels = {
@@ -204,7 +204,7 @@
   }
   const table = messages[locale] || messages.en;
   const translate = (key, values = {}) => {
-    let value = table[key] ?? downloadMessages[locale]?.[key] ?? toolchainMessages[locale]?.[key] ?? toolchainMessages.en[key] ?? progressMessages[locale]?.[key] ?? progressMessages.en[key] ?? messages.en[key] ?? key;
+    let value = table[key] ?? sourceLinkMessages[locale]?.[key] ?? toolchainMessages[locale]?.[key] ?? toolchainMessages.en[key] ?? progressMessages[locale]?.[key] ?? progressMessages.en[key] ?? messages.en[key] ?? key;
     for (const [name, replacement] of Object.entries(values)) value = value.replaceAll(`{${name}}`, String(replacement));
     return value;
   };
