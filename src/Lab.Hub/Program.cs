@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using Lab.Core;
 using Lab.Hub;
 using Lab.Persistence;
@@ -7,6 +6,7 @@ using ModelContextProtocol.AspNetCore;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 32 * 1024 * 1024);
 
 var connectionString = builder.Configuration.GetConnectionString("Lab");
 if (string.IsNullOrWhiteSpace(connectionString))
@@ -14,6 +14,9 @@ if (string.IsNullOrWhiteSpace(connectionString))
 
 builder.Services.AddSingleton(NpgsqlDataSource.Create(connectionString));
 builder.Services.AddSingleton<LabDatabase>();
+var evidenceRoot = builder.Configuration["LAB_EVIDENCE_ROOT"]
+    ?? Path.Combine(builder.Environment.ContentRootPath, "data", "evidence");
+builder.Services.AddSingleton(new EvidenceObjectStore(evidenceRoot));
 builder.Services.AddSignalR();
 builder.Services
     .AddMcpServer()
@@ -27,19 +30,6 @@ app.Use(async (context, next) =>
     context.Response.Headers["X-Content-Type-Options"] = "nosniff";
     context.Response.Headers["Referrer-Policy"] = "no-referrer";
     context.Response.Headers["X-Frame-Options"] = "DENY";
-
-    // This identity shim exists only for the loopback development preview.
-    // A hosted deployment stays anonymous for writes until OIDC is configured.
-    if (app.Environment.IsDevelopment())
-    {
-        var claims = new[]
-        {
-            new Claim(ClaimTypes.NameIdentifier, "local:ai-agent"),
-            new Claim(ClaimTypes.Name, "Agente IA local"),
-            new Claim(ClaimTypes.Role, "agent")
-        };
-        context.User = new ClaimsPrincipal(new ClaimsIdentity(claims, "local-development"));
-    }
 
     await next();
 });

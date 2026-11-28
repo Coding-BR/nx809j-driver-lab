@@ -205,20 +205,9 @@ function renderContributors(contributors) {
   }
   list.innerHTML = contributors.map((item, index) => {
     const initials = item.displayName.split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
-    const login = githubLogin(item.authorId);
-    const detail = login
-      ? `<small>${t("agent_github")} · @${escapeHtml(login)} · ${number(item.pendingCount)} ${t("agent_pending")} · ${number(item.reviewedCount)} ${t("agent_reviewed")}</small>`
-      : `<small>${number(item.pendingCount)} ${t("agent_pending")} · ${number(item.reviewedCount)} ${t("agent_reviewed")}</small>`;
-    const identity = login
-      ? `<a class="contributor-name contributor-link" href="https://github.com/${encodeURIComponent(login)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.displayName)}${detail}</a>`
-      : `<span class="contributor-name">${escapeHtml(item.displayName)}${detail}</span>`;
-    return `<div class="contributor-row"><span class="contributor-rank">${String(index + 1).padStart(2, "0")}</span><span class="contributor-avatar">${escapeHtml(initials || "?")}</span>${identity}<span class="contributor-count">${number(item.contributionCount)}<small>${t("agent_records")}</small></span></div>`;
+    const detail = `<small>${number(item.pendingCount)} ${t("agent_pending")} · ${number(item.reviewedCount)} ${t("agent_reviewed")}</small>`;
+    return `<div class="contributor-row"><span class="contributor-rank">${String(index + 1).padStart(2, "0")}</span><span class="contributor-avatar">${escapeHtml(initials || "?")}</span><span class="contributor-name">${escapeHtml(item.displayName)}${detail}</span><span class="contributor-count">${number(item.contributionCount)}<small>${t("agent_records")}</small></span></div>`;
   }).join("");
-}
-
-function githubLogin(authorId) {
-  const match = /^github:([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)$/.exec(String(authorId || ""));
-  return match?.[1] && !match[1].includes("--") ? match[1] : null;
 }
 
 function renderActivity(events) {

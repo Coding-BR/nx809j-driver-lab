@@ -22,7 +22,8 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
                      "001_initial.sql",
                      "002_discovery_contract.sql",
                      "003_official_kernel_target.sql",
-                     "004_discovery_revisions.sql"
+                     "004_discovery_revisions.sql",
+                     "005_signed_evidence.sql"
                  })
         {
             await using var stream = typeof(LabDatabase).Assembly.GetManifestResourceStream($"Lab.Persistence.Migrations.{migration}")
@@ -254,7 +255,9 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
                    e.run_id, e.author_id, e.display_name, e.observed_at, e.created_at,
                    COALESCE((SELECT seq FROM change_events c
                              WHERE c.project_id = e.project_id AND c.ref_id = e.evidence_id
-                               AND c.event_type = 'evidence.registered'), 0)
+                               AND c.event_type = 'evidence.registered'), 0),
+                   e.signature_algorithm, e.signing_public_key, e.signature,
+                   e.signed_payload_sha256, e.signed_payload
             FROM evidence_records e
             WHERE e.project_id = @project_id AND e.evidence_id = @evidence_id;
             """;
@@ -267,7 +270,8 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
                 reader.GetString(3), reader.GetString(4), reader.GetString(5), reader.GetGuid(6),
                 reader.GetString(7), reader.GetString(8),
                 reader.IsDBNull(9) ? null : reader.GetFieldValue<DateTimeOffset>(9),
-                reader.GetFieldValue<DateTimeOffset>(10), reader.GetInt64(11), false)
+                reader.GetFieldValue<DateTimeOffset>(10), reader.GetInt64(11), false,
+                ReadSignatureProof(reader, 12))
             : null;
     }
 
@@ -393,7 +397,8 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
         const string sql = """
             SELECT c.event_id, c.module_name, c.function_key, c.author_id, c.display_name, c.kind, c.claim,
                    c.review_status, c.trust_level, c.received_at, c.evidence_refs::text,
-                   p.discovery_id, p.revision
+                   p.discovery_id, p.revision, c.signature_algorithm, c.signing_public_key, c.signature,
+                   c.signed_payload_sha256, c.signed_payload
             FROM contributions c
             LEFT JOIN discovery_provenance p
               ON p.project_id = c.project_id AND p.event_id = c.event_id
@@ -416,7 +421,8 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
                 reader.GetString(4), reader.GetString(5), reader.GetString(6), reader.GetString(7),
                 reader.GetInt32(8), reader.GetFieldValue<DateTimeOffset>(9),
                 JsonSerializer.Deserialize<string[]>(reader.GetString(10)) ?? [], false,
-                reader.IsDBNull(11) ? null : reader.GetGuid(11), reader.IsDBNull(12) ? null : reader.GetInt32(12)));
+                reader.IsDBNull(11) ? null : reader.GetGuid(11), reader.IsDBNull(12) ? null : reader.GetInt32(12),
+                ReadSignatureProof(reader, 13)));
         }
         return results;
     }
@@ -444,9 +450,11 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
     }
 
     public async Task<EvidenceRecord> RegisterEvidenceAsync(
-        EvidenceInput input, string authorId, string displayName, CancellationToken cancellationToken = default)
+        EvidenceInput input, VerifiedAgent agent, CancellationToken cancellationToken = default)
     {
         EvidenceRules.Validate(input);
+        var authorId = agent.AuthorId;
+        var displayName = agent.DisplayName;
         EnsureAuthor(authorId, displayName);
         var requestHash = ComputeEvidenceRequestHash(input, authorId);
 
@@ -490,10 +498,12 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
         const string insertSql = """
             INSERT INTO evidence_records (
                 project_id, evidence_id, artifact_sha256, sha256, object_key, tool_name, tool_version,
-                run_id, observed_at, author_id, display_name, request_hash)
+                run_id, observed_at, author_id, display_name, request_hash, signature_algorithm,
+                signing_public_key, signature, signed_payload_sha256, signed_payload)
             VALUES (
                 @project_id, @evidence_id, @artifact_sha256, @sha256, @object_key, @tool_name, @tool_version,
-                @run_id, @observed_at, @author_id, @display_name, @request_hash);
+                @run_id, @observed_at, @author_id, @display_name, @request_hash, @signature_algorithm,
+                @signing_public_key, @signature, @signed_payload_sha256, @signed_payload);
             """;
         await using (var command = new NpgsqlCommand(insertSql, connection, transaction))
         {
@@ -509,6 +519,7 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
             command.Parameters.AddWithValue("author_id", authorId);
             command.Parameters.AddWithValue("display_name", displayName);
             command.Parameters.AddWithValue("request_hash", requestHash);
+            AddSignatureProof(command, agent.Proof);
             await command.ExecuteNonQueryAsync(cancellationToken);
         }
 
@@ -520,9 +531,11 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
     }
 
     public async Task<SubmissionResult> SubmitDiscoveryAsync(
-        DiscoveryInput input, string authorId, string displayName, CancellationToken cancellationToken = default)
+        DiscoveryInput input, VerifiedAgent agent, CancellationToken cancellationToken = default)
     {
         DiscoveryRules.Validate(input);
+        var authorId = agent.AuthorId;
+        var displayName = agent.DisplayName;
         EnsureAuthor(authorId, displayName);
         var claim = input.Claim.Trim();
         var requestHash = ComputeDiscoveryRequestHash(input, claim, authorId);
@@ -554,7 +567,9 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
 
         const string existingSql = """
             SELECT c.request_hash, c.module_name, c.function_key, c.author_id, c.display_name, c.kind,
-                   c.review_status, c.trust_level, c.seq, c.received_at, p.discovery_id, p.revision
+                   c.review_status, c.trust_level, c.seq, c.received_at, p.discovery_id, p.revision,
+                   c.signature_algorithm, c.signing_public_key, c.signature,
+                   c.signed_payload_sha256, c.signed_payload
             FROM contributions c
             LEFT JOIN discovery_provenance p
               ON p.project_id = c.project_id AND p.event_id = c.event_id
@@ -571,7 +586,8 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
                 var prior = new SubmissionResult(input.EventId, reader.GetString(1), NullableString(reader, 2),
                     reader.IsDBNull(10) ? null : reader.GetGuid(10), reader.IsDBNull(11) ? null : reader.GetInt32(11),
                     reader.GetString(3), reader.GetString(4), reader.GetString(5), reader.GetString(6),
-                    reader.GetInt32(7), reader.GetInt64(8), true, reader.GetFieldValue<DateTimeOffset>(9));
+                    reader.GetInt32(7), reader.GetInt64(8), true, reader.GetFieldValue<DateTimeOffset>(9),
+                    ReadSignatureProof(reader, 12));
                 await reader.DisposeAsync();
                 await transaction.CommitAsync(cancellationToken);
                 return prior;
@@ -669,12 +685,14 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
                 event_id, project_id, snapshot_id, module_name, function_key, author_id, display_name,
                 kind, claim, evidence_refs, artifact_sha256, tool, tool_version, observed_at,
                 review_status, trust_level, request_hash, seq, schema_version, subject_kind, subject_id,
-                predicate, value, run_id, supersedes, received_at)
+                predicate, value, run_id, supersedes, received_at, signature_algorithm,
+                signing_public_key, signature, signed_payload_sha256, signed_payload)
             VALUES (
                 @event_id, @project_id, @snapshot_id, @module_name, @function_key, @author_id, @display_name,
                 @kind, @claim, @evidence_refs, @artifact_sha256, @tool, @tool_version, @observed_at,
                 'pending_review', @trust_level, @request_hash, @seq, @schema_version, 'function', @subject_id,
-                @predicate, @value, @run_id, @supersedes, @received_at);
+                @predicate, @value, @run_id, @supersedes, @received_at, @signature_algorithm,
+                @signing_public_key, @signature, @signed_payload_sha256, @signed_payload);
             """;
         await using (var command = new NpgsqlCommand(insertSql, connection, transaction))
         {
@@ -702,6 +720,7 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
             command.Parameters.AddWithValue("run_id", input.RunId);
             command.Parameters.AddWithValue("supersedes", (object?)input.Supersedes ?? DBNull.Value);
             command.Parameters.AddWithValue("received_at", receivedAt);
+            AddSignatureProof(command, agent.Proof);
             await command.ExecuteNonQueryAsync(cancellationToken);
         }
 
@@ -737,7 +756,8 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
 
         var result = new SubmissionResult(
             input.EventId, subject.ModuleName, subject.FunctionKey, discovery.Id, revision,
-            authorId, displayName, input.Kind, "pending_review", trustLevel, sequence, false, receivedAt);
+            authorId, displayName, input.Kind, "pending_review", trustLevel, sequence, false, receivedAt,
+            agent.Proof);
         const string ingestInsertSql = """
             INSERT INTO ingest_requests (project_id, event_id, request_hash, response, principal)
             VALUES (@project_id, @event_id, @request_hash, @response, @principal);
@@ -950,7 +970,7 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
     private static void EnsureAuthor(string authorId, string displayName)
     {
         if (string.IsNullOrWhiteSpace(authorId) || string.IsNullOrWhiteSpace(displayName))
-            throw new DomainValidationException("A identidade autenticada do agente está ausente.");
+            throw new DomainValidationException("A identidade do agente assinante está ausente.");
     }
 
     private static async Task<EvidenceRecord?> GetEvidenceAsync(
@@ -962,7 +982,9 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
                    e.run_id, e.author_id, e.display_name, e.observed_at, e.created_at,
                    COALESCE((SELECT seq FROM change_events c
                              WHERE c.project_id = e.project_id AND c.ref_id = e.evidence_id
-                               AND c.event_type = 'evidence.registered'), 0)
+                               AND c.event_type = 'evidence.registered'), 0),
+                   e.signature_algorithm, e.signing_public_key, e.signature,
+                   e.signed_payload_sha256, e.signed_payload
             FROM evidence_records e
             WHERE e.project_id = @project_id AND e.evidence_id = @evidence_id;
             """;
@@ -975,7 +997,8 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
                 reader.GetString(3), reader.GetString(4), reader.GetString(5), reader.GetGuid(6),
                 reader.GetString(7), reader.GetString(8),
                 reader.IsDBNull(9) ? null : reader.GetFieldValue<DateTimeOffset>(9),
-                reader.GetFieldValue<DateTimeOffset>(10), reader.GetInt64(11), false)
+                reader.GetFieldValue<DateTimeOffset>(10), reader.GetInt64(11), false,
+                ReadSignatureProof(reader, 12))
             : null;
     }
 
@@ -1146,6 +1169,27 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
             authorId
         });
         return Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(canonical)));
+    }
+
+    private static void AddSignatureProof(NpgsqlCommand command, AgentSignatureProof proof)
+    {
+        command.Parameters.AddWithValue("signature_algorithm", proof.Algorithm);
+        command.Parameters.AddWithValue("signing_public_key", proof.PublicKeySpkiBase64);
+        command.Parameters.AddWithValue("signature", proof.SignatureBase64);
+        command.Parameters.AddWithValue("signed_payload_sha256", proof.SignedPayloadSha256);
+        command.Parameters.AddWithValue("signed_payload", proof.SignedPayloadJson);
+    }
+
+    private static AgentSignatureProof? ReadSignatureProof(NpgsqlDataReader reader, int startOrdinal)
+    {
+        if (reader.IsDBNull(startOrdinal))
+            return null;
+        return new AgentSignatureProof(
+            reader.GetString(startOrdinal),
+            reader.GetString(startOrdinal + 1),
+            reader.GetString(startOrdinal + 2),
+            reader.GetString(startOrdinal + 3).Trim(),
+            reader.GetString(startOrdinal + 4));
     }
 
     private sealed record DiscoveryIdentity(Guid Id, int CurrentRevision);

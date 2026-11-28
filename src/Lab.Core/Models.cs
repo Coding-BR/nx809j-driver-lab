@@ -114,6 +114,81 @@ public sealed record EvidenceInput
     public DateTimeOffset? ObservedAt { get; init; }
 }
 
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record EvidenceUploadMetadata
+{
+    [Required]
+    [System.Text.Json.Serialization.JsonPropertyName("evidence_id")]
+    public Guid EvidenceId { get; init; }
+
+    [Required, StringLength(64, MinimumLength = 64)]
+    [System.Text.Json.Serialization.JsonPropertyName("artifact_sha256")]
+    public string ArtifactSha256 { get; init; } = "";
+
+    [Required, StringLength(64, MinimumLength = 64)]
+    [System.Text.Json.Serialization.JsonPropertyName("sha256")]
+    public string Sha256 { get; init; } = "";
+
+    [Required]
+    [System.Text.Json.Serialization.JsonPropertyName("tool")]
+    public DiscoveryTool Tool { get; init; } = new("", "");
+
+    [Required]
+    [System.Text.Json.Serialization.JsonPropertyName("run_id")]
+    public Guid RunId { get; init; }
+
+    [System.Text.Json.Serialization.JsonPropertyName("observed_at")]
+    public DateTimeOffset? ObservedAt { get; init; }
+}
+
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record SignedDiscoveryRequest
+{
+    [Required, StringLength(65_536, MinimumLength = 1)]
+    [System.Text.Json.Serialization.JsonPropertyName("payload_json")]
+    public string PayloadJson { get; init; } = "";
+
+    [Required, StringLength(1024, MinimumLength = 1)]
+    [System.Text.Json.Serialization.JsonPropertyName("public_key_spki_base64")]
+    public string PublicKeySpkiBase64 { get; init; } = "";
+
+    [Required, StringLength(256, MinimumLength = 1)]
+    [System.Text.Json.Serialization.JsonPropertyName("signature_base64")]
+    public string SignatureBase64 { get; init; } = "";
+}
+
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record SignedEvidenceUploadRequest
+{
+    [Required, StringLength(65_536, MinimumLength = 1)]
+    [System.Text.Json.Serialization.JsonPropertyName("payload_json")]
+    public string PayloadJson { get; init; } = "";
+
+    [Required, StringLength(1024, MinimumLength = 1)]
+    [System.Text.Json.Serialization.JsonPropertyName("public_key_spki_base64")]
+    public string PublicKeySpkiBase64 { get; init; } = "";
+
+    [Required, StringLength(256, MinimumLength = 1)]
+    [System.Text.Json.Serialization.JsonPropertyName("signature_base64")]
+    public string SignatureBase64 { get; init; } = "";
+
+    [Required, StringLength(27_962_028, MinimumLength = 4)]
+    [System.Text.Json.Serialization.JsonPropertyName("content_base64")]
+    public string ContentBase64 { get; init; } = "";
+}
+
+public sealed record AgentSignatureProof(
+    string Algorithm,
+    string PublicKeySpkiBase64,
+    string SignatureBase64,
+    string SignedPayloadSha256,
+    string SignedPayloadJson);
+
+public sealed record VerifiedAgent(
+    string AuthorId,
+    string DisplayName,
+    AgentSignatureProof Proof);
+
 public sealed record EvidenceRecord(
     Guid EvidenceId,
     string ArtifactSha256,
@@ -127,7 +202,8 @@ public sealed record EvidenceRecord(
     DateTimeOffset? ObservedAt,
     DateTimeOffset CreatedAt,
     long Sequence,
-    bool Duplicate);
+    bool Duplicate,
+    AgentSignatureProof? SignatureProof);
 
 public sealed record DashboardOverview(
     Guid? SnapshotId,
@@ -174,7 +250,8 @@ public sealed record ContributionActivity(
     IReadOnlyList<string> EvidenceRefs,
     bool IsLegacyImport,
     Guid? DiscoveryId,
-    int? Revision);
+    int? Revision,
+    AgentSignatureProof? SignatureProof);
 
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record DiscoveryInput
@@ -247,7 +324,8 @@ public sealed record SubmissionResult(
     int TrustLevel,
     long Sequence,
     bool Duplicate,
-    DateTimeOffset ReceivedAt);
+    DateTimeOffset ReceivedAt,
+    AgentSignatureProof? SignatureProof);
 
 public sealed record LegacyImportDocument(
     [property: System.Text.Json.Serialization.JsonPropertyName("snapshot_id")] Guid SnapshotId,
@@ -370,17 +448,26 @@ public static class EvidenceRules
 {
     public static void Validate(EvidenceInput input)
     {
-        if (input.EvidenceId == Guid.Empty || input.RunId == Guid.Empty)
-            throw new DomainValidationException("evidence_id e run_id precisam ser UUIDs não vazios.");
-        if (!DiscoveryRules.IsSha256(input.ArtifactSha256) || !DiscoveryRules.IsSha256(input.Sha256))
-            throw new DomainValidationException("artifact_sha256 e sha256 precisam conter 64 caracteres hexadecimais minúsculos.");
+        ValidateMetadata(input.EvidenceId, input.ArtifactSha256, input.Sha256, input.Tool, input.RunId);
         if (string.IsNullOrWhiteSpace(input.ObjectKey) || input.ObjectKey.Length > 1024 ||
             input.ObjectKey.StartsWith('/') || input.ObjectKey.StartsWith('\\') ||
             input.ObjectKey.Split('/', '\\').Any(part => part is "" or "." or "..") ||
             input.ObjectKey.Any(char.IsControl))
             throw new DomainValidationException("object_key precisa ser um localizador relativo e não pode sair da raiz de evidências.");
-        if (input.Tool is null || string.IsNullOrWhiteSpace(input.Tool.Name) || input.Tool.Name.Length > 80 ||
-            string.IsNullOrWhiteSpace(input.Tool.Version) || input.Tool.Version.Length > 80)
+    }
+
+    public static void Validate(EvidenceUploadMetadata input) =>
+        ValidateMetadata(input.EvidenceId, input.ArtifactSha256, input.Sha256, input.Tool, input.RunId);
+
+    private static void ValidateMetadata(
+        Guid evidenceId, string artifactSha256, string sha256, DiscoveryTool tool, Guid runId)
+    {
+        if (evidenceId == Guid.Empty || runId == Guid.Empty)
+            throw new DomainValidationException("evidence_id e run_id precisam ser UUIDs não vazios.");
+        if (!DiscoveryRules.IsSha256(artifactSha256) || !DiscoveryRules.IsSha256(sha256))
+            throw new DomainValidationException("artifact_sha256 e sha256 precisam conter 64 caracteres hexadecimais minúsculos.");
+        if (tool is null || string.IsNullOrWhiteSpace(tool.Name) || tool.Name.Length > 80 ||
+            string.IsNullOrWhiteSpace(tool.Version) || tool.Version.Length > 80)
             throw new DomainValidationException("tool.name e tool.version são obrigatórios e aceitam até 80 caracteres.");
     }
 }

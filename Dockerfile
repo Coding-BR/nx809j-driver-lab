@@ -16,6 +16,7 @@ RUN dotnet publish src/Lab.Hub/Lab.Hub.csproj --configuration Release --no-resto
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0.4@sha256:8b75cdf59a5068d9adfd8a6d202cc7671b2dc8f5f46c51e3b88a0a632e8fad1f AS runtime
 WORKDIR /app
+RUN mkdir -p /var/lib/nx809j/evidence && chown $APP_UID:$APP_UID /var/lib/nx809j/evidence
 COPY --from=build --chown=$APP_UID:$APP_UID /app/publish .
 ENV ASPNETCORE_URLS=http://+:8080
 EXPOSE 8080

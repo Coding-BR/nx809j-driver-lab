@@ -25,8 +25,10 @@ services:
       ASPNETCORE_URLS: http://+:8080
       ConnectionStrings__Lab: Host=db;Port=5432;Database=nx809jlab;Username=labapp;Password=${LAB_DB_PASSWORD:?Defina LAB_DB_PASSWORD no arquivo .env}
       LAB_IMPORT_FILE: /app/data/legacy-import.json
+      LAB_EVIDENCE_ROOT: /var/lib/nx809j/evidence
     volumes:
       - ./data:/app/data:ro
+      - nx809j-lab-evidence:/var/lib/nx809j/evidence
     ports:
       - "127.0.0.1:5187:8080"
     depends_on:
@@ -36,6 +38,7 @@ services:
 
 volumes:
   nx809j-lab-postgres:
+  nx809j-lab-evidence:
 
 networks:
   default:

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nx809j-driver-lab.local/contracts/evidence-upload.v1.schema.json",
+  "title": "NX809J signed evidence upload metadata v1",
+  "description": "Metadados assinados pelo agente. O Hub recebe content_base64 separadamente, recalcula SHA-256 e escolhe a chave de armazenamento; object_key nunca vem do cliente.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["evidence_id", "artifact_sha256", "sha256", "tool", "run_id"],
+  "properties": {
+    "evidence_id": { "type": "string", "format": "uuid" },
+    "artifact_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 do conteúdo binário. O Hub recalcula o hash e rejeita divergência."
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 80 }
+      }
+    },
+    "run_id": { "type": "string", "format": "uuid" },
+    "observed_at": { "type": "string", "format": "date-time" }
+  }
+}

@@ -7,6 +7,7 @@
     <EmbeddedResource Include="..\..\infra\migrations\002_discovery_contract.sql" Link="Migrations\002_discovery_contract.sql" LogicalName="Lab.Persistence.Migrations.002_discovery_contract.sql" />
     <EmbeddedResource Include="..\..\infra\migrations\003_official_kernel_target.sql" Link="Migrations\003_official_kernel_target.sql" LogicalName="Lab.Persistence.Migrations.003_official_kernel_target.sql" />
     <EmbeddedResource Include="..\..\infra\migrations\004_discovery_revisions.sql" Link="Migrations\004_discovery_revisions.sql" LogicalName="Lab.Persistence.Migrations.004_discovery_revisions.sql" />
+    <EmbeddedResource Include="..\..\infra\migrations\005_signed_evidence.sql" Link="Migrations\005_signed_evidence.sql" LogicalName="Lab.Persistence.Migrations.005_signed_evidence.sql" />
   </ItemGroup>
 
   <PropertyGroup>

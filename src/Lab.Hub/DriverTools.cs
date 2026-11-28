@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Security.Claims;
 using Lab.Core;
 using Lab.Persistence;
 using Microsoft.AspNetCore.SignalR;
@@ -8,7 +7,10 @@ using ModelContextProtocol.Server;
 namespace Lab.Hub;
 
 [McpServerToolType]
-public sealed class DriverTools(LabDatabase database, IHubContext<KnowledgeHub> hub)
+public sealed class DriverTools(
+    LabDatabase database,
+    EvidenceObjectStore evidenceStore,
+    IHubContext<KnowledgeHub> hub)
 {
     [McpServerTool(Name = "get_project_status", UseStructuredContent = true),
      Description("Retorna o estado agregado do projeto NX809J e a proveniência do snapshot importado.")]
@@ -81,21 +83,36 @@ public sealed class DriverTools(LabDatabase database, IHubContext<KnowledgeHub> 
         database.GetChangesAsync(after, limit, cancellationToken);
 
     [McpServerTool(Name = "get_evidence", UseStructuredContent = true),
-     Description("Consulta metadados de uma evidência registrada. O Hub não armazena nem entrega o arquivo binário.")]
+     Description("Consulta metadados e prova de assinatura de uma evidência registrada. Os bytes ficam em armazenamento privado e não são devolvidos por esta ferramenta.")]
     public Task<EvidenceRecord?> GetEvidence(
         [Description("UUID da evidência.")] Guid evidenceId,
         CancellationToken cancellationToken = default) =>
         database.GetEvidenceAsync(evidenceId, cancellationToken);
 
     [McpServerTool(Name = "register_evidence", UseStructuredContent = true),
-     Description("Registra metadados e hash de uma evidência localizável, sem fazer upload do binário. event_id/evidence_id é idempotente.")]
+     Description("Recebe evidência assinada por chave de agente, recalcula o SHA-256 dos bytes, armazena o objeto privado por hash e registra metadados. Limite de 20 MiB; event_id/evidence_id é idempotente.")]
     public async Task<EvidenceRecord> RegisterEvidence(
-        [Description("Metadados de evidência conforme evidence.v1.")] EvidenceInput evidence,
-        ClaimsPrincipal principal,
+        [Description("Envelope assinado; payload_json contém evidence-upload.v1 e content_base64 contém os bytes da evidência.")] SignedEvidenceUploadRequest request,
         CancellationToken cancellationToken = default)
     {
-        var (authorId, displayName) = GetAuthor(principal);
-        var result = await database.RegisterEvidenceAsync(evidence, authorId, displayName, cancellationToken);
+        var agent = AgentSignatureProtocol.Verify(
+            request.PayloadJson, request.PublicKeySpkiBase64, request.SignatureBase64, "evidence-upload.v1");
+        var metadata = AgentSignatureProtocol.ParsePayload<EvidenceUploadMetadata>(request.PayloadJson);
+        EvidenceRules.Validate(metadata);
+        var content = AgentSignatureProtocol.DecodeEvidence(request.ContentBase64);
+        var objectKey = await evidenceStore.StoreVerifiedAsync(
+            LabDatabase.ProjectId, metadata.Sha256, content, cancellationToken);
+        var evidence = new EvidenceInput
+        {
+            EvidenceId = metadata.EvidenceId,
+            ArtifactSha256 = metadata.ArtifactSha256,
+            Sha256 = metadata.Sha256,
+            ObjectKey = objectKey,
+            Tool = metadata.Tool,
+            RunId = metadata.RunId,
+            ObservedAt = metadata.ObservedAt
+        };
+        var result = await database.RegisterEvidenceAsync(evidence, agent, cancellationToken);
         if (!result.Duplicate)
         {
             await hub.Clients.Group(KnowledgeHub.ProjectGroup).SendAsync(
@@ -105,28 +122,20 @@ public sealed class DriverTools(LabDatabase database, IHubContext<KnowledgeHub> 
     }
 
     [McpServerTool(Name = "submit_discovery", UseStructuredContent = true),
-     Description("Registra o envelope discovery.v1 com subject, predicate, value, UUIDs de evidência e artefato confirmado. Resultados exigem evidências registradas; autoria vem do contexto MCP, a revisão fica pendente e nenhum driver é promovido automaticamente.")]
+     Description("Verifica uma assinatura de chave de agente sobre discovery.v1 e registra o payload confirmado. Resultados exigem evidências registradas; a identidade é o fingerprint da chave, a revisão fica pendente e nenhum driver é promovido automaticamente.")]
     public async Task<SubmissionResult> SubmitDiscovery(
-        [Description("Envelope discovery.v1 conforme contracts/discovery.v1.schema.json.")] DiscoveryInput discovery,
-        ClaimsPrincipal principal,
+        [Description("Envelope assinado; payload_json contém discovery.v1, acompanhado de chave pública SPKI e assinatura ECDSA P-256.")] SignedDiscoveryRequest request,
         CancellationToken cancellationToken = default)
     {
-        var (authorId, displayName) = GetAuthor(principal);
-        var result = await database.SubmitDiscoveryAsync(discovery, authorId, displayName, cancellationToken);
+        var agent = AgentSignatureProtocol.Verify(
+            request.PayloadJson, request.PublicKeySpkiBase64, request.SignatureBase64, "discovery.v1");
+        var discovery = AgentSignatureProtocol.ParsePayload<DiscoveryInput>(request.PayloadJson);
+        var result = await database.SubmitDiscoveryAsync(discovery, agent, cancellationToken);
         if (!result.Duplicate)
         {
             await hub.Clients.Group(KnowledgeHub.ProjectGroup).SendAsync(
                 "knowledge.changed", new { project_id = "nx809j", latest_seq = result.Sequence }, cancellationToken);
         }
         return result;
-    }
-
-    private static (string AuthorId, string DisplayName) GetAuthor(ClaimsPrincipal principal)
-    {
-        var authorId = principal.FindFirstValue(ClaimTypes.NameIdentifier)
-            ?? throw new UnauthorizedAccessException("Identidade autenticada necessária para registrar dados via MCP.");
-        var displayName = principal.Identity?.Name
-            ?? throw new UnauthorizedAccessException("Perfil autenticado sem nome de exibição.");
-        return (authorId, displayName);
     }
 }

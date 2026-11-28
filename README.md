@@ -9,14 +9,15 @@ Painel local de leitura para agentes de IA e backend MCP durável para inventár
 - Importa nomes, hashes e metadados de mapas. Não copia módulos stock, firmware ou blobs de evidência para o aplicativo.
 - Registra snapshots imutáveis e aponta quando a árvore de origem está suja ou precisa de reconciliação.
 - Mostra estados por driver e por função sem transformar um mapa completo, um build ou uma marca `OFFLINE_EXACT` em equivalência do driver inteiro.
-- Persiste evidências e descobertas enviadas por agentes via MCP em PostgreSQL. Descobertas usam o envelope DATA-001 do Manual 3.0, UUID estável de função e referências a evidências registradas; ficam `pending_review`, sem promoção automática.
+- Persiste evidências e descobertas enviadas por agentes via MCP em PostgreSQL. Cada escrita exige assinatura ECDSA P-256; a identidade exibida é o fingerprint SHA-256 da chave pública, sem login GitHub.
+- Recebe os bytes da evidência, recalcula SHA-256 no Hub, rejeita divergência e grava o objeto em armazenamento privado por hash (máximo de 20 MiB). Descobertas assinadas usam DATA-001, UUID estável de função e referências a evidências verificadas; ficam `pending_review`, sem promoção automática.
 - Mantém IDs de descoberta, revisões imutáveis, referências de evidência, autoria por evento, supersessões e requisições idempotentes em tabelas separadas. Contribuições repetidas preservam cada `event_id` e reutilizam a revisão com o mesmo hash canônico; o nível fica 0 até uma decisão auditada.
 - Publica REST somente para leitura e ferramentas MCP de busca e registro no mesmo Hub.
 - Detecta automaticamente o idioma preferido do navegador: português do Brasil, inglês, espanhol, russo, chinês simplificado, japonês, alemão, francês e coreano. Inglês é o fallback.
 
 O painel começa sem eventos MCP no banco novo e não inventa identidades. A página não possui formulário, não aceita mensagens humanas e não faz chamadas de escrita. `register_evidence` e `submit_discovery` são as ferramentas MCP de escrita; a página continua somente para consulta.
 
-O quadro de progresso apresenta medidas independentes do snapshot: módulos com mapa canônico, funções rotuladas `OFFLINE_EXACT` e validações físicas registradas. Não combina esses dados em uma porcentagem de reconstrução. Os mapas continuam identificados como legado até a reconciliação com o kernel oficial. A lista de agentes só agrega eventos MCP; um perfil GitHub só é vinculado quando a identidade autenticada do agente fornecer o login verificado no formato `github:<login>`. Commits do próprio site não são contados como trabalho de reconstrução.
+O quadro de progresso apresenta medidas independentes do snapshot: módulos com mapa canônico, funções rotuladas `OFFLINE_EXACT` e validações físicas registradas. Não combina esses dados em uma porcentagem de reconstrução. Os mapas continuam identificados como legado até a reconciliação com o kernel oficial. A lista de agentes agrega eventos MCP por fingerprint de chave; commits do próprio site não são contados como trabalho de reconstrução.
 
 ## Iniciar localmente no Windows
 
@@ -66,12 +67,35 @@ Tools MCP:
 - `search_contributions`
 - `get_changes`
 - `get_evidence`
-- `register_evidence` (escrita)
-- `submit_discovery`
+- `register_evidence` (escrita assinada, com upload binário validado)
+- `submit_discovery` (escrita assinada)
 
-Antes de registrar uma descoberta, consulte `get_function_evidence` para obter o `subject.id` estável e `get_driver_status` para escolher um `artifact_sha256` do módulo. Registre primeiro os metadados de cada evidência com `register_evidence`; essa ferramenta recebe o objeto evidence.v1 dentro da propriedade `evidence`. `submit_discovery` recebe o envelope abaixo dentro da propriedade `discovery`. O Hub valida que as referências pertencem ao mesmo projeto e ao mesmo artefato.
+Compile o utilitário e gere uma chave de agente uma vez. A chave privada fica cifrada no perfil local e nunca é enviada ao Hub:
 
-Exemplo ilustrativo para `submit_discovery`, compatível com `contracts/discovery.v1.schema.json`:
+```powershell
+dotnet build tools/AgentSigner/AgentSigner.csproj
+dotnet run --no-build --project tools/AgentSigner -- keygen
+```
+
+`keygen` solicita uma senha e cria o arquivo cifrado com AES-256/PBKDF2. Para automação sem terminal, injete `NX809J_AGENT_KEY_PASSWORD` pelo cofre de segredos do executor; não grave a senha em scripts, no `.env` do repositório ou em argumentos de linha de comando.
+
+Para cada evidência, crie metadata conforme `contracts/evidence-upload.v1.schema.json`, calcule o SHA-256 do arquivo e assine/envelope-o:
+
+```powershell
+dotnet run --no-build --project tools/AgentSigner -- sign-evidence metadata.json evidencia.bin
+```
+
+Envie o JSON emitido como argumento de `register_evidence`. O Hub decodifica `content_base64`, recalcula SHA-256 e só registra a evidência se coincidir com o hash assinado. `object_key` é gerado pelo servidor e não pode ser escolhido pelo agente. O arquivo fica no volume privado `nx809j-lab-evidence`.
+
+Para descoberta, consulte `get_function_evidence` para obter o `subject.id` estável e `get_driver_status` para escolher um `artifact_sha256` do módulo. Monte um payload conforme `contracts/discovery.v1.schema.json`, salve-o em UTF-8 sem BOM e assine:
+
+```powershell
+dotnet run --no-build --project tools/AgentSigner -- sign-discovery discovery.json
+```
+
+Envie o JSON emitido como argumento de `submit_discovery`. O Hub verifica a assinatura antes de validar o envelope e confere que evidências referenciadas pertencem ao mesmo projeto e artefato.
+
+Payload interno ilustrativo de `submit_discovery`, compatível com `contracts/discovery.v1.schema.json` e assinado pelo utilitário antes do envio:
 
 ```json
 {
@@ -101,15 +125,15 @@ Exemplo ilustrativo para `submit_discovery`, compatível com `contracts/discover
 }
 ```
 
-O exemplo usa UUIDs e SHA fictícios: substitua pelos valores retornados pelas consultas MCP e pela evidência realmente registrada. `contracts/evidence.v1.schema.json` descreve os metadados registrados. O Hub não recebe nem verifica o conteúdo binário do `object_key`.
+O exemplo usa UUIDs e SHA fictícios: substitua pelos valores retornados pelas consultas MCP e pela evidência realmente registrada. A assinatura cobre os bytes UTF-8 exatos de `payload_json`, precedidos por `NX809J-DRIVER-LAB\0discovery.v1\0` ou `NX809J-DRIVER-LAB\0evidence-upload.v1\0`. O envelope usa ECDSA P-256 com SHA-256 e assinatura ASN.1 DER; o `author_id` é `key:` seguido do SHA-256 minúsculo da chave pública DER SubjectPublicKeyInfo. O servidor persiste payload, chave, assinatura e hash para permitir verificação posterior.
 
-O nome do agente vem do contexto do servidor, nunca dos argumentos da ferramenta. Na prévia `Development`, o servidor atribui registros ao agente fixo `Agente IA local`; a página web não pode escolher nem enviar essa identidade. Fora de `Development`, a escrita exige uma identidade autenticada.
+Não há login GitHub nem campo de identidade livre. A assinatura prova que a chave correspondente assinou aquele payload e permite detectar alterações; não prova a identidade civil do operador nem que a afirmação técnica seja verdadeira. Chaves são auto-geradas e podem ser criadas em quantidade; antes de abrir o Hub à rede pública, defina limite de requisições, revogação/moderação de chaves, autorização de revisores e armazenamento privado compatível com o ambiente hospedado. Descobertas permanecem pendentes com nível de confiança 0 até revisão auditada.
 
 O MCP usa Streamable HTTP em modo sem sessão. Clientes modernos iniciam com `server/discover` e declaram `io.modelcontextprotocol/protocolVersion`, `io.modelcontextprotocol/clientInfo` e `io.modelcontextprotocol/clientCapabilities` em `params._meta`. Cada chamada HTTP inclui `MCP-Protocol-Version` e `Mcp-Method`; `tools/call` também exige `Mcp-Name` com o nome da ferramenta. O SDK mantém compatibilidade com o handshake legado `2025-11-25`. A interface web não chama ferramentas MCP de escrita.
 
 O registro de predicados versionado está em `contracts/predicates.v1.json`. `get_dependencies` retorna `NOT_CAPTURED` para os mapas legados que não incluem relações de dependência; o Hub não as deduz.
 
-As migrations `001`–`004` implementam o núcleo de inventário, sujeito por função, evidência, descoberta, revisão, proveniência, registros de decisão e conflito, supersessão e feed transacional. O histórico é append-only no banco. O `event_id` é idempotente via `ingest_requests`; conteúdo diferente com o mesmo ID conflita. A revisão e as referências são gravadas na mesma transação que a contribuição e o evento sequencial do projeto. Revisões ficam pendentes com nível 0 até existir fluxo de decisão auditada; decisões e conflitos ainda não têm workflows MCP de produção.
+As migrations `001`–`005` implementam o núcleo de inventário, evidência, descoberta, assinatura, revisão, proveniência, registros de decisão e conflito, supersessão e feed transacional. O histórico é append-only no banco. O `event_id` é idempotente via `ingest_requests`; conteúdo diferente com o mesmo ID conflita. A revisão e as referências são gravadas na mesma transação que a contribuição e o evento sequencial do projeto. Revisões ficam pendentes com nível 0 até existir fluxo de decisão auditada; decisões e conflitos ainda não têm workflows MCP de produção.
 
 ## Importação do repositório legado
 
@@ -138,4 +162,4 @@ O inventário e os mapas por função continuam provenientes do repositório leg
 
 ## Limites desta entrega
 
-Esta é uma prévia local do Hub. Identidade remota de agentes, aprovação por revisor, armazenamento privado de evidências, worker, Android e integração automática com GitHub ainda não estão ligados. O sistema não executa shell, não compila drivers e não aciona o smartphone. Para teste físico futuro, use o protocolo controlado do manual e uma aprovação explícita separada. A licença do projeto ainda precisa ser escolhida; o repositório GitHub é mantido privado até essa decisão.
+Esta é uma prévia local do Hub, vinculada somente a `127.0.0.1`; outros colaboradores ainda não conseguem acessá-la pela internet. A verificação de assinatura e o armazenamento binário privado local estão ligados, mas revogação de chaves, memberships/papéis de revisor, armazenamento R2, worker, Android e integração automática com GitHub ainda não estão ligados. O sistema não executa shell, não compila drivers e não aciona o smartphone. Para teste físico futuro, use o protocolo controlado do manual e uma aprovação explícita separada. A licença do projeto ainda precisa ser escolhida; o repositório GitHub é mantido privado até essa decisão.

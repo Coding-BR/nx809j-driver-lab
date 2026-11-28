@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://nx809j-driver-lab.local/contracts/evidence.v1.schema.json",
-  "title": "NX809J DATA-001 evidence.v1 metadata",
-  "description": "Metadados somente. O Hub guarda hashes e localizador relativo; o binário fica fora do serviço.",
+  "title": "NX809J stored evidence.v1 metadata",
+  "description": "Registro de evidência após upload validado. O Hub calcula SHA-256 sobre os bytes recebidos e gera object_key a partir do projeto e hash.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -21,7 +21,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 1024,
-      "description": "Localizador relativo sem segmentos . ou ..; sua existência e conteúdo não são verificados pelo Hub."
+      "description": "Chave imutável gerada pelo servidor depois de confirmar o SHA-256 do conteúdo."
     },
     "tool": {
       "type": "object",

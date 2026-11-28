@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nx809j-driver-lab.local/contracts/signed-discovery-request.v1.schema.json",
+  "title": "NX809J signed discovery MCP request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["payload_json", "public_key_spki_base64", "signature_base64"],
+  "properties": {
+    "payload_json": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 65536,
+      "contentMediaType": "application/json",
+      "description": "Texto UTF-8 exato assinado; seu objeto precisa obedecer discovery.v1.schema.json. Máximo de 64 KiB em bytes UTF-8."
+    },
+    "public_key_spki_base64": { "type": "string", "minLength": 1, "maxLength": 1024 },
+    "signature_base64": { "type": "string", "minLength": 1, "maxLength": 256 }
+  },
+  "x-signature": {
+    "algorithm": "ECDSA-P256-SHA256-DER",
+    "message": "UTF8('NX809J-DRIVER-LAB\\0discovery.v1\\0') || UTF8(payload_json)",
+    "identity": "key:<lowercase SHA-256 of DER SubjectPublicKeyInfo>",
+    "signature_format": "ASN.1 DER sequence"
+  }
+}
