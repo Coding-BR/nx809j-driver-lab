@@ -1,0 +1,83 @@
+{
+  "report_schema": "nx809j-device-kheaders-analysis/v1",
+  "report_type": "running-device-kheaders-artifact-analysis",
+  "generated_utc": "2026-11-29T12:20:08Z",
+  "collection": {
+    "method": "nx809j-driver-lab-mcp collect_nx809j_kheaders_module via adb exec-out su 0 cat",
+    "model": "NX809J",
+    "remote_path": "/system_dlkm/lib/modules/kheaders.ko",
+    "artifact_sha256": "b671cf5f3e1abce9335cb03d2b3c98891123612aa25e9d149ed8e027256f27ad",
+    "artifact_bytes": 4319178,
+    "artifact_storage": "local-only; module binary and extracted headers are not uploaded"
+  },
+  "module_identity": {
+    "elf_type": "ET_REL",
+    "elf_class": 64,
+    "endianness": "little",
+    "machine": "AArch64",
+    "name": "kheaders",
+    "scmversion": "gf1bdb13583da",
+    "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+    "matches_running_device_release": true
+  },
+  "embedded_header_archive": {
+    "elf_section": ".rodata",
+    "elf_section_bytes": 4304180,
+    "compression": "xz",
+    "uncompressed_tar_bytes": 34082304,
+    "uncompressed_tar_sha256": "77450e68707a81b68cc3cfe60a4aac70ee4574c56a67d0e70de000f4dd641258",
+    "tar_member_count": 6929,
+    "extracted_regular_file_bytes": 28844559,
+    "content_roots": [
+      "include/",
+      "arch/arm64/include/"
+    ],
+    "contains_generated_autoconf_header": true,
+    "contains_module_symvers": false,
+    "extraction_source": "kernel_platform/common/kernel/gen_kheaders.sh"
+  },
+  "official_tree_header_comparison": {
+    "tree_relative_path": "kernel_platform/common",
+    "git_metadata_at_requested_tree_root": false,
+    "archive_header_file_count": 6589,
+    "byte_matches_after_applying_kernel_archive_comment_stripping": 6519,
+    "headers_missing_from_official_tree": 59,
+    "headers_with_content_differences": 11,
+    "different_headers": [
+      "include/linux/iova.h",
+      "include/linux/swiotlb.h",
+      "include/trace/hooks/iommu.h",
+      "include/uapi/linux/netfilter/xt_RATEEST.h",
+      "include/uapi/linux/netfilter/xt_connmark.h",
+      "include/uapi/linux/netfilter/xt_dscp.h",
+      "include/uapi/linux/netfilter/xt_mark.h",
+      "include/uapi/linux/netfilter/xt_tcpmss.h",
+      "include/uapi/linux/netfilter_ipv4/ipt_ECN.h",
+      "include/uapi/linux/netfilter_ipv4/ipt_ttl.h",
+      "include/uapi/linux/netfilter_ipv6/ip6t_hl.h"
+    ],
+    "interpretation": "Most archived headers match after applying the exact comment-removal step in gen_kheaders.sh, but source differences prevent claiming this checkout is an exact source identity for the running kernel. The 59 absent headers are generated ARM64 include headers."
+  },
+  "module_symbol_crcs": {
+    "encoding": "CONFIG_EXTENDED_MODVERSIONS parallel __version_ext_names and little-endian __version_ext_crcs",
+    "referenced_symbols": {
+      "kernel_kobj": "45e1f39a",
+      "sysfs_create_bin_file": "b23e52fc",
+      "sysfs_remove_bin_file": "77350175",
+      "memcpy": "8a7493b2",
+      "module_layout": "e976b219"
+    },
+    "stock_reference_module_layout_crc": "e976b219",
+    "docker_candidate_module_layout_crc": "de6485ed",
+    "device_kheaders_matches_stock_layout_crc": true,
+    "docker_candidates_match_device_layout_crc": false
+  },
+  "decision": "DEVICE_HEADERS_RECOVERED; DOCKER_CANDIDATES_REMAIN_ON_HOLD",
+  "limitations": [
+    "The archive contains kernel and arm64 header files, including generated autoconf.h, but not Module.symvers or the complete build output needed to build arbitrary external modules.",
+    "The matching module_layout CRC anchors this kheaders module to the stock reference ABI; it does not prove semantic equivalence of a reconstructed driver or compatibility of symbols not listed in this module.",
+    "The embedded header-generation script strips comments except SPDX lines, so the archive is not a byte-for-byte copy of source headers.",
+    "The local extracted module and headers are intentionally excluded from GitHub; only hashes and analysis metadata are public."
+  ],
+  "next_action": "Reconcile the 11 source-header differences and identify the source/configuration revision represented by the requested tree; then locate the exact target Module.symvers or otherwise establish every imported symbol CRC before building or loading reconstructed candidates. Keep candidates with module_layout CRC de6485ed on HOLD."
+}
