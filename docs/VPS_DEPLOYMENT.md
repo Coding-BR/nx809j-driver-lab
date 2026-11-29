@@ -6,7 +6,8 @@ The `docker-compose.vps.yml` profile deploys the Hub and PostgreSQL behind the e
 
 - The Hub is routed at `https://redmagic.idealcreative.com.br`; HTTP redirects to HTTPS.
 - PostgreSQL is attached only to the internal `nx809j-redmagic-data` network and has no published port.
-- The public profile sets `LAB_ENABLE_MCP=false`. Public REST endpoints are read-only; the signed MCP write endpoint remains unavailable until memberships, key revocation, moderation, request limits, and isolation checks are implemented.
+- The production Coolify profile (`docker-compose.coolify.yml`) sets `LAB_ENABLE_MCP=true`. Public REST endpoints remain read-only; MCP accepts signed `register_evidence` and `submit_discovery` calls with ECDSA P-256, HTTP and per-key limits, private evidence storage, and append-only records. New submissions stay pending at trust level 0. The Hub exposes no ADB, root, build, or deployment command; phone commands remain local to each contributor's desktop MCP. See [`agent-access-control.md`](agent-access-control.md).
+- The older standalone profile (`docker-compose.vps.yml`) keeps `LAB_ENABLE_MCP=false`. Do not infer the Coolify production setting from that separate profile.
 - The database password belongs only in the server-side `/home/ubuntu/nx809j-driver-lab-redmagic/.env` file with mode `0640` and group `ubuntu`. The Compose stack mounts that file read-only; the Hub reads it through a secret-file path, and the Postgres entrypoint extracts the password at startup. Never put it in Coolify variables, Git, or a deployment archive.
 - `data/legacy-import.json` is a metadata-only baseline snapshot stored outside Git at `/home/ubuntu/nx809j-driver-lab-redmagic/data/legacy-import.json`. The production bind mount keeps that source available when Coolify checks out the public repository into a separate directory. The imported source reports an unclean legacy worktree; that status remains visible in the Hub.
 
@@ -37,6 +38,19 @@ This Coolify-specific Compose file deploys only the Hub. PostgreSQL remains the 
 The older standalone deployment uses `docker-compose.vps.yml` to create both Hub and PostgreSQL. Once the Hub is healthy in Coolify, remove only the old standalone Hub container. Keep the existing database container, PostgreSQL volume, evidence volume, internal network, server `.env`, and metadata snapshot.
 
 The custom host name and HTTP-to-HTTPS redirect are provided by the Compose Traefik labels. Do not add a second Coolify-managed domain route for the same host while using raw mode.
+
+## Snapshot age and source freshness
+
+The dashboard shows the import date and time alongside the source commit and
+worktree state. Snapshot IDs are derived from the source and kernel manifests;
+regenerating unchanged inputs yields the same ID, and the database preserves
+that snapshot as immutable history. An older import timestamp alone does not
+mean the source changed. Compare the snapshot manifest hash with a newly
+generated local metadata import before deciding to publish another snapshot.
+
+The importer reads the legacy and official trees without changing them and
+copies metadata only. Keep dirty source status visible; do not substitute an
+older clean branch just to make the dashboard appear current.
 
 ## Verify after deployment
 

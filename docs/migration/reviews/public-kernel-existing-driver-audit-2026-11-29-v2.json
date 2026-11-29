@@ -1,0 +1,401 @@
+{
+  "schema": "nx809j.public-kernel-existing-driver-audit.v1",
+  "generated_utc": "2026-11-29T05:43:44+00:00",
+  "decision": "EXISTING_PUBLIC_SOURCES_ARE_HISTORICAL_CANDIDATES_ONLY",
+  "policy": {
+    "legacy_source_writes": false,
+    "public_kernel_repo_writes": false,
+    "official_tree_writes": false,
+    "stock_binary_included": false,
+    "automatic_path_mapping": false,
+    "automatic_driver_promotion": false
+  },
+  "manual_reference": {
+    "document": "NX809J Driver Lab Manual v3 with Migration Appendix",
+    "requirements": [
+      "MIG-003",
+      "MIG-004",
+      "MIG-005"
+    ],
+    "local_extracted_text": {
+      "filename": null,
+      "sha256": null
+    }
+  },
+  "legacy_source": {
+    "repository": "https://github.com/Coding-BR/zte-kernel-nx809j-drivers.git",
+    "commit": "52d5f8deea2abed326e90fb27bd3d67700f29b4a",
+    "working_tree_clean": true,
+    "drivers": {
+      "zte_ir": {
+        "reconstruction_map": {
+          "path": "kernel_development/drivers/reconstructed/zte_ir/reconstruction_map.json",
+          "sha256": "3720113b28c49a6d3ecab812178b7eebbdd2e4446061373198805c496cc5a17d",
+          "function_count": 8,
+          "review_status": null,
+          "semantic_equivalence": null,
+          "independent_review": "pending; tracked separately by gate O10"
+        },
+        "stock_artifact": {
+          "path": "reference_modules/full_vendor_boot/zte_ir.ko",
+          "size": 26736,
+          "sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1",
+          "matches_map_stock_sha256": true
+        }
+      },
+      "zlog_common": {
+        "reconstruction_map": {
+          "path": "kernel_development/drivers/reconstructed/zlog_common/reconstruction_map.json",
+          "sha256": "52dd8bc70738d3e0b23ede796fc8a7cea8e036425614db1cd195a09ba536b8dd",
+          "function_count": 13,
+          "review_status": null,
+          "semantic_equivalence": null,
+          "independent_review": "pending; tracked separately by gate O10"
+        },
+        "stock_artifact": {
+          "path": "reference_modules/full_vendor_boot/zlog_common.ko",
+          "size": 34712,
+          "sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+          "matches_map_stock_sha256": true
+        }
+      },
+      "zte_tpd": {
+        "reconstruction_map": {
+          "path": "kernel_development/drivers/reconstructed/zte_tpd/reconstruction_map.json",
+          "sha256": "9f89609f60f9985fd60638c5d3d1d6c44f81a3482c4503265001605349c0b7ea",
+          "function_count": 367,
+          "review_status": "PASS_WITH_HARDENING_DEVIATION",
+          "semantic_equivalence": "MIXED_OFFLINE_EXACT_AND_HARDENED_DEVIATION",
+          "independent_review": "NOT_PERFORMED"
+        },
+        "stock_artifact": {
+          "path": "reference_modules/full_vendor_boot/zte_tpd.ko",
+          "size": 633536,
+          "sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+          "matches_map_stock_sha256": true
+        }
+      }
+    }
+  },
+  "public_kernel_repository": {
+    "remote": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube.git",
+    "reference": "HEAD",
+    "commit": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "remote_branch_checked": "main",
+    "remote_branch_commit": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "remote_branch_matches_reference": true,
+    "checkout_branch": "main",
+    "checkout_working_tree_dirty": true,
+    "checkout_tracked_change_count": 51,
+    "comparison_uses_commit_tree_not_working_tree": true
+  },
+  "official_tree": {
+    "label": "NX809J_Android16_kernel(6.12.23)",
+    "git_metadata_present": false,
+    "full_source_identity": "UNPROVEN"
+  },
+  "drivers": {
+    "zte_ir": {
+      "latest_source": {
+        "path": "kernel_development/drivers/zte_ir/zte_ir.c",
+        "sha256": "4bfcc92209bb0a1dd58b58f072856b29935aa7726e13e60d573ac55000ac1b27"
+      },
+      "public_integrated_source": {
+        "path": "kernel_platform/common/drivers/soc/qcom/zte/zte_ir/zte_ir.c",
+        "sha256": "e107fd7bbcfea9cd9ac7107d62557b4d9916a2442db217496b5c7d5ecfa03d42",
+        "matches_latest_source_raw": false,
+        "matches_latest_source_after_crlf_normalization": false,
+        "mapped_name_occurrences": 8,
+        "mapped_function_count": 8
+      },
+      "second_public_copy": {
+        "path": "vendor/qcom/opensource/zte-drivers/zte_ir/zte_ir.c",
+        "sha256": "e107fd7bbcfea9cd9ac7107d62557b4d9916a2442db217496b5c7d5ecfa03d42",
+        "byte_identical_to_integrated_copy": true,
+        "mapped_name_occurrences": 8
+      },
+      "build_integration": {
+        "root_makefile_path": "kernel_platform/common/drivers/soc/qcom/zte/Makefile",
+        "root_makefile_sha256": "eb96fca82b5869aac2b9ecc3fbd82d0f33d931d5cfaaddd6a0cb55a61c37062e",
+        "root_makefile_references_module": true,
+        "vendor_copy_parent_reference_found": true
+      },
+      "latest_static_status": {
+        "candidate_sha256": "1a1d1362729f91510ec7dca7ffb1c4865105abef8c3ded90f7c8b00a6d8d4ffc",
+        "offline_gates": "O0-O9 PASS",
+        "independent_review": "O10 INCOMPLETE",
+        "hardware_validation": "DEFERRED"
+      },
+      "interpretation": "The public integrated source is a distinct historical implementation. Matching mapped names do not transfer the latest source's gates or prove semantic equivalence.",
+      "path_mapping_to_official_tree": null
+    },
+    "zlog_common": {
+      "mapped_function_count": 13,
+      "public_paths_containing_zlog_common": [],
+      "mapped_names_found_anywhere_in_public_tree": [
+        "zlog_client_notify",
+        "zlog_client_record",
+        "zlog_register_client",
+        "zlog_unregister_client"
+      ],
+      "mapped_name_source_occurrences": {
+        "zlog_register_client": [
+          "vendor/qcom/opensource/display-drivers/msm/zte_disp/zte_disp_zlog.c"
+        ]
+      },
+      "client_source": {
+        "path": "vendor/qcom/opensource/display-drivers/msm/zte_disp/zte_disp_zlog.c",
+        "sha256": "4a08c1b43ebadf91df448767f3736a6d1de34f2f0af77ab5dddf2c91ccc146ff",
+        "mapped_name_occurrences": [
+          "zlog_register_client"
+        ],
+        "line_of_zlog_register_client": 13
+      },
+      "build_metadata_reference_found": false,
+      "build_metadata_reference_paths": [],
+      "path_mapping_to_official_tree": null
+    },
+    "zte_tpd": {
+      "mapped_function_count": 367,
+      "distinct_mapped_names": 367,
+      "public_integrated_tree": {
+        "path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd",
+        "tracked_path_count": 499,
+        "c_file_count": 488,
+        "mapped_names_with_exact_text_occurrences": 354,
+        "source_file_basename_intersection": 293,
+        "current_map_source_file_count": 365,
+        "current_source_files_present": 365,
+        "exact_content_equal_files": 0,
+        "equal_after_crlf_normalization_files": 6,
+        "different_file_samples": [
+          {
+            "source_file": "_inline_copy_from_user.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/_inline_copy_from_user.c",
+            "latest_sha256": "82d7d10642b1aafe251edab2f21bf6100ab6176e5e684c7fcf67d42252f58ae4",
+            "public_commit_sha256": "45b2caeb5f8470b798ef28076c5eb57422e790dcd5733baef591715df16dc736"
+          },
+          {
+            "source_file": "cancel_report_lcd_state_delayed_work.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/cancel_report_lcd_state_delayed_work.c",
+            "latest_sha256": "137efb02e70c3745d604bcd793678f97b344e7449879eb88fe88c99f501b5ed0",
+            "public_commit_sha256": "e03ebfb3d963e2b103f8359a77a360704df8c81ce101e37f1e5c5a7a64abb4e2"
+          },
+          {
+            "source_file": "cleanup_module.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/cleanup_module.c",
+            "latest_sha256": "a02afad9f13478f10d1e18a255f41cea03d4e310ed96401c1e3c5e036ff8634e",
+            "public_commit_sha256": "c9479088a372dbdac7cb2622f445d738b044784b322e8daeb444bf81fc42b587"
+          },
+          {
+            "source_file": "display_rotation_show.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/display_rotation_show.c",
+            "latest_sha256": "3875987cb2265174a8b5b386d5c03fe69470b00d6ac567d8e7066bf632012683",
+            "public_commit_sha256": "acc459282561a90b2631a4ca962a976aeb7619c806c977c364f32a05d57cae4f"
+          },
+          {
+            "source_file": "get_fake_sleep.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/get_fake_sleep.c",
+            "latest_sha256": "345053c0b2b418c60ad54f067969e3ee1ec5d8000b48b102f2346b7418fda8d9",
+            "public_commit_sha256": "83d783e21a5b0e1fa2af4640c190c33e7864098aeb67d74e3d1c205b2b0f9a85"
+          },
+          {
+            "source_file": "get_finger_lock_flag.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/get_finger_lock_flag.c",
+            "latest_sha256": "45b53024cf76f1a21274373edb62bd6d1827bab2989e80a22808e4710d6b51c8",
+            "public_commit_sha256": "ec375f1dc33fd231e2d277be7ec55867dbf2784348897615acc5e65f05cfc590"
+          },
+          {
+            "source_file": "get_follow_hand_level.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/get_follow_hand_level.c",
+            "latest_sha256": "4c0a866ad689a14d38ecd8d4156baf98212668bc0b01943eba5555a0dbd85235",
+            "public_commit_sha256": "aed33b2612f5c7887979a65c8513d73ed5863438a989ab48fe167d7ddb6abbd3"
+          },
+          {
+            "source_file": "get_one_key.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/get_one_key.c",
+            "latest_sha256": "227262de2309d522ca4a8ea8dc8c9f7987e63c29294ae7d9a185c837bf1d1494",
+            "public_commit_sha256": "6f40c3d8b79f2fd04e0f0d6fee1408b4ac8270e77f76a28d32b247781f5a9c2b"
+          },
+          {
+            "source_file": "get_play_game.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/get_play_game.c",
+            "latest_sha256": "81649fd02313dd570032e775c27d3d68db855428054f9c739bfaa0f1517bb42c",
+            "public_commit_sha256": "487851c15c6c487c4f2d1cce1be40e803f54d2c0c7318f7bb664db91bf6a2f1f"
+          },
+          {
+            "source_file": "get_rotation_limit_level.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/get_rotation_limit_level.c",
+            "latest_sha256": "b73e48790261dd2cdd74e7abc01464592e5c1fe59fa8a2dd7add9dcc8b224a76",
+            "public_commit_sha256": "d981fc0981182928f8a0ab822d668eb397a84583115cbc905458475db256af3e"
+          },
+          {
+            "source_file": "get_screen_off_awake.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/get_screen_off_awake.c",
+            "latest_sha256": "3009bf043085fe3b8900f313c6c40347806729965d2a9330a717b24a75e615c5",
+            "public_commit_sha256": "b79400b5c502c2be25990abc7700e3ca19ed0d9531ea78c4a56a8540132ba66b"
+          },
+          {
+            "source_file": "get_tp_algo_item_id.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/get_tp_algo_item_id.c",
+            "latest_sha256": "f82f5049880f16e82fa37962263bfa1cefff8360ecf9d8d6f949cf1dcca03ff6",
+            "public_commit_sha256": "8568685103461b7c6f27aedb34e69c8eb3b26bf03b03ab3eeb06c300d298b5cd"
+          },
+          {
+            "source_file": "get_tp_chip_id.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/get_tp_chip_id.c",
+            "latest_sha256": "ffac3834152e6f0bcb24faa7fa4930de8e4c5efa389d22eb1fbd4964c0470485",
+            "public_commit_sha256": "3a4f77ad851842d84fe6b17c8ce62581d9e812d648e4159c200f0e407a922652"
+          },
+          {
+            "source_file": "get_tp_noise_show.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/get_tp_noise_show.c",
+            "latest_sha256": "ac7a2f3084b3c5b8fcdd65cdebe7647e75c1d053960799e8f310549736ddd650",
+            "public_commit_sha256": "67f839b193bc2f0ba783b9e2ce5916b8de76119f7ac10151414ae9c477745f8a"
+          },
+          {
+            "source_file": "get_tp_noise_store.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/get_tp_noise_store.c",
+            "latest_sha256": "d300ff7161cdc1da04ce820f4ac8d5d9bfc7e47504de0d6586fe1d3d94576757",
+            "public_commit_sha256": "1eabe8a00ddfdb8cbf91ef93377980f99768322de6cdb7666370d892af607c37"
+          },
+          {
+            "source_file": "get_tp_report_rate.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/get_tp_report_rate.c",
+            "latest_sha256": "065ad9a61cb7f89b4979dbd6f59839fcd92bc87429a8bc6bfa19248b07ebc352",
+            "public_commit_sha256": "1997da731cbf3ea573849dcb749684f6df03e8c3387c7419ac2dc4dd4c1e7fbe"
+          },
+          {
+            "source_file": "ghost_debug_read.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/ghost_debug_read.c",
+            "latest_sha256": "990bee158d87147421025105bec824f0c3bc4439e998eeed85254f3bef538ae1",
+            "public_commit_sha256": "af71b8c6acf53fd5cd903edb633fa4697e92b285c3665eb18cf770ca7d7bd6f0"
+          },
+          {
+            "source_file": "ghost_debug_write.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/ghost_debug_write.c",
+            "latest_sha256": "52f0aae83a08f72169eef95a259af47dbe1b2fc3621f1b453e21587a194d3ec5",
+            "public_commit_sha256": "8a50bf6b7c41d2f653f9b4ec336753a66b1c1b07f8d8708a9a42a3d4569eee43"
+          },
+          {
+            "source_file": "headset_state_show.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/headset_state_show.c",
+            "latest_sha256": "0eb521fbb202b64ab43d4cde7d54d3803877ec38e1aa13b9c85694ec8af8165e",
+            "public_commit_sha256": "4c59fccb54c1817765c13d0e4eb14a54631f25b5d06381ca1ec45d4175ae08e8"
+          },
+          {
+            "source_file": "headset_state_store.c",
+            "public_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/headset_state_store.c",
+            "latest_sha256": "26d1bee8044debfa7f0344d85de1c7c194f241c1bdb77610138d61b45e53b8d9",
+            "public_commit_sha256": "b91b3872d0113cb59f0926918832e25ac8308f0b6ab6b332236ebed671557b43"
+          }
+        ],
+        "kbuild_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/Makefile",
+        "kbuild_sha256": "6600f793bd72fbe845479ee37219c9356dc07b23765a5de10845b87bace93b40",
+        "module_name": "zte_tpd",
+        "wildcard_c_file_build": true,
+        "warning_suppressions": [
+          "-Wno-bitwise-op-parentheses",
+          "-Wno-compare-distinct-pointer-types",
+          "-Wno-implicit-function-declaration",
+          "-Wno-incompatible-library-redeclaration",
+          "-Wno-incompatible-pointer-types",
+          "-Wno-incompatible-pointer-types-discards-qualifiers",
+          "-Wno-int-conversion",
+          "-Wno-int-to-void-pointer-cast",
+          "-Wno-logical-op-parentheses",
+          "-Wno-pointer-to-int-cast",
+          "-Wno-return-type",
+          "-Wno-self-assign",
+          "-Wno-strict-prototypes",
+          "-Wno-uninitialized",
+          "-Wno-unused-but-set-variable",
+          "-Wno-unused-label",
+          "-Wno-unused-variable",
+          "-Wno-void-pointer-to-int-cast"
+        ]
+      },
+      "second_public_copy": {
+        "path": "vendor/zte/zte_tpd",
+        "tracked_path_count": 501,
+        "c_file_count": 488,
+        "same_blob_count_for_matching_basenames": 478
+      },
+      "build_integration": {
+        "parent_makefile_path": "kernel_platform/common/drivers/soc/qcom/Makefile",
+        "parent_makefile_sha256": null,
+        "parent_includes_zte_directory": false,
+        "zte_root_makefile_sha256": "eb96fca82b5869aac2b9ecc3fbd82d0f33d931d5cfaaddd6a0cb55a61c37062e",
+        "zte_root_makefile_references_module": true
+      },
+      "historical_analysis_claim": "The public analysis.md says approximately 919 functions but does not pin that claim to the current reconstruction map's stock SHA-256.",
+      "interpretation": "The public TPD implementation is substantially different from the current map sources. Its build suppresses type and declaration warnings; its historical claims do not transfer current stock identity or gate status.",
+      "path_mapping_to_official_tree": null
+    }
+  },
+  "build_metadata_references": [
+    {
+      "path": "kernel_platform/common/drivers/soc/qcom/zte/Makefile",
+      "line": 7,
+      "literal": "zte_ir",
+      "text": "obj-m += zte_ir/"
+    },
+    {
+      "path": "kernel_platform/common/drivers/soc/qcom/zte/Makefile",
+      "line": 13,
+      "literal": "zte_tpd",
+      "text": "obj-m += zte_tpd/"
+    },
+    {
+      "path": "kernel_platform/common/drivers/soc/qcom/zte/zte_ir/Makefile",
+      "line": 1,
+      "literal": "zte_ir",
+      "text": "obj-m += zte_ir.o"
+    },
+    {
+      "path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/Makefile",
+      "line": 10,
+      "literal": "zte_tpd",
+      "text": "obj-m += zte_tpd.o"
+    },
+    {
+      "path": "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd/Makefile",
+      "line": 11,
+      "literal": "zte_tpd",
+      "text": "zte_tpd-objs := globals.o $(obj-files)"
+    },
+    {
+      "path": "vendor/qcom/opensource/zte-drivers/zte_ir/Kbuild",
+      "line": 1,
+      "literal": "zte_ir",
+      "text": "obj-m += zte_ir.o"
+    },
+    {
+      "path": "vendor/zte/zte_tpd/Kbuild",
+      "line": 3,
+      "literal": "zte_tpd",
+      "text": "obj-m += zte_tpd.o"
+    },
+    {
+      "path": "vendor/zte/zte_tpd/Kbuild",
+      "line": 12,
+      "literal": "zte_tpd",
+      "text": "zte_tpd-y := globals.o $(obj-files)"
+    }
+  ],
+  "tooling": {
+    "script": {
+      "path": "tools/migration/audit_existing_public_driver_sources.py",
+      "sha256": "e46fa992b0f1637e2490ea0f2f3007b82a9a54aae1b57b45e99a8feb5f8a6dc9"
+    },
+    "python_version": "3.12.10",
+    "git_version": "git version 2.47.1.windows.1"
+  },
+  "required_before_source_update": [
+    "Work in a clean branch/worktree because the existing public kernel checkout has local tracked changes.",
+    "Choose one canonical module source path; remove duplicate copies only through a reviewed patch.",
+    "Port current source and build integration into a source snapshot with authenticated provenance.",
+    "Re-run the current stock-hash-bound offline gates on the exact candidate commit; do not inherit historical pass labels.",
+    "Keep zte_ir O10 and hardware validation pending until independent review and the controlled device protocol complete."
+  ]
+}

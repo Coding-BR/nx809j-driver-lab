@@ -78,6 +78,43 @@ python tools/migration/compare_official_root_to_reference_commit.py `
   --output docs/migration/official-root-reference-comparison-<date>.json
 ```
 
+## Existing drivers in the public kernel repository
+
+[`reviews/public-kernel-existing-driver-audit-2026-11-29-v2.json`](reviews/public-kernel-existing-driver-audit-2026-11-29-v2.json)
+checks the immutable public kernel commit and the clean legacy driver commit.
+The public `main` matched its remote at commit
+`efee6f411184886b0fbdaf63fc9db36b3ed96036` (17 July 2026), but its ZTE sources
+are historical implementations relative to the newer reconstructed source:
+
+- `zte_ir`: public integrated source differs from the latest source hash; its
+  eight matching names do not carry the latest source's O0–O9 gates or prove
+  semantic equivalence. O10 and hardware validation remain pending.
+- `zte_tpd`: 293 source basenames overlap, but only six files match after CRLF
+  normalization. The public tree builds a broad wildcard source set and
+  suppresses several compiler warnings; do not treat its historical analysis
+  as validation of the current stock module.
+- `zlog_common`: the commit has no provider path or build reference. The only
+  mapped name in C/H source is `zlog_register_client` in a display client.
+
+This means the kernel repository's `main` is current with its remote branch,
+while the driver source inside that branch is old relative to the current
+reconstruction work. Its local checkout also has tracked edits; the audit
+reads the immutable Git commit and never syncs or writes either repository.
+No destination path is approved. The extracted official tree remains
+unidentified, so driver migration stays **HOLD**.
+
+Reproduce the audit by passing an explicitly clean legacy checkout. The script
+refuses a dirty legacy tree and writes only its JSON report:
+
+```powershell
+python tools/migration/audit_existing_public_driver_sources.py `
+  --legacy-root <clean-legacy-driver-checkout> `
+  --kernel-repo <public-kernel-git-checkout> `
+  --reference <full-public-kernel-commit> `
+  --remote-branch main `
+  --output docs/migration/reviews/public-kernel-existing-driver-audit-<date>.json
+```
+
 ## Reproduce the scan
 
 Run against a clean, fixed legacy checkout and the official tree. The report

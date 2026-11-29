@@ -56,12 +56,14 @@ function renderOverview(item) {
   renderProgressMetric("hardware", item.hardwareValidatedCount, item.inventoryModuleCount);
   document.querySelector("#contributor-count").textContent = String(item.contributorCount ?? 0).padStart(2, "0");
   document.querySelector("#contribution-count").textContent = `${number(item.contributionCount)} ${t("agent_records")}`;
-  const sourceDate = item.importedAt ? new Intl.DateTimeFormat(locale).format(new Date(item.importedAt)) : sourceText.empty;
+  const sourceDate = item.importedAt
+    ? new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(item.importedAt))
+    : sourceText.empty;
   const sourceState = item.sourceWorktreeClean === false
     ? sourceText.dirty.replace("{count}", number(item.dirtyItemCount))
     : sourceText.clean;
   const sourceStamp = item.snapshotId
-    ? `${sourceText.kernel} ${escapeHtml(item.kernelVersion || "unknown")} · ${sourceText.target} ${escapeHtml(item.kernelSourceRoot || "not supplied")} · ${sourceText.sourceSet} ${number(item.kernelManifestFileCount)} ${sourceText.files} · ${sourceText.legacy} ${escapeHtml((item.sourceHead || "unknown").slice(0, 8))} · ${sourceState}`
+    ? `${sourceText.imported} ${escapeHtml(sourceDate)} · ${sourceText.kernel} ${escapeHtml(item.kernelVersion || "unknown")} · ${sourceText.target} ${escapeHtml(item.kernelSourceRoot || "not supplied")} · ${sourceText.sourceSet} ${number(item.kernelManifestFileCount)} ${sourceText.files} · ${sourceText.legacy} ${escapeHtml((item.sourceHead || "unknown").slice(0, 8))} · ${sourceState}`
     : sourceText.empty;
   document.querySelector("#source-stamp").textContent = sourceStamp;
   document.querySelector("#footer-source").textContent = item.snapshotId
