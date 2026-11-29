@@ -1,0 +1,79 @@
+{
+  "report_schema": "nx809j-device-touch-binding/v1",
+  "report_type": "running-device-touch-driver-binding",
+  "generated_utc": "2026-11-29T12:36:17Z",
+  "collection": {
+    "method": "local NX809J Driver Lab MCP with root-only, read-only proc/sysfs commands",
+    "model": "NX809J",
+    "kernel_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "device_serial_and_build_fingerprint": "omitted from public report"
+  },
+  "live_input_binding": {
+    "input_name": "synaptics_tcm_touch",
+    "input_index": "input7",
+    "input_handler": "event7",
+    "sysfs_driver": "synaptics_tcm_spi",
+    "spi_device": "spi19.0",
+    "spi_modalias": "spi:tcm-spi",
+    "device_tree_compatible": "synaptics,tcm-spi",
+    "device_tree_node": "/soc/qcom,qupv3_4_geni_se@1ac0000/spi@1a80000/synaptics_tcm@0",
+    "driver_module_sysfs_owner": "zte_tpd",
+    "driver_module_is_loaded": true,
+    "device_evidence": "The /proc/bus/input/devices entry identifies synaptics_tcm_touch; its sysfs driver link resolves to synaptics_tcm_spi, whose module link resolves to /sys/module/zte_tpd."
+  },
+  "device_stock_module_file": {
+    "paths": [
+      "/vendor/lib/modules/zte_tpd.ko",
+      "/vendor_dlkm/lib/modules/zte_tpd.ko"
+    ],
+    "size_bytes_each": 633536,
+    "sha256_each": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+    "matches_legacy_stock_reference": true,
+    "legacy_reference_path": "reference_modules/full_vendor_boot/zte_tpd.ko",
+    "duplicate_device_copies_match": true
+  },
+  "official_tree_source_and_build_integration": {
+    "tree_label": "NX809J_Android16_kernel(6.12.23)",
+    "git_metadata_at_tree_root": false,
+    "synaptics_spi_source_present": "vendor/qcom/opensource/touch-drivers/synaptics_tcm/synaptics_tcm_spi.c",
+    "synaptics_input_name_source": "vendor/qcom/opensource/touch-drivers/synaptics_tcm/synaptics_tcm_core.h",
+    "spi_source_registers_driver_name": "synaptics_tcm_spi",
+    "spi_source_matches_device_tree_compatible": "synaptics,tcm-spi",
+    "checked_kbuild_objects": [
+      "synaptics_tcm_core.o",
+      "synaptics_tcm_i2c.o",
+      "synaptics_tcm_touch.o"
+    ],
+    "spi_object_in_checked_kbuild_or_bazel_rule": false,
+    "expected_zte_tpd_source_paths_present": false,
+    "expected_zte_tpd_source_paths": [
+      "kernel_platform/common/drivers/soc/qcom/zte/zte_tpd",
+      "vendor/zte/zte_tpd"
+    ],
+    "meaning": "The requested tree contains the Synaptics SPI source, but its checked Kbuild and touch_modules.bzl rules omit the SPI object, and the zte_tpd module source paths are absent. The current tree therefore does not yet reproduce the module composition observed on the phone."
+  },
+  "dynamic_trace_preparation": {
+    "filtered_touch_dmesg_messages_collected": 0,
+    "interpretation": "No matching log lines were present in this snapshot; this does not imply the driver was inactive.",
+    "available_trace_events": [
+      "spi:spi_message_submit",
+      "spi:spi_message_start",
+      "spi:spi_message_done",
+      "spi:spi_transfer_start",
+      "spi:spi_transfer_stop",
+      "irq:irq_handler_entry",
+      "irq:irq_handler_exit",
+      "qup_spi_trace:spi_log_info"
+    ],
+    "capture_status": "No tracing state was changed and no physical touch sample was captured.",
+    "next_dynamic_step": "Temporarily enable the SPI message/transfer events around one controlled physical screen touch, save the trace, then disable the same events and restore the prior tracing_on state."
+  },
+  "decision": "ACTIVE_TOUCH_BINDING_CONFIRMED; OFFICIAL_BUILD_INTEGRATION_INCOMPLETE; RECONSTRUCTED_REPLACEMENT_REMAINS_ON_HOLD",
+  "limitations": [
+    "The sysfs driver and module links identify the live binding and its owning module; they do not expose the exact in-memory bytes after module load.",
+    "The matching on-disk SHA-256 proves both device files equal the preserved stock reference, not that a reconstructed candidate is semantically equivalent.",
+    "The official source tree has no Git metadata and its header comparison already found 11 differences from the device kheaders archive.",
+    "A complete target Module.symvers is still unavailable; reconstructed candidates with module_layout CRC de6485ed remain incompatible with the device/stock CRC e976b219."
+  ],
+  "next_action": "Capture a short, controlled SPI/IRQ trace during a real touchscreen tap; reconcile the observed zte_tpd plus Synaptics SPI composition with the exact stock function map before preparing any migration patch for the official tree."
+}
