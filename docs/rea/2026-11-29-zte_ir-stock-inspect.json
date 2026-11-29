@@ -1,0 +1,59 @@
+{
+  "schema": "nx809j.rea-stock-inspection-summary.v1",
+  "generated_utc": "2026-11-29T13:51:34Z",
+  "source": {
+    "repository": "Coding-BR/zte-kernel-nx809j-drivers",
+    "commit": "52d5f8deea2abed326e90fb27bd3d67700f29b4a"
+  },
+  "target": {
+    "path": "reference_modules/stock/zte_ir.ko",
+    "git_blob": "28d49b5bc61655520b1baf83af3aaa1684030d6d",
+    "sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1",
+    "bytes": 26736,
+    "format": "ELF",
+    "architecture": "arm64"
+  },
+  "reconstruction_map": {
+    "path": "kernel_development/drivers/reconstructed/zte_ir/reconstruction_map.json",
+    "git_blob": "7e6cc8f1b7904a8ab574d6038232a8cf9259ee73",
+    "sha256": "3720113b28c49a6d3ecab812178b7eebbdd2e4446061373198805c496cc5a17d",
+    "function_count": 8,
+    "independent_review": "pending (O10)",
+    "hardware_validation": "deferred"
+  },
+  "analysis": {
+    "tool": "rea-agents",
+    "version": "6.10.1",
+    "operation": "binary_overview",
+    "engine": {
+      "name": "Ghidra",
+      "version": "12.2"
+    },
+    "container_image": "nx809j-rea:6.10.1-ghidra-12.2",
+    "base_image": "node:24.22.1-bookworm-slim@sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c",
+    "evidence_id": "ev_f390287c50d07248a7d58a981eb159e5047f77e5e597bbe72690cdd7f0adf73c",
+    "analysis_profile_digest": "58f3eeb12480fca8b9fab644ffb7be8a1c3364aa0c75099fe9e1822a22176a50",
+    "inventory": {
+      "segments": 48,
+      "procedures": 56,
+      "defined_strings": 230,
+      "discovery_coverage": "unknown"
+    },
+    "confidence": "derived",
+    "authority": "shipped-artifact",
+    "raw_result_included": false
+  },
+  "execution_boundary": {
+    "network": "disabled",
+    "container_root": "read-only",
+    "target_mount": "read-only",
+    "official_kernel_tree_mounted": false,
+    "legacy_source_tree_mounted": false,
+    "binary_bytes_or_pseudocode_persisted": false
+  },
+  "limitations": [
+    "Inventory discovery coverage is unknown. Counts do not establish that all functions or strings were identified.",
+    "REA reports Ghidra 12.2 issue ghidra-10154 for certain AArch64 byte-offset switch shapes. This overview did not determine whether that shape occurs in zte_ir; verify any relevant switch against instructions and control flow.",
+    "This overview does not establish semantic equivalence, independent review, hardware behavior, or an approved source/build mapping in the official kernel."
+  ]
+}
