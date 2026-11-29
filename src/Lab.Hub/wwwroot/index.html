@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/app.css?v=20261129-toolchain-order">
+  <link rel="stylesheet" href="/app.css?v=20261129-project-guide">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -29,8 +29,8 @@
     </nav>
     <div class="top-actions">
       <a class="button button-primary button-small top-download" href="https://github.com/Coding-BR/nx809j-driver-lab-mcp" data-i18n="mcp_source">CÓDIGO DO MCP</a>
-      <a class="top-guide top-guide-secondary" href="https://github.com/Coding-BR/nx809j-driver-lab-mcp/blob/main/BUILD_FROM_SOURCE.md" data-i18n="build_source">GUIA BUILD</a>
-      <a class="top-guide" href="https://github.com/Coding-BR/nx809j-userdebug-rom" data-i18n="rom_source">ROM USERDEBUG</a>
+      <a class="top-guide" href="#guia" data-i18n="guide_nav">Guia</a>
+      <a class="top-guide top-guide-secondary" href="https://github.com/Coding-BR/nx809j-userdebug-rom" data-i18n="rom_source">ROM USERDEBUG</a>
       <span class="live-indicator"><i></i> <span>NX809J HUB</span></span>
     </div>
     <button class="menu-toggle" aria-label="Abrir menu" data-i18n-aria="menu_open" aria-expanded="false">☰</button>
@@ -44,7 +44,8 @@
         <h1><span data-i18n="hero_line1">OBSERVAR.</span><br><em data-i18n="hero_line2">MAPEAR.</em><br><span data-i18n="hero_line3">VALIDAR.</span></h1>
         <p class="hero-lede" data-i18n="hero_lede">Painel de leitura para agentes de IA: inventário, estado por driver, evidências e eventos registrados pelo MCP.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#drivers"><span data-i18n="hero_explore">Explorar inventário</span> <span>↘</span></a>
+          <a class="button button-primary" href="#guia" data-i18n="guide_title">Guia e repositórios</a>
+          <a class="button button-outline" href="#drivers" data-i18n="hero_explore">Explorar inventário</a>
           <a class="button button-outline button-paypal" href="https://www.paypal.com/donate/?business=adrianojr59%40gmail.com&amp;no_recurring=0&amp;item_name=NX809J%20Kernel%20Driver%20Reconstruction&amp;currency_code=USD" target="_blank" rel="noopener noreferrer"><span data-i18n="hero_donate">Doar via PayPal</span> <span>↗</span></a>
         </div>
         <div class="hero-footnote"><span class="tiny-dot"></span> <span data-i18n="hero_footnote">SOMENTE LEITURA · EVIDÊNCIA COM PROVENIÊNCIA · MCP PARA AGENTES</span></div>
@@ -107,6 +108,74 @@
       <div class="signal-stat"><strong id="stat-functions">—</strong><span data-i18n="stats_functions">IDENTIDADES DE<br>FUNÇÃO MAPEADAS</span></div>
       <div class="signal-stat signal-stat-alert"><strong id="stat-hardware">—</strong><span data-i18n="stats_hardware">VALIDADOS<br>NO APARELHO</span></div>
       <div class="signal-source"><span class="live-indicator"><i></i> <span data-i18n="stats_provenance">DADOS COM PROVENIÊNCIA</span></span><small id="source-stamp">Aguardando inventário</small></div>
+    </section>
+
+    <section class="section project-guide motion-reveal" id="guia" aria-labelledby="guide-heading">
+      <div class="section-heading guide-heading">
+        <h2 id="guide-heading" data-i18n="guide_title">Guia e repositórios</h2>
+        <p class="guide-intro" data-i18n="guide_intro">Siga a ordem para obter as fontes, preparar as ferramentas e acompanhar a integração de cada driver.</p>
+      </div>
+      <ol class="guide-steps" role="list">
+        <li id="guia-kernel">
+          <span class="guide-number" aria-hidden="true">01</span>
+          <div>
+            <h3 data-i18n="guide_kernel_title">Comece pelo kernel oficial</h3>
+            <p data-i18n="guide_kernel_body">Use Android 16 com Linux 6.12.23 como base. O código principal fica na pasta indicada abaixo.</p>
+            <code>NX809J_Android16_kernel(6.12.23)/kernel_platform/common</code>
+            <div class="guide-links">
+              <a href="https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube" data-i18n="guide_kernel_link">Repositório do kernel</a>
+              <a href="https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/tree/main/kernel_platform/common" data-i18n="guide_kernel_tree">Abrir kernel_platform/common</a>
+            </div>
+          </div>
+        </li>
+        <li id="guia-drivers">
+          <span class="guide-number" aria-hidden="true">02</span>
+          <div>
+            <h3 data-i18n="guide_drivers_title">Escolha o driver</h3>
+            <p data-i18n="guide_drivers_body">Confira no inventário o estado do driver e compare o mapa de funções, o SHA-256 do módulo e as atestações.</p>
+            <div class="guide-links">
+              <a href="https://github.com/Coding-BR/zte-kernel-nx809j-drivers" data-i18n="guide_drivers_link">Mapas e atestações</a>
+              <a href="#drivers" data-i18n="nav_drivers">Drivers</a>
+            </div>
+          </div>
+        </li>
+        <li id="guia-ferramentas">
+          <span class="guide-number" aria-hidden="true">03</span>
+          <div>
+            <h3 data-i18n="guide_tools_title">Prepare as ferramentas</h3>
+            <p data-i18n="guide_tools_body">Instale Git e Docker. Use as versões de REA, Ghidra e Clang ARM64 do manifesto. Valide o ReAgent e o Bridge com o caso de teste antes de usá-los no driver.</p>
+            <div class="guide-links">
+              <a href="#toolchain" data-i18n="nav_toolchain">Ferramentas</a>
+              <a href="https://github.com/Coding-BR/nx809j-driver-lab" data-i18n="guide_hub_link">Hub e scripts no GitHub</a>
+              <a href="https://github.com/Coding-BR/nx809j-driver-lab/blob/main/tools/toolchain.lock.json" data-i18n="toolchain_lock_label">Abrir manifesto de versões</a>
+            </div>
+          </div>
+        </li>
+        <li id="guia-nx809j">
+          <span class="guide-number" aria-hidden="true">04</span>
+          <div>
+            <h3 data-i18n="guide_device_title">Valide no NX809J</h3>
+            <p data-i18n="guide_device_body">Para testar no aparelho, prepare a ROM userdebug, compile o MCP local no computador e conecte o NX809J por ADB autorizado.</p>
+            <div class="guide-links">
+              <a href="https://github.com/Coding-BR/nx809j-userdebug-rom" data-i18n="rom_source">ROM userdebug</a>
+              <a href="https://github.com/Coding-BR/nx809j-driver-lab-mcp" data-i18n="mcp_source">Código MCP</a>
+              <a href="https://github.com/Coding-BR/nx809j-driver-lab-mcp/blob/main/BUILD_FROM_SOURCE.md" data-i18n="build_source">Guia de instalação</a>
+            </div>
+          </div>
+        </li>
+        <li id="guia-publicacao">
+          <span class="guide-number" aria-hidden="true">05</span>
+          <div>
+            <h3 data-i18n="guide_publish_title">Registre a evidência e integre o driver</h3>
+            <p data-i18n="guide_publish_body">Envie a evidência assinada pelo MCP. Após revisão, confirme a correspondência com a fonte oficial e a regra de build antes de publicar a implementação no repositório do kernel.</p>
+            <div class="guide-links">
+              <a href="#agent-interface" data-i18n="nav_mcp">MCP</a>
+              <a href="https://github.com/Coding-BR/nx809j-driver-lab/blob/main/docs/migration/README.md" data-i18n="guide_audit_link">Auditoria da migração</a>
+              <a href="https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube" data-i18n="guide_kernel_link">Repositório do kernel</a>
+            </div>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section class="progress-section motion-reveal" id="progress">
@@ -253,16 +322,6 @@
         <span><b data-i18n="toolchain_reagent_command_label">PREPARAR REAGENT FIXADO</b><code>.\tools\reagent\setup-reagent.ps1</code></span>
         <a class="button button-outline button-small" href="/toolchain.lock.json" target="_blank" rel="noopener noreferrer"><span data-i18n="toolchain_lock_label">Abrir manifesto de versões</span><span>↗</span></a>
       </div>
-      <div class="toolchain-order">
-        <div class="toolchain-order-heading"><div><h3 data-i18n="toolchain_order_title">ORDEM DE INSTALAÇÃO</h3><p data-i18n="toolchain_order_body">Clone os repositórios listados e siga estes passos. O manifesto fixa versões e hashes.</p></div><a href="https://github.com/Coding-BR/nx809j-driver-lab/blob/main/tools/reagent/README.md" target="_blank" rel="noopener noreferrer" data-i18n="toolchain_setup_guide">Guia completo ↗</a></div>
-        <ol class="toolchain-order-list">
-          <li><span class="toolchain-step-number">01</span><div><b data-i18n="toolchain_order_sources">Obtenha as fontes públicas nesta ordem.</b><div class="toolchain-links"><a href="https://github.com/Coding-BR/nx809j-driver-lab" target="_blank" rel="noopener noreferrer" data-i18n="toolchain_source_hub">Driver Lab / Hub ↗</a><a href="https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube" target="_blank" rel="noopener noreferrer" data-i18n="toolchain_source_kernel">Kernel oficial ↗</a><a href="https://github.com/Coding-BR/zte-kernel-nx809j-drivers" target="_blank" rel="noopener noreferrer" data-i18n="toolchain_source_legacy">Mapas legados ↗</a><a href="https://github.com/morluto/rea" target="_blank" rel="noopener noreferrer" data-i18n="toolchain_rea_repo">Código REA ↗</a><a href="https://github.com/Dryxio/reagent" target="_blank" rel="noopener noreferrer" data-i18n="toolchain_reagent_repo">Código ReAgent ↗</a><a href="https://github.com/Dryxio/ghidra-bridge" target="_blank" rel="noopener noreferrer" data-i18n="toolchain_bridge_repo">Código Ghidra Bridge ↗</a><a href="https://github.com/Coding-BR/nx809j-driver-lab-mcp" target="_blank" rel="noopener noreferrer" data-i18n="toolchain_source_mcp">MCP local ↗</a></div></div></li>
-          <li><span class="toolchain-step-number">02</span><div><b data-i18n="toolchain_order_prerequisites">Instale os pré-requisitos e configure os caminhos do kernel e das evidências.</b><code>Docker Desktop · Git · .NET SDK 10.0.404 · Android platform-tools</code></div></li>
-          <li><span class="toolchain-step-number">03</span><div><b data-i18n="toolchain_order_static">Valide o REA e obtenha o compilador Linux ARM64 fixado.</b><code>.\tools\rea\run.ps1 doctor --provider ghidra --json</code><code>.\tools\reagent\prepare-kernel-clang.ps1</code></div></li>
-          <li><span class="toolchain-step-number">04</span><div><b data-i18n="toolchain_order_reagent">Instale Python e uv fixados pelo bootstrap, configure o Bridge e valide primeiro uma fixture.</b><code>.\tools\reagent\setup-reagent.ps1</code><code>.\tools\reagent\run-bridge.ps1 -RunDirectory fixture init</code></div></li>
-          <li><span class="toolchain-step-number">05</span><div><b data-i18n="toolchain_order_mcp">Compile o MCP local e conecte somente o aparelho autorizado.</b><code>dotnet build .\Nx809jDriverLabMcp.csproj -c Release</code></div></li>
-        </ol>
-      </div>
       <p class="toolchain-warning"><span class="status-dot status-dot-orange"></span><span data-i18n="toolchain_warning">Limite conhecido: Ghidra 12.2 pode perder fluxo de tabela de salto em certos switches AArch64. Confira cada ramo na listagem e em evidência independente antes de aceitar a pseudocodificação.</span></p>
       <p class="toolchain-warning toolchain-reagent-warning"><span class="status-dot status-dot-orange"></span><span data-i18n="toolchain_reagent_warning">O status accepted do ReAgent é apenas candidatura. A promoção exige PASS em build, testes e verificação; UNKNOWN bloqueia. O fixture encontrou uma ordem de leitura incorreta e o candidato foi rejeitado.</span></p>
     </section>
@@ -279,7 +338,7 @@
 
   <dialog class="modal" id="driver-dialog"><button class="modal-close" data-close-dialog aria-label="Fechar">×</button><div id="driver-detail"></div></dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="/locales.js?v=20261129-mcp-presence" defer></script>
+  <script src="/locales.js?v=20261129-project-guide" defer></script>
   <script src="/app.js?v=20261129-mcp-presence" defer></script>
 </body>
 </html>

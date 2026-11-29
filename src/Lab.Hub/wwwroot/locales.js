@@ -202,33 +202,186 @@
     }
   };
 
-  const toolchainOrderMessages = {
+  const guideMessages = {
     "pt-BR": {
-      toolchain_order_title:"ORDEM DE INSTALAÇÃO",toolchain_order_body:"Clone os repositórios listados e siga estes passos. O manifesto fixa versões e hashes.",toolchain_order_sources:"Obtenha as fontes públicas nesta ordem.",toolchain_order_prerequisites:"Instale os pré-requisitos e configure os caminhos do kernel e das evidências.",toolchain_order_static:"Valide o REA e obtenha o compilador Linux ARM64 fixado.",toolchain_order_reagent:"Prepare o ambiente, configure o Bridge e valide primeiro uma fixture.",toolchain_order_mcp:"Compile o MCP local e conecte somente o aparelho autorizado.",toolchain_source_hub:"Driver Lab / Hub ↗",toolchain_source_kernel:"Kernel oficial ↗",toolchain_source_legacy:"Mapas legados ↗",toolchain_source_mcp:"MCP local ↗",toolchain_reagent_warning:"O status accepted do ReAgent indica um candidato. A promoção exige PASS em build, testes e verificação; UNKNOWN bloqueia. A fixture sintética detectou uma ordem de leitura incorreta e o candidato foi rejeitado.",toolchain_clang_command_label:"PREPARAR CLANG r536225",toolchain_setup_guide:"Guia completo ↗",toolchain_rea_repo:"Código REA ↗"
+      "guide_nav": "Guia",
+      "guide_title": "Guia e repositórios",
+      "guide_intro": "Siga a ordem para obter as fontes, preparar as ferramentas e acompanhar a integração de cada driver.",
+      "guide_kernel_title": "Comece pelo kernel oficial",
+      "guide_kernel_body": "Use Android 16 com Linux 6.12.23 como base. O código principal fica na pasta indicada abaixo.",
+      "guide_kernel_link": "Repositório do kernel",
+      "guide_kernel_tree": "Abrir kernel_platform/common",
+      "guide_drivers_title": "Escolha o driver",
+      "guide_drivers_body": "Confira no inventário o estado do driver e compare o mapa de funções, o SHA-256 do módulo e as atestações.",
+      "guide_drivers_link": "Mapas e atestações",
+      "guide_tools_title": "Prepare as ferramentas",
+      "guide_tools_body": "Instale Git e Docker. Use as versões de REA, Ghidra e Clang ARM64 do manifesto. Valide o ReAgent e o Bridge com o caso de teste antes de usá-los no driver.",
+      "guide_hub_link": "Hub e scripts no GitHub",
+      "guide_device_title": "Valide no NX809J",
+      "guide_device_body": "Para testar no aparelho, prepare a ROM userdebug, compile o MCP local no computador e conecte o NX809J por ADB autorizado.",
+      "guide_publish_title": "Registre a evidência e integre o driver",
+      "guide_publish_body": "Envie a evidência assinada pelo MCP. Após revisão, confirme a correspondência com a fonte oficial e a regra de build antes de publicar a implementação no repositório do kernel.",
+      "guide_audit_link": "Auditoria da migração"
     },
-    en: {
-      toolchain_order_title:"INSTALLATION ORDER",toolchain_order_body:"Clone the listed repositories, then follow these steps. The manifest pins tool versions and hashes.",toolchain_order_sources:"Get the public source repositories in this order.",toolchain_order_prerequisites:"Install prerequisites and set the kernel and evidence paths.",toolchain_order_static:"Verify REA and prepare the pinned Linux ARM64 compiler.",toolchain_order_reagent:"Prepare the environment, configure Bridge, and start with a fixture.",toolchain_order_mcp:"Build the local MCP and connect only the authorized device.",toolchain_source_hub:"Driver Lab / Hub ↗",toolchain_source_kernel:"Official kernel ↗",toolchain_source_legacy:"Legacy driver maps ↗",toolchain_source_mcp:"Local MCP ↗",toolchain_reagent_warning:"Treat ReAgent accepted as candidate status. Promotion requires PASS for build, tests, and verification; UNKNOWN blocks. The synthetic fixture exposed an incorrect pointer-load order and the candidate was rejected.",toolchain_clang_command_label:"PREPARE CLANG r536225",toolchain_setup_guide:"Full setup guide ↗",toolchain_rea_repo:"REA source ↗"
+    "en": {
+      "guide_nav": "Guide",
+      "guide_title": "Guide and repositories",
+      "guide_intro": "Follow these steps to get the source, set up the tools, and track each driver’s integration.",
+      "guide_kernel_title": "Start with the official kernel",
+      "guide_kernel_body": "Use Android 16 with Linux 6.12.23 as the baseline. The main kernel source is in the directory below.",
+      "guide_kernel_link": "Kernel repository",
+      "guide_kernel_tree": "Open kernel_platform/common",
+      "guide_drivers_title": "Choose a driver",
+      "guide_drivers_body": "Check its status in the inventory and compare the function map, module SHA-256, and attestations.",
+      "guide_drivers_link": "Driver maps and attestations",
+      "guide_tools_title": "Set up the tools",
+      "guide_tools_body": "Install Git and Docker. Set up REA, Ghidra, and ARM64 Clang at the pinned versions. Verify ReAgent and the Bridge with the fixture before using them on a driver.",
+      "guide_hub_link": "Hub and scripts on GitHub",
+      "guide_device_title": "Validate on the NX809J",
+      "guide_device_body": "For hardware testing, prepare the userdebug ROM, build the local MCP on your computer, and connect the NX809J through authorized ADB.",
+      "guide_publish_title": "Record evidence and integrate the driver",
+      "guide_publish_body": "Submit signed evidence through MCP. After review, verify the matching official source and build rule before publishing the implementation to the kernel repository.",
+      "guide_audit_link": "Migration audit"
     },
-    es: {
-      toolchain_order_title:"ORDEN DE INSTALACIÓN",toolchain_order_body:"Clona los repositorios indicados y sigue estos pasos. El manifiesto fija las versiones y los hashes.",toolchain_order_sources:"Obtén los repositorios públicos en este orden.",toolchain_order_prerequisites:"Instala los requisitos y configura las rutas del kernel y de las evidencias.",toolchain_order_static:"Verifica REA y prepara el compilador Linux ARM64 fijado.",toolchain_order_reagent:"Prepara el entorno, configura Bridge y empieza con una fixture.",toolchain_order_mcp:"Compila el MCP local y conecta solo el dispositivo autorizado.",toolchain_source_hub:"Driver Lab / Hub ↗",toolchain_source_kernel:"Kernel oficial ↗",toolchain_source_legacy:"Mapas de drivers anteriores ↗",toolchain_source_mcp:"MCP local ↗",toolchain_reagent_warning:"accepted de ReAgent indica un candidato. La promoción exige PASS en compilación, pruebas y verificación; UNKNOWN bloquea. La fixture detectó un orden incorrecto del puntero y se rechazó el candidato.",toolchain_clang_command_label:"PREPARAR CLANG r536225",toolchain_setup_guide:"Guía completa ↗",toolchain_rea_repo:"Código REA ↗"
+    "es": {
+      "guide_nav": "Guía",
+      "guide_title": "Guía y repositorios",
+      "guide_intro": "Sigue estos pasos para obtener el código, preparar las herramientas y seguir la integración de cada controlador.",
+      "guide_kernel_title": "Empieza por el kernel oficial",
+      "guide_kernel_body": "Usa Android 16 con Linux 6.12.23 como base. El código principal está en la carpeta indicada abajo.",
+      "guide_kernel_link": "Repositorio del kernel",
+      "guide_kernel_tree": "Abrir kernel_platform/common",
+      "guide_drivers_title": "Elige un controlador",
+      "guide_drivers_body": "Consulta su estado en el inventario y compara el mapa de funciones, el SHA-256 del módulo y las atestaciones.",
+      "guide_drivers_link": "Mapas y atestaciones",
+      "guide_tools_title": "Prepara las herramientas",
+      "guide_tools_body": "Instala Git y Docker. Usa las versiones fijadas de REA, Ghidra y Clang para ARM64. Valida ReAgent y el Bridge con el caso de prueba antes de usarlos en un controlador.",
+      "guide_hub_link": "Hub y scripts en GitHub",
+      "guide_device_title": "Valida en el NX809J",
+      "guide_device_body": "Para probar en el teléfono, prepara la ROM userdebug, compila el MCP local en tu ordenador y conecta el NX809J mediante ADB autorizado.",
+      "guide_publish_title": "Registra las pruebas e integra el controlador",
+      "guide_publish_body": "Envía pruebas firmadas por MCP. Tras la revisión, confirma la correspondencia con el código oficial y la regla de compilación antes de publicar la implementación en el repositorio del kernel.",
+      "guide_audit_link": "Auditoría de la migración"
     },
-    ru: {
-      toolchain_order_title:"ПОРЯДОК УСТАНОВКИ",toolchain_order_body:"Склонируйте перечисленные репозитории и выполните шаги по порядку. Манифест фиксирует версии и хеши.",toolchain_order_sources:"Получите публичные исходники в этом порядке.",toolchain_order_prerequisites:"Установите зависимости и задайте пути к ядру и доказательствам.",toolchain_order_static:"Проверьте REA и подготовьте закреплённый Linux-компилятор ARM64.",toolchain_order_reagent:"Подготовьте среду, настройте Bridge и начните с fixture.",toolchain_order_mcp:"Соберите локальный MCP и подключите только разрешённое устройство.",toolchain_source_hub:"Driver Lab / Hub ↗",toolchain_source_kernel:"Официальное ядро ↗",toolchain_source_legacy:"Старые карты драйверов ↗",toolchain_source_mcp:"Локальный MCP ↗",toolchain_reagent_warning:"Статус accepted в ReAgent означает кандидат. Для продвижения нужны PASS сборки, тестов и проверки; UNKNOWN блокирует. Fixture выявила неверный порядок чтения указателя, кандидат отклонён.",toolchain_clang_command_label:"ПОДГОТОВИТЬ CLANG r536225",toolchain_setup_guide:"Полное руководство ↗",toolchain_rea_repo:"Исходный код REA ↗"
+    "ru": {
+      "guide_nav": "Порядок",
+      "guide_title": "Руководство и репозитории",
+      "guide_intro": "Эти шаги помогут получить исходники, настроить инструменты и следить за интеграцией каждого драйвера.",
+      "guide_kernel_title": "Начните с официального ядра",
+      "guide_kernel_body": "Возьмите за основу Android 16 и Linux 6.12.23. Основные исходники ядра находятся в указанном ниже каталоге.",
+      "guide_kernel_link": "Репозиторий ядра",
+      "guide_kernel_tree": "Открыть kernel_platform/common",
+      "guide_drivers_title": "Выберите драйвер",
+      "guide_drivers_body": "Проверьте его статус в каталоге и сопоставьте карту функций, SHA-256 модуля и отчёты о проверках.",
+      "guide_drivers_link": "Карты и отчёты о проверках",
+      "guide_tools_title": "Настройте инструменты",
+      "guide_tools_body": "Установите Git и Docker. Используйте зафиксированные версии REA, Ghidra и Clang для ARM64. Проверьте ReAgent и Bridge на тестовом примере перед работой с драйвером.",
+      "guide_hub_link": "Hub и скрипты на GitHub",
+      "guide_device_title": "Проверьте на NX809J",
+      "guide_device_body": "Для испытаний на устройстве подготовьте прошивку userdebug, соберите локальный MCP на компьютере и подключите NX809J через авторизованный ADB.",
+      "guide_publish_title": "Запишите доказательства и интегрируйте драйвер",
+      "guide_publish_body": "Отправьте подписанные данные через MCP. После проверки подтвердите соответствие официальным исходникам и правилу сборки перед публикацией реализации в репозитории ядра.",
+      "guide_audit_link": "Аудит миграции"
     },
     "zh-CN": {
-      toolchain_order_title:"安装顺序",toolchain_order_body:"克隆列出的仓库并按顺序执行。版本清单固定工具版本和哈希。",toolchain_order_sources:"按此顺序获取公开源码仓库。",toolchain_order_prerequisites:"安装依赖，并设置内核与证据目录。",toolchain_order_static:"检查 REA，并准备固定版本的 Linux ARM64 编译器。",toolchain_order_reagent:"准备环境、配置 Bridge，并先从 fixture 开始。",toolchain_order_mcp:"编译本地 MCP，只连接已授权设备。",toolchain_source_hub:"Driver Lab / Hub ↗",toolchain_source_kernel:"官方内核 ↗",toolchain_source_legacy:"旧版驱动映射 ↗",toolchain_source_mcp:"本地 MCP ↗",toolchain_reagent_warning:"ReAgent 的 accepted 表示候选状态。晋级要求构建、测试和验证均为 PASS；UNKNOWN 会阻止晋级。合成 fixture 发现指针读取顺序错误，因此拒绝该候选。",toolchain_clang_command_label:"准备 CLANG r536225",toolchain_setup_guide:"完整设置指南 ↗",toolchain_rea_repo:"REA 源码 ↗"
+      "guide_nav": "指南",
+      "guide_title": "指南与仓库",
+      "guide_intro": "按顺序获取源码、准备工具，并跟踪每个驱动的集成进度。",
+      "guide_kernel_title": "从官方内核开始",
+      "guide_kernel_body": "以 Android 16 和 Linux 6.12.23 为基准。内核主源码位于下方目录。",
+      "guide_kernel_link": "内核仓库",
+      "guide_kernel_tree": "打开 kernel_platform/common",
+      "guide_drivers_title": "选择驱动",
+      "guide_drivers_body": "查阅清单中的驱动状态，并核对函数映射、模块的 SHA-256 和验证证明。",
+      "guide_drivers_link": "驱动映射与验证证明",
+      "guide_tools_title": "准备工具",
+      "guide_tools_body": "安装 Git 和 Docker，并使用锁定版本的 REA、Ghidra 和 ARM64 Clang。先用测试样例验证 ReAgent 和 Bridge，再分析驱动。",
+      "guide_hub_link": "GitHub 上的 Hub 和脚本",
+      "guide_device_title": "在 NX809J 上验证",
+      "guide_device_body": "实机测试前，准备 userdebug ROM，在电脑上构建本地 MCP，然后通过已授权的 ADB 连接 NX809J。",
+      "guide_publish_title": "提交证据并集成驱动",
+      "guide_publish_body": "通过 MCP 提交签名证据。审核通过后，确认对应的官方源码和构建规则，再将实现发布到内核仓库。",
+      "guide_audit_link": "迁移审计"
     },
-    ja: {
-      toolchain_order_title:"インストール順序",toolchain_order_body:"記載されたリポジトリをクローンし、この順序で進めます。マニフェストがバージョンとハッシュを固定します。",toolchain_order_sources:"公開ソースをこの順序で取得します。",toolchain_order_prerequisites:"依存ツールを入れ、カーネルと証拠のパスを設定します。",toolchain_order_static:"REA を確認し、固定済み Linux ARM64 コンパイラを準備します。",toolchain_order_reagent:"環境を準備して Bridge を設定し、fixture から始めます。",toolchain_order_mcp:"ローカル MCP をビルドし、許可済みの端末だけを接続します。",toolchain_source_hub:"Driver Lab / Hub ↗",toolchain_source_kernel:"公式カーネル ↗",toolchain_source_legacy:"旧ドライバーマップ ↗",toolchain_source_mcp:"ローカル MCP ↗",toolchain_reagent_warning:"ReAgent の accepted は候補の状態です。昇格にはビルド、テスト、検証すべての PASS が必要で、UNKNOWN は停止条件です。fixture がポインター読み取り順の誤りを検出し、候補を却下しました。",toolchain_clang_command_label:"CLANG r536225 を準備",toolchain_setup_guide:"セットアップ全体 ↗",toolchain_rea_repo:"REA ソース ↗"
+    "ja": {
+      "guide_nav": "手順",
+      "guide_title": "ガイドとリポジトリ",
+      "guide_intro": "この順序でソースを取得し、ツールを準備して、各ドライバーの統合状況を確認します。",
+      "guide_kernel_title": "公式カーネルを入手",
+      "guide_kernel_body": "Android 16 と Linux 6.12.23 を基準にします。カーネルの主なソースは下記のディレクトリにあります。",
+      "guide_kernel_link": "カーネルのリポジトリ",
+      "guide_kernel_tree": "kernel_platform/common を開く",
+      "guide_drivers_title": "ドライバーを選ぶ",
+      "guide_drivers_body": "一覧で状態を確認し、関数マップ、モジュールの SHA-256、検証記録を照合します。",
+      "guide_drivers_link": "マップと検証記録",
+      "guide_tools_title": "ツールを準備",
+      "guide_tools_body": "Git と Docker を導入し、固定バージョンの REA、Ghidra、ARM64 Clang を使います。ドライバーの解析前にテスト用の環境で ReAgent と Bridge を検証します。",
+      "guide_hub_link": "GitHub の Hub とスクリプト",
+      "guide_device_title": "NX809J で検証",
+      "guide_device_body": "実機テストでは userdebug ROM を準備し、PC でローカル MCP をビルドして、認証済みの ADB で NX809J に接続します。",
+      "guide_publish_title": "証拠を記録してドライバーを統合",
+      "guide_publish_body": "MCP で署名付きの証拠を送信します。レビュー後に公式ソースとビルドルールの対応を確認し、実装をカーネルのリポジトリに公開します。",
+      "guide_audit_link": "移行監査"
     },
-    de: {
-      toolchain_order_title:"INSTALLATIONSREIHENFOLGE",toolchain_order_body:"Klonen Sie die aufgeführten Repositories und folgen Sie diesen Schritten. Das Manifest fixiert Versionen und Hashes.",toolchain_order_sources:"Öffentliche Quell-Repositories in dieser Reihenfolge abrufen.",toolchain_order_prerequisites:"Voraussetzungen installieren und Kernel- sowie Belegpfade festlegen.",toolchain_order_static:"REA prüfen und den fixierten Linux-ARM64-Compiler vorbereiten.",toolchain_order_reagent:"Umgebung vorbereiten, Bridge konfigurieren und mit einer Fixture beginnen.",toolchain_order_mcp:"Lokales MCP bauen und nur das autorisierte Gerät verbinden.",toolchain_source_hub:"Driver Lab / Hub ↗",toolchain_source_kernel:"Offizieller Kernel ↗",toolchain_source_legacy:"Alte Treibermaps ↗",toolchain_source_mcp:"Lokales MCP ↗",toolchain_reagent_warning:"ReAgent accepted kennzeichnet einen Kandidaten. Für die Freigabe müssen Build, Tests und Prüfung PASS sein; UNKNOWN blockiert. Die Fixture fand eine falsche Reihenfolge beim Zeigerzugriff und der Kandidat wurde abgelehnt.",toolchain_clang_command_label:"CLANG r536225 VORBEREITEN",toolchain_setup_guide:"Vollständige Anleitung ↗",toolchain_rea_repo:"REA-Quellcode ↗"
+    "de": {
+      "guide_nav": "Leitfaden",
+      "guide_title": "Leitfaden und Repositorys",
+      "guide_intro": "Holen Sie den Quellcode, richten Sie die Werkzeuge ein und verfolgen Sie die Integration jedes Treibers in dieser Reihenfolge.",
+      "guide_kernel_title": "Mit dem offiziellen Kernel beginnen",
+      "guide_kernel_body": "Verwenden Sie Android 16 mit Linux 6.12.23 als Basis. Der zentrale Kernelquellcode liegt im unten angegebenen Verzeichnis.",
+      "guide_kernel_link": "Kernel-Repository",
+      "guide_kernel_tree": "kernel_platform/common öffnen",
+      "guide_drivers_title": "Treiber auswählen",
+      "guide_drivers_body": "Prüfen Sie den Status im Inventar und vergleichen Sie Funktionszuordnung, SHA-256 des Moduls und Prüfnachweise.",
+      "guide_drivers_link": "Treiberzuordnung und Nachweise",
+      "guide_tools_title": "Werkzeuge einrichten",
+      "guide_tools_body": "Installieren Sie Git und Docker. Nutzen Sie die festgelegten Versionen von REA, Ghidra und ARM64-Clang. Prüfen Sie ReAgent und die Bridge zuerst mit dem Testbeispiel.",
+      "guide_hub_link": "Hub und Skripte auf GitHub",
+      "guide_device_title": "Auf dem NX809J validieren",
+      "guide_device_body": "Bereiten Sie für den Test am Gerät das Userdebug-ROM vor, bauen Sie den lokalen MCP am Rechner und verbinden Sie das NX809J über autorisiertes ADB.",
+      "guide_publish_title": "Nachweise erfassen und Treiber integrieren",
+      "guide_publish_body": "Senden Sie signierte Nachweise über MCP. Prüfen Sie nach der Begutachtung den passenden offiziellen Quellcode und die Build-Regel vor der Veröffentlichung im Kernel-Repository.",
+      "guide_audit_link": "Migrationsprüfung"
     },
-    fr: {
-      toolchain_order_title:"ORDRE D’INSTALLATION",toolchain_order_body:"Clonez les dépôts indiqués et suivez ces étapes. Le manifeste fixe les versions et les hachages.",toolchain_order_sources:"Récupérez les dépôts publics dans cet ordre.",toolchain_order_prerequisites:"Installez les prérequis et définissez les chemins du noyau et des preuves.",toolchain_order_static:"Vérifiez REA et préparez le compilateur Linux ARM64 fixé.",toolchain_order_reagent:"Préparez l’environnement, configurez Bridge et commencez par une fixture.",toolchain_order_mcp:"Compilez le MCP local et connectez uniquement l’appareil autorisé.",toolchain_source_hub:"Driver Lab / Hub ↗",toolchain_source_kernel:"Noyau officiel ↗",toolchain_source_legacy:"Anciennes cartes de pilotes ↗",toolchain_source_mcp:"MCP local ↗",toolchain_reagent_warning:"accepted dans ReAgent désigne un candidat. La promotion exige PASS pour le build, les tests et la vérification ; UNKNOWN bloque. La fixture a détecté un ordre de lecture du pointeur incorrect et le candidat a été rejeté.",toolchain_clang_command_label:"PRÉPARER CLANG r536225",toolchain_setup_guide:"Guide complet ↗",toolchain_rea_repo:"Code source REA ↗"
+    "fr": {
+      "guide_nav": "Guide",
+      "guide_title": "Guide et dépôts",
+      "guide_intro": "Suivez ces étapes pour obtenir les sources, configurer les outils et suivre l’intégration de chaque pilote.",
+      "guide_kernel_title": "Partir du noyau officiel",
+      "guide_kernel_body": "Prenez Android 16 avec Linux 6.12.23 comme base. Les sources principales du noyau sont dans le répertoire indiqué ci-dessous.",
+      "guide_kernel_link": "Dépôt du noyau",
+      "guide_kernel_tree": "Ouvrir kernel_platform/common",
+      "guide_drivers_title": "Choisir un pilote",
+      "guide_drivers_body": "Consultez son état dans l’inventaire et vérifiez la cartographie des fonctions, le SHA-256 du module et les attestations.",
+      "guide_drivers_link": "Cartographie et attestations",
+      "guide_tools_title": "Configurer les outils",
+      "guide_tools_body": "Installez Git et Docker. Utilisez les versions fixées de REA, Ghidra et Clang pour ARM64. Validez ReAgent et le Bridge sur le cas de test avant de les utiliser sur un pilote.",
+      "guide_hub_link": "Hub et scripts sur GitHub",
+      "guide_device_title": "Valider sur le NX809J",
+      "guide_device_body": "Pour tester sur l’appareil, préparez la ROM userdebug, compilez le MCP local sur l’ordinateur et connectez le NX809J via ADB autorisé.",
+      "guide_publish_title": "Consigner les preuves et intégrer le pilote",
+      "guide_publish_body": "Envoyez les preuves signées via MCP. Après révision, confirmez la correspondance avec la source officielle et la règle de compilation avant de publier l’implémentation dans le dépôt du noyau.",
+      "guide_audit_link": "Audit de migration"
     },
-    ko: {
-      toolchain_order_title:"설치 순서",toolchain_order_body:"나열된 저장소를 복제한 다음 순서대로 진행하세요. 매니페스트가 버전과 해시를 고정합니다.",toolchain_order_sources:"공개 소스 저장소를 이 순서로 가져오세요.",toolchain_order_prerequisites:"필수 도구를 설치하고 커널 및 증거 경로를 설정하세요.",toolchain_order_static:"REA를 확인하고 고정된 Linux ARM64 컴파일러를 준비하세요.",toolchain_order_reagent:"환경을 준비하고 Bridge를 설정한 뒤 fixture부터 시작하세요.",toolchain_order_mcp:"로컬 MCP를 빌드하고 승인된 기기만 연결하세요.",toolchain_source_hub:"Driver Lab / Hub ↗",toolchain_source_kernel:"공식 커널 ↗",toolchain_source_legacy:"이전 드라이버 맵 ↗",toolchain_source_mcp:"로컬 MCP ↗",toolchain_reagent_warning:"ReAgent의 accepted는 후보 상태입니다. 승격하려면 빌드, 테스트, 검증이 모두 PASS여야 하며 UNKNOWN은 차단됩니다. fixture가 포인터 읽기 순서 오류를 찾아 후보를 거부했습니다.",toolchain_clang_command_label:"CLANG r536225 준비",toolchain_setup_guide:"전체 설정 안내 ↗",toolchain_rea_repo:"REA 소스 ↗"
+    "ko": {
+      "guide_nav": "가이드",
+      "guide_title": "가이드와 저장소",
+      "guide_intro": "이 순서대로 소스 코드를 받고 도구를 준비한 다음 각 드라이버의 통합 상태를 확인하세요.",
+      "guide_kernel_title": "공식 커널부터 시작",
+      "guide_kernel_body": "Android 16과 Linux 6.12.23을 기준으로 사용하세요. 주요 커널 소스는 아래 디렉터리에 있습니다.",
+      "guide_kernel_link": "커널 저장소",
+      "guide_kernel_tree": "kernel_platform/common 열기",
+      "guide_drivers_title": "드라이버 선택",
+      "guide_drivers_body": "목록에서 상태를 확인하고 함수 매핑, 모듈 SHA-256, 검증 기록을 대조하세요.",
+      "guide_drivers_link": "드라이버 매핑 및 검증 기록",
+      "guide_tools_title": "도구 준비",
+      "guide_tools_body": "Git과 Docker를 설치하고 지정된 버전의 REA, Ghidra, ARM64 Clang을 사용하세요. 드라이버를 분석하기 전에 테스트 예제로 ReAgent와 Bridge를 검증하세요.",
+      "guide_hub_link": "GitHub에서 Hub와 스크립트 열기",
+      "guide_device_title": "NX809J에서 검증",
+      "guide_device_body": "기기 테스트에는 userdebug ROM을 준비하고 컴퓨터에서 로컬 MCP를 빌드한 뒤 승인된 ADB로 NX809J를 연결하세요.",
+      "guide_publish_title": "증거를 기록하고 드라이버 통합",
+      "guide_publish_body": "MCP를 통해 서명된 증거를 제출하세요. 검토 후 공식 소스와 빌드 규칙을 확인하고 구현을 커널 저장소에 게시하세요.",
+      "guide_audit_link": "마이그레이션 감사"
     }
   };
 
@@ -367,7 +520,7 @@
   }
   const table = messages[locale] || messages.en;
   const translate = (key, values = {}) => {
-    let value = table[key] ?? agentPresenceMessages[locale]?.[key] ?? agentPresenceMessages.en[key] ?? sourceLinkMessages[locale]?.[key] ?? toolchainMessages[locale]?.[key] ?? advancedToolchainMessages[locale]?.[key] ?? toolchainOrderMessages[locale]?.[key] ?? toolchainOrderMessages.en[key] ?? advancedToolchainMessages.en[key] ?? toolchainMessages.en[key] ?? progressMessages[locale]?.[key] ?? progressMessages.en[key] ?? messages.en[key] ?? key;
+    let value = table[key] ?? agentPresenceMessages[locale]?.[key] ?? agentPresenceMessages.en[key] ?? sourceLinkMessages[locale]?.[key] ?? toolchainMessages[locale]?.[key] ?? advancedToolchainMessages[locale]?.[key] ?? guideMessages[locale]?.[key] ?? guideMessages.en[key] ?? advancedToolchainMessages.en[key] ?? toolchainMessages.en[key] ?? progressMessages[locale]?.[key] ?? progressMessages.en[key] ?? messages.en[key] ?? key;
     for (const [name, replacement] of Object.entries(values)) value = value.replaceAll(`{${name}}`, String(replacement));
     return value;
   };
