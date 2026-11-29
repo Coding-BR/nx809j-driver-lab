@@ -29,7 +29,7 @@ public sealed class DriverTools(
         binary_downloads = false,
         mcp_build_command = "dotnet build .\\Nx809jDriverLabMcp.csproj -c Release",
         endpoint = "https://redmagic.idealcreative.com.br/mcp",
-        tools = new[] { "get_nx809j_device_status", "collect_nx809j_kernel_diagnostics", "collect_nx809j_kheaders_module", "capture_nx809j_touch_spi_trace", "get_nx809j_hub_status", "search_nx809j_drivers", "search_nx809j_functions", "get_nx809j_driver_status", "get_nx809j_function_evidence", "publish_nx809j_driver_evidence" },
+        tools = new[] { "get_nx809j_device_status", "collect_nx809j_kernel_diagnostics", "collect_nx809j_kernel_config_flags", "collect_nx809j_kheaders_module", "capture_nx809j_touch_spi_trace", "get_nx809j_hub_status", "search_nx809j_drivers", "search_nx809j_functions", "get_nx809j_driver_status", "get_nx809j_function_evidence", "publish_nx809j_driver_evidence" },
         device_access = "Consultas fixas somente de leitura; sem shell root arbitrário, sem staging/carregamento de módulos e sem mudanças de kernel.",
         touch_trace = "Uma captura Perfetto por chamada; consentimento específico e atual; userdebug; eventos SPI/IRQ fixos; duração de 8 segundos; máximo de 4 MiB; arquivo fica local.",
         candidate_modules = "Não são enviados nem carregados pelo MCP MVP; testes de módulo exigem protocolo separado e aprovado.",
