@@ -11,6 +11,15 @@
       "npm": "11.19.1"
     },
     "package": "rea-agents@6.10.1",
+    "rea_catalog": {
+      "verified_at": "2026-11-28",
+      "cli_command_count": 204,
+      "mcp_tool_count": 263,
+      "mcp_prompt_count": 6,
+      "mcp_tools_sha256": "ce195f28c7f286af9ee1a4174e5a9d54eda490e95a913c48592316740bd34bf1",
+      "mcp_prompts_sha256": "60078bd8ef8bd152b51440e7579fba2059beec18fec5148dd0ec10ef013213fe",
+      "combined_sha256": "62c90a6f14e5bca55fd374cf47de20008f65d740f3d3c631fb0821905fc46744"
+    },
     "install_command": "npm ci --omit=optional",
     "container_base": "node:24.22.1-bookworm-slim@sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c",
     "provider": "Ghidra Linux headless",
