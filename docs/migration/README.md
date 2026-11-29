@@ -147,6 +147,8 @@ are historical implementations relative to the newer reconstructed source:
   as validation of the current stock module.
 - `zlog_common`: the commit has no provider path or build reference. The only
   mapped name in C/H source is `zlog_register_client` in a display client.
+  The stock module was checked separately with REA and its ELF symbol table.
+  [Stock symbol report](../rea/2026-11-29-zlog_common-stock-inspect.md)
 
 This means the kernel repository's `main` is current with its remote branch,
 while the driver source inside that branch is old relative to the current

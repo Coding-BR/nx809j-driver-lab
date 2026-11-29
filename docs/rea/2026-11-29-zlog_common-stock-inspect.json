@@ -1,0 +1,94 @@
+{
+  "schema": "nx809j.rea-stock-inspection-summary.v1",
+  "generated_utc": "2026-11-29T15:15:16Z",
+  "source": {
+    "repository": "Coding-BR/zte-kernel-nx809j-drivers",
+    "commit": "52d5f8deea2abed326e90fb27bd3d67700f29b4a",
+    "working_tree_clean": true
+  },
+  "target": {
+    "path": "reference_modules/full_vendor_boot/zlog_common.ko",
+    "git_blob": "d46a6f36892065e2c1e5a7b8593a0cbe83a597e6",
+    "sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+    "bytes": 34712,
+    "format": "ELF",
+    "architecture": "arm64",
+    "stock_sha256_matches_map": true
+  },
+  "reconstruction_map": {
+    "path": "kernel_development/drivers/reconstructed/zlog_common/reconstruction_map.json",
+    "git_blob": "85592d15446dc8aa86ed3e7e2fa85959e54170b5",
+    "sha256": "52dd8bc70738d3e0b23ede796fc8a7cea8e036425614db1cd195a09ba536b8dd",
+    "function_count": 13,
+    "candidate_sha256": "f8666e5c1cbbf446407c5488074fa33f973e206e02a7d54bf6e14a1f5b642457",
+    "independent_human_review": "pending",
+    "hardware_validation": "deferred"
+  },
+  "analysis": {
+    "tool": "rea-agents",
+    "version": "6.10.1",
+    "engine": {
+      "name": "Ghidra",
+      "version": "12.2"
+    },
+    "container_image": "nx809j-rea:6.10.1-ghidra-12.2",
+    "container_image_id": "sha256:2b1e906fe3bd453431a2eb182ec26a983ecae320ea9457a885810ddf1f1ced66",
+    "base_image": "node:24.22.1-bookworm-slim@sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c",
+    "inspect_evidence_id": "ev_c083c8287c7068bce25987b29779345851789c4939b2e84e2e15a4fc02908d88",
+    "procedure_search_evidence_id": "ev_103db48c7464701b1008cd836124763c0249d009fd1e25df6398bba42b898350",
+    "inventory": {
+      "segments": 44,
+      "procedures": 65,
+      "defined_strings": 309,
+      "discovery_coverage": "unknown"
+    },
+    "mapped_name_search": {
+      "mapped_names": 13,
+      "matches": 12,
+      "match_type": "exact procedure names",
+      "ghidra_symbol_source": "imported",
+      "matched_names": [
+        "zlog_client_notify",
+        "zlog_client_record",
+        "zlog_register_client",
+        "zlog_unregister_client",
+        "zlog_reset_client",
+        "zlog_handle_work",
+        "zlog_comm_read",
+        "zlog_comm_write",
+        "zlog_comm_ioctl",
+        "zlog_comm_open",
+        "zlog_comm_release",
+        "zlog_comm_create_ctrl_dev"
+      ],
+      "not_returned_by_search": ["zlog_common_init"]
+    },
+    "elf_symbol_cross_check": {
+      "tool": "pyelftools",
+      "version": "0.33",
+      "symbol_table": ".symtab",
+      "defined_mapped_stt_func_count": 12,
+      "binding_counts": {"STB_GLOBAL": 5, "STB_LOCAL": 7},
+      "section_counts": {".text": 11, ".init.text": 1},
+      "mapped_names_missing_exact_symbol": ["zlog_common_init"],
+      "module_entry": {"name": "init_module", "section": ".init.text", "map_correspondence": "unresolved"}
+    },
+    "raw_result_included": false,
+    "pseudocode_persisted": false
+  },
+  "execution_boundary": {
+    "network": "disabled",
+    "container_root": "read-only",
+    "target_mount": "read-only",
+    "kernel_tree_mounted": false,
+    "source_tree_mounted": false,
+    "temporary_workspace_persisted": false
+  },
+  "limitations": [
+    "Inventory discovery coverage is unknown; counts are not a completeness claim.",
+    "The imported label records Ghidra's symbol provenance. The ELF cross-check found 12 defined function symbols.",
+    "The mapping from the defined module entry point to the missing exact label zlog_common_init requires instruction review.",
+    "Source equivalence, independent review, hardware behavior, and the official-kernel destination remain separate gates.",
+    "Runtime reachability for the legacy lifetime review remains unresolved."
+  ]
+}
