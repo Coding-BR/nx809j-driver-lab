@@ -56,6 +56,8 @@ O MCP local executa comandos root por ADB, coleta evidências, assina no computa
 
 O código-fonte do MCP local é público em [nx809j-driver-lab-mcp](https://github.com/Coding-BR/nx809j-driver-lab-mcp), licenciado sob GPL-3.0-or-later. Cada pessoa compila no próprio computador e conecta seu NX809J via ADB/root. O Hub oferece `get_local_mcp_setup_guide`, com repositório e comandos; ele não tem acesso ao ADB conectado ao computador.
 
+Qualquer colaborador pode seguir esse fluxo sem conta GitHub, acesso ao Coolify ou aplicativo Android: compila o MCP local, conecta o próprio telefone e envia observações assinadas ao endpoint público `https://redmagic.idealcreative.com.br/mcp`. Todos compartilham o mesmo Hub; não é necessário criar um servidor nem fazer deploy para cada pessoa. Um deploy central só ocorre quando os mantenedores alteram o Hub/site.
+
 ## Destinos públicos canônicos
 
 - Kernel Android 16 / Linux 6.12.23: [Coding-BR/android_kernel_nubia_sm8850_qwjujube](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube). O `kernel_platform/common/Makefile` da pasta oficial local tem o mesmo Git blob (`736f30e41fa9007411a864fc423b544f4eb08841`) do repositório público.
