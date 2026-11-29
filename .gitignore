@@ -14,6 +14,13 @@ android/app/build/
 /release-manifest.json
 /scripts/install-driver-lab.ps1
 tools/rea/runs/
+tools/reagent/.venv/
+tools/reagent/.uv/
+**/reports/re-agent/
+**/re-agent-progress.json
+**/re-agent.yaml
+**/.ghidra-exports/
+**/ghidra-bridge.yaml
 __pycache__/
 *.py[cod]
 .vs/

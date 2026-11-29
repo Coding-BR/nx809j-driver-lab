@@ -3,7 +3,8 @@
 - Mantenha a árvore de mapas do repositório legado e o alvo oficial NX809J_Android16_kernel(6.12.23) como fontes somente leitura; nunca altere o kernel sem uma mudança autorizada e revisada.
 - Identifique separadamente a proveniência dos mapas legados e do kernel oficial. Não declare um driver integrado ao kernel oficial sem uma correspondência de fonte/regra de build sustentada por evidência.
 - Leia o requisito, as decisões do Manual NX809J Driver Lab 3.0 e o critério de aceite antes de editar código.
-- Mantenha este aplicativo em repositório próprio. Trate `drivers/zte-kernel-nx809j-drivers` como origem somente leitura; nunca sincronize arquivos de volta sem uma mudança autorizada e revisada.
+- Mantenha o Hub (`nx809j-driver-lab`) e o MCP local de computador (`nx809j-driver-lab-mcp`) em repositórios separados. O aplicativo Android companheiro foi aposentado; não recrie fontes, instaladores ou links para ele.
+- Trate `drivers/zte-kernel-nx809j-drivers` como origem somente leitura; nunca sincronize arquivos de volta sem uma mudança autorizada e revisada.
 - Fixe a identidade do artefato e registre SHA-256, commit de origem, caminho relativo, ferramenta e versão em toda descoberta técnica.
 - Preserve autoria, evidências, revisões e revogações como histórico. `event_id` deve ser idempotente; conteúdo diferente com o mesmo ID é conflito.
 - Preserve contribuições idênticas como eventos de proveniência distintos ligados à mesma revisão canônica; referências cruzadas de evidência devem falhar. Nível de confiança só muda por decisão auditada, nunca pelo tipo submetido.
@@ -16,6 +17,6 @@
 - Ferramentas MCP de escrita exigem assinatura ECDSA P-256 do payload, validação de domínio e transação do serviço. `author_id` deriva do fingerprint SHA-256 da chave pública; nunca aceite autoria, papel ou identidade livre dos argumentos.
 - `register_evidence` recebe os bytes, recalcula SHA-256 no Hub, aplica limite de 20 MiB e gera `object_key` internamente. Antes de rede pública, implementar limite de requisições, revogação/moderação de chaves, memberships/papéis de revisor e testes de isolamento.
 - Não inclua credenciais, `.env`, cópias de evidência, binários stock ou o snapshot local ignorado em commits.
-- Nenhum endpoint do Hub pode carregar módulos, modificar o kernel, executar ações privilegiadas no Android ou disparar comandos de build.
+- Nenhum endpoint do Hub pode carregar módulos, modificar o kernel, executar ações privilegiadas no Android ou disparar comandos de build. Comandos root são locais ao MCP de computador e exigem autorização ADB; nunca são repassados do Hub.
 - Registre mudanças de schema como nova migration numerada. Preserve os snapshots anteriores.
 - Informe quais verificações foram executadas e quais ficaram pendentes. Não transforme build bem-sucedido em afirmação de equivalência do driver.

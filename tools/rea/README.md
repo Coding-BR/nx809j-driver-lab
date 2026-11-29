@@ -20,6 +20,8 @@ Ghidra 12.2 has a documented AArch64 byte-switch/jump-table defect. For every fu
 
 For a local Windows-only package check, use Node.js 24.22.1 and run `npm ci --omit=optional`; then `npm run doctor:ghidra`. The Windows provider result is not evidence that a `.ko` file was analyzed.
 
-## NX809J China ROM APK installation
+## Device collection belongs to the local MCP
 
-The NX809J China ROM has a RedMagic Developer option, `Settings.System adb_install_enabled`, that must equal `1` before ADB installs can create a Package Manager session. The project [RedMagicX](https://github.com/XPRAMT/RedMagicX) documents this device-specific setting. The local installer MCP can enable it with `su` and leave it enabled, then install through normal `adb install`. It does not require an app-store account and does not write files into `/data/app` directly.
+There is no Android companion app or APK installer in the current workflow. The computer-side [NX809J local MCP](https://github.com/Coding-BR/nx809j-driver-lab-mcp) talks to the rooted phone through authorized ADB, runs only explicitly requested local commands, and signs evidence on the computer before publishing it to the Hub. REA/Ghidra analysis remains offline and does not require installing a package on the phone.
+
+Do not put device access, root commands, or APK installation behind a Hub endpoint. The public Hub receives signed evidence and serves project data; ADB and `su 0` stay on the contributor's workstation.

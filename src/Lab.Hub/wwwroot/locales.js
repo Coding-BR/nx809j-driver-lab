@@ -172,6 +172,36 @@
     }
   };
 
+  const advancedToolchainMessages = {
+    "pt-BR": {
+      toolchain_optional:"OPCIONAL",toolchain_reagent_title:"ReAgent + Ghidra Bridge",toolchain_reagent_body:"O ReAgent usa evidência exportada pelo Ghidra para propor candidatos. Comece com fixture sintético, revise o plano limitado e execute uma função por vez; nada é promovido ao kernel automaticamente.",toolchain_reagent_repo:"Código ReAgent ↗",toolchain_bridge_repo:"Código Ghidra Bridge ↗",toolchain_orchestrator_title:"Orchestrator",toolchain_orchestrator_body:"O app desktop coordena agentes locais. É opcional para reconstruir; a CLI ao.exe vem com o app. Não instale o antigo pacote npm.",toolchain_orchestrator_release:"Release verificada ↗",toolchain_orchestrator_docs:"Guia da CLI ↗",toolchain_reagent_command_label:"CONFERIR O LOCK REAGENT"
+    },
+    en: {
+      toolchain_optional:"OPTIONAL",toolchain_reagent_title:"ReAgent + Ghidra Bridge",toolchain_reagent_body:"ReAgent uses Ghidra exports to propose candidates. Start with a synthetic fixture, review the bounded plan, and run one function at a time; nothing is promoted to the kernel automatically.",toolchain_reagent_repo:"ReAgent source ↗",toolchain_bridge_repo:"Ghidra Bridge source ↗",toolchain_orchestrator_title:"Orchestrator",toolchain_orchestrator_body:"The desktop app coordinates local agents. It is optional for reconstruction; ao.exe ships inside the app. Do not install the old npm package.",toolchain_orchestrator_release:"Verified release ↗",toolchain_orchestrator_docs:"CLI guide ↗",toolchain_reagent_command_label:"CHECK THE REAGENT LOCK"
+    },
+    es: {
+      toolchain_optional:"OPCIONAL",toolchain_reagent_title:"ReAgent + Ghidra Bridge",toolchain_reagent_body:"ReAgent usa exportaciones de Ghidra para proponer candidatos. Empieza con una fixture sintética, revisa el plan limitado y ejecuta una función cada vez; nada se integra automáticamente en el kernel.",toolchain_reagent_repo:"Código de ReAgent ↗",toolchain_bridge_repo:"Código de Ghidra Bridge ↗",toolchain_orchestrator_title:"Orchestrator",toolchain_orchestrator_body:"La aplicación de escritorio coordina agentes locales. Es opcional para reconstruir; ao.exe viene dentro de la aplicación. No instales el antiguo paquete npm.",toolchain_orchestrator_release:"Versión verificada ↗",toolchain_orchestrator_docs:"Guía de CLI ↗",toolchain_reagent_command_label:"COMPROBAR EL LOCK DE REAGENT"
+    },
+    ru: {
+      toolchain_optional:"НЕОБЯЗАТЕЛЬНО",toolchain_reagent_title:"ReAgent + Ghidra Bridge",toolchain_reagent_body:"ReAgent использует экспорт Ghidra для подготовки кандидатов. Начните с синтетического fixture, проверьте ограниченный план и запускайте по одной функции; автоматического переноса в ядро нет.",toolchain_reagent_repo:"Исходный код ReAgent ↗",toolchain_bridge_repo:"Исходный код Ghidra Bridge ↗",toolchain_orchestrator_title:"Orchestrator",toolchain_orchestrator_body:"Настольное приложение координирует локальных агентов. Для реконструкции оно необязательно; ao.exe входит в приложение. Не устанавливайте старый npm-пакет.",toolchain_orchestrator_release:"Проверенный релиз ↗",toolchain_orchestrator_docs:"Руководство CLI ↗",toolchain_reagent_command_label:"ПРОВЕРИТЬ LOCK REAGENT"
+    },
+    "zh-CN": {
+      toolchain_optional:"可选",toolchain_reagent_title:"ReAgent + Ghidra Bridge",toolchain_reagent_body:"ReAgent 使用 Ghidra 导出证据生成候选实现。先运行合成 fixture，检查受限计划，并一次处理一个函数；不会自动将代码写入内核。",toolchain_reagent_repo:"ReAgent 源码 ↗",toolchain_bridge_repo:"Ghidra Bridge 源码 ↗",toolchain_orchestrator_title:"Orchestrator",toolchain_orchestrator_body:"桌面应用用于协调本地代理。重建流程不依赖它；ao.exe 随桌面应用提供。请勿安装旧 npm 包。",toolchain_orchestrator_release:"已验证版本 ↗",toolchain_orchestrator_docs:"CLI 指南 ↗",toolchain_reagent_command_label:"检查 REAGENT LOCK"
+    },
+    ja: {
+      toolchain_optional:"任意",toolchain_reagent_title:"ReAgent + Ghidra Bridge",toolchain_reagent_body:"ReAgent は Ghidra のエクスポート証拠から候補を作成します。合成 fixture から始め、制限付き計画を確認し、1 回に 1 関数だけ実行します。カーネルへ自動反映しません。",toolchain_reagent_repo:"ReAgent ソース ↗",toolchain_bridge_repo:"Ghidra Bridge ソース ↗",toolchain_orchestrator_title:"Orchestrator",toolchain_orchestrator_body:"デスクトップアプリでローカルエージェントを調整します。再構築には任意です。ao.exe はアプリに同梱されます。旧 npm パッケージは使用しません。",toolchain_orchestrator_release:"検証済みリリース ↗",toolchain_orchestrator_docs:"CLI ガイド ↗",toolchain_reagent_command_label:"REAGENT LOCK を確認"
+    },
+    de: {
+      toolchain_optional:"OPTIONAL",toolchain_reagent_title:"ReAgent + Ghidra Bridge",toolchain_reagent_body:"ReAgent nutzt Ghidra-Exporte, um Kandidaten vorzuschlagen. Beginnen Sie mit einer synthetischen Fixture, prüfen Sie den begrenzten Plan und führen Sie jeweils nur eine Funktion aus; nichts wird automatisch in den Kernel übernommen.",toolchain_reagent_repo:"ReAgent-Quellcode ↗",toolchain_bridge_repo:"Ghidra-Bridge-Quellcode ↗",toolchain_orchestrator_title:"Orchestrator",toolchain_orchestrator_body:"Die Desktop-App koordiniert lokale Agenten. Für die Rekonstruktion ist sie optional; ao.exe ist in der App enthalten. Installieren Sie nicht das alte npm-Paket.",toolchain_orchestrator_release:"Verifizierte Version ↗",toolchain_orchestrator_docs:"CLI-Anleitung ↗",toolchain_reagent_command_label:"REAGENT-LOCK PRÜFEN"
+    },
+    fr: {
+      toolchain_optional:"FACULTATIF",toolchain_reagent_title:"ReAgent + Ghidra Bridge",toolchain_reagent_body:"ReAgent utilise les exports Ghidra pour proposer des candidats. Commencez par une fixture synthétique, vérifiez le plan limité et traitez une fonction à la fois ; rien n’est intégré automatiquement au noyau.",toolchain_reagent_repo:"Code source ReAgent ↗",toolchain_bridge_repo:"Code source Ghidra Bridge ↗",toolchain_orchestrator_title:"Orchestrator",toolchain_orchestrator_body:"L’application de bureau coordonne les agents locaux. Elle est facultative pour la reconstruction ; ao.exe est inclus dans l’application. N’installez pas l’ancien paquet npm.",toolchain_orchestrator_release:"Version vérifiée ↗",toolchain_orchestrator_docs:"Guide CLI ↗",toolchain_reagent_command_label:"VÉRIFIER LE LOCK REAGENT"
+    },
+    ko: {
+      toolchain_optional:"선택 사항",toolchain_reagent_title:"ReAgent + Ghidra Bridge",toolchain_reagent_body:"ReAgent는 Ghidra 내보내기 증거를 사용해 후보 코드를 제안합니다. 합성 fixture부터 시작하고 제한된 계획을 확인한 뒤 한 번에 함수 하나만 실행합니다. 커널에 자동 반영되지 않습니다.",toolchain_reagent_repo:"ReAgent 소스 ↗",toolchain_bridge_repo:"Ghidra Bridge 소스 ↗",toolchain_orchestrator_title:"Orchestrator",toolchain_orchestrator_body:"데스크톱 앱으로 로컬 에이전트를 조정합니다. 재구성에는 선택 사항이며 ao.exe는 앱에 포함됩니다. 기존 npm 패키지를 설치하지 마세요.",toolchain_orchestrator_release:"검증된 릴리스 ↗",toolchain_orchestrator_docs:"CLI 안내 ↗",toolchain_reagent_command_label:"REAGENT LOCK 확인"
+    }
+  };
+
   Object.assign(messages["pt-BR"], {
     mcp_title2:"REGISTRE PELO MCP.",
     mcp_data_flow:"O MCP local coleta via ADB/root, assina no computador e envia evidências ao Hub; o site exibe os eventos gravados.",
@@ -295,7 +325,7 @@
   }
   const table = messages[locale] || messages.en;
   const translate = (key, values = {}) => {
-    let value = table[key] ?? sourceLinkMessages[locale]?.[key] ?? toolchainMessages[locale]?.[key] ?? toolchainMessages.en[key] ?? progressMessages[locale]?.[key] ?? progressMessages.en[key] ?? messages.en[key] ?? key;
+    let value = table[key] ?? sourceLinkMessages[locale]?.[key] ?? toolchainMessages[locale]?.[key] ?? advancedToolchainMessages[locale]?.[key] ?? advancedToolchainMessages.en[key] ?? toolchainMessages.en[key] ?? progressMessages[locale]?.[key] ?? progressMessages.en[key] ?? messages.en[key] ?? key;
     for (const [name, replacement] of Object.entries(values)) value = value.replaceAll(`{${name}}`, String(replacement));
     return value;
   };

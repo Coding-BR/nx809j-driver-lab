@@ -1,0 +1,12 @@
+[project]
+name = "nx809j-reagent-toolchain"
+version = "0.1.0"
+description = "Pinned ReAgent and Ghidra Bridge environment for NX809J driver reconstruction"
+requires-python = "==3.12.*"
+dependencies = [
+  "auto-re-agent[ghidra-bridge]==0.4.0",
+  "ghidra-ai-bridge==0.2.0",
+]
+
+[tool.uv]
+package = false

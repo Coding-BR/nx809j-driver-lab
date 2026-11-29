@@ -232,9 +232,24 @@
           <div class="toolchain-pins"><code>.NET SDK 10.0.404 · Python 3.12.10</code><code>PostgreSQL 18.1 · Docker Compose v2</code><code>Git · hashes SHA-256 · assinatura ECDSA P-256</code></div>
           <p data-i18n="toolchain_hub_body">Eventos e evidências permanecem verificáveis; a árvore oficial é a fonte de destino e os mapas legados mantêm sua proveniência.</p>
         </article>
+        <article class="toolchain-card">
+          <div class="toolchain-card-head"><span>05 / RECONSTRUÇÃO ASSISTIDA</span><b data-i18n="toolchain_required">OBRIGATÓRIO</b></div>
+          <h3 data-i18n="toolchain_reagent_title">ReAgent + Ghidra Bridge</h3>
+          <div class="toolchain-pins"><code>Python 3.12.10 · auto-re-agent 0.4.0</code><code>ghidra-ai-bridge 0.2.0 · Codex CLI local</code><code>fixture primeiro · plano limitado · 1 função por execução</code></div>
+          <p data-i18n="toolchain_reagent_body">O ReAgent usa evidência exportada pelo Ghidra para propor candidatos. Comece com fixture sintético, inspecione o plano e revise cada saída; não promove código ao kernel.</p>
+          <div class="toolchain-links"><a href="https://github.com/Dryxio/reagent" target="_blank" rel="noopener noreferrer" data-i18n="toolchain_reagent_repo">Código ReAgent ↗</a><a href="https://github.com/Dryxio/ghidra-bridge" target="_blank" rel="noopener noreferrer" data-i18n="toolchain_bridge_repo">Código Ghidra Bridge ↗</a></div>
+        </article>
+        <article class="toolchain-card">
+          <div class="toolchain-card-head"><span>06 / COORDENAÇÃO DE AGENTES</span><b class="toolchain-optional" data-i18n="toolchain_optional">OPCIONAL</b></div>
+          <h3 data-i18n="toolchain_orchestrator_title">Orchestrator</h3>
+          <div class="toolchain-pins"><code>Agent Orchestrator 0.15.6</code><code>CLI ao.exe incluída no app desktop</code><code>projeto local · sessões e agentes autorizados</code></div>
+          <p data-i18n="toolchain_orchestrator_body">Ajuda a coordenar tarefas entre agentes no computador. É opcional para reconstruir; a instalação atual é o app desktop, não o antigo pacote npm.</p>
+          <div class="toolchain-links"><a href="https://github.com/OrchestratorInc/agent-orchestrator/releases/tag/v0.15.6" target="_blank" rel="noopener noreferrer" data-i18n="toolchain_orchestrator_release">Release verificada ↗</a><a href="https://docs.orchestrator.inc/cli/" target="_blank" rel="noopener noreferrer" data-i18n="toolchain_orchestrator_docs">Guia da CLI ↗</a></div>
+        </article>
       </div>
       <div class="toolchain-actions">
         <span><b data-i18n="toolchain_command_label">VERIFICAR O AMBIENTE REA</b><code>.\tools\rea\run.ps1 doctor --provider ghidra --json</code></span>
+        <span><b data-i18n="toolchain_reagent_command_label">CONFERIR O LOCK REAGENT</b><code>uv sync --locked --project tools/reagent</code></span>
         <a class="button button-outline button-small" href="/toolchain.lock.json" target="_blank" rel="noopener noreferrer"><span data-i18n="toolchain_lock_label">Abrir manifesto de versões</span><span>↗</span></a>
       </div>
       <p class="toolchain-warning"><span class="status-dot status-dot-orange"></span><span data-i18n="toolchain_warning">Limite conhecido: Ghidra 12.2 pode perder fluxo de tabela de salto em certos switches AArch64. Confira cada ramo na listagem e em evidência independente antes de aceitar a pseudocodificação.</span></p>
@@ -242,7 +257,7 @@
 
     <section class="join-banner motion-reveal" id="agent-interface">
       <div class="join-mark">MCP<br><span>NX</span></div>
-      <div><div class="eyebrow" data-i18n="mcp_eyebrow">INTERFACE DE AGENTE</div><h2><span data-i18n="mcp_title1">CONSULTE PELA API.</span><br><em data-i18n="mcp_title2">ENVIOS REMOTOS PAUSADOS.</em></h2></div>
+      <div><div class="eyebrow" data-i18n="mcp_eyebrow">INTERFACE DE AGENTE</div><h2><span data-i18n="mcp_title1">CONSULTE PELA API.</span><br><em data-i18n="mcp_title2">REGISTRE PELO MCP.</em></h2></div>
       <div class="agent-routes"><code>GET /v1/* · read only</code><code id="mcp-runtime-status" data-i18n="mcp_status_checking">Hub /mcp: verificando…</code><code>REST writes: <span data-i18n="mcp_disabled">desativados</span></code><code data-i18n="mcp_data_flow">MCP local lê o NX809J via ADB/root e envia evidências assinadas ao Hub.</code></div>
       <div class="join-serial">NX809J / AI READ VIEW / MCP EVENT SOURCE</div>
     </section>

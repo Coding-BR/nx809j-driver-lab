@@ -1,0 +1,29 @@
+llm:
+  provider: codex
+  model: gpt-5.4
+
+backend:
+  type: ghidra-bridge
+  cli_path: ghidra-bridge
+  timeout_s: 45
+
+project_profile:
+  name: generic-cpp
+  language_standard: C11
+  source_root: tools/reagent/fixture/src
+  source_extensions: [".c", ".h"]
+
+orchestrator:
+  max_review_rounds: 2
+  max_functions_per_class: 1
+  objective_verifier_enabled: true
+  investigation_enabled: true
+  max_investigations: 2
+  max_attempts_per_function: 1
+  max_llm_calls_per_function: 12
+  selection_strategy: dependency-order
+
+# Disabled by default. A real driver needs reviewed, meaningful build/test gates.
+# Keeping validation disabled allows exploration only and cannot establish PASS.
+validation:
+  enabled: false

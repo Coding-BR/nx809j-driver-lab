@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_at": "2026-11-28",
+  "verified_at": "2026-11-29",
   "official_kernel": {
     "version": "Linux 6.12.23",
     "location": "NX809J_KERNEL_ROOT (mounted read-only at /workspace/kernel)"
@@ -36,6 +36,51 @@
       "sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
     },
     "optional_frida": "omitted from the static workflow; npm audit reports moderate findings through this optional dependency"
+  },
+  "agent_reconstruction": {
+    "python": "3.12.10",
+    "lock_manager": {
+      "name": "uv",
+      "version": "0.13.10",
+      "source": "https://github.com/astral-sh/uv/releases/tag/0.13.10",
+      "signed_release_commit_prefix": "e3e7c1e",
+      "windows_asset": "uv-x86_64-pc-windows-msvc.zip",
+      "windows_asset_sha256": "297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683"
+    },
+    "reagent": {
+      "distribution": "auto-re-agent",
+      "version": "0.4.0",
+      "extra": "ghidra-bridge",
+      "source": "https://github.com/Dryxio/reagent",
+      "pypi_provenance_commit": "012677691b9eaa2f2f82c3f883921633f962bc64",
+      "wheel_sha256": "4b9e7cd2c1f07b2a52de79be1b2a74151e3eb79d789fdf975898372b6c1fbbb9",
+      "sdist_sha256": "97a05bd3527caf63115db0d6cbac49b017c89fdeba170187ccf5c945766e7de4"
+    },
+    "ghidra_bridge": {
+      "distribution": "ghidra-ai-bridge",
+      "version": "0.2.0",
+      "source": "https://github.com/Dryxio/ghidra-bridge",
+      "pypi_provenance_commit": "8d2bc22aa6498eaa7178957c2c9babef1d75d03d",
+      "wheel_sha256": "7be3c7d11e10367231f0aee12085afec24a89d8c2ccc3547d06b260898138779"
+    },
+    "provider": "authenticated local Codex CLI; no API key in project configuration",
+    "bounded_protocol": {
+      "first_target": "synthetic fixture",
+      "plan_max_depth": 2,
+      "plan_max_functions": 5,
+      "max_functions_per_execution": 1,
+      "promotion": "manual review only; never write directly to the official kernel tree"
+    }
+  },
+  "orchestration": {
+    "optional": true,
+    "product": "Agent Orchestrator",
+    "version": "0.15.6",
+    "release": "https://github.com/OrchestratorInc/agent-orchestrator/releases/tag/v0.15.6",
+    "signed_commit_prefix": "65dfabd",
+    "windows_asset": "agent-orchestrator-win32-x64.exe",
+    "windows_asset_sha256": "ea561c3b3b5620683dd4bd88c11feb4eeb79813e4c3084b6f3eae4dfca831929",
+    "cli_distribution": "ao.exe bundled in desktop app resources/daemon; do not use the frozen npm launcher"
   },
   "hub": {
     "dotnet_sdk": "10.0.404",

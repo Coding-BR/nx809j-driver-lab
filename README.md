@@ -43,6 +43,20 @@ No PowerShell, verifique o container REA:
 .\tools\rea\run.ps1 doctor --provider ghidra --json
 ```
 
+Para reconstrução assistida por função, o padrão fixa Python 3.12.10, `auto-re-agent` 0.4.0 e `ghidra-ai-bridge` 0.2.0. A resolução completa das dependências está em `tools/reagent/uv.lock`; use `uv 0.13.10` e instale no ambiente isolado do projeto:
+
+```powershell
+# Instalador oficial do uv 0.13.10 para Windows; confirme com `uv --version`.
+powershell -ExecutionPolicy Bypass -c "irm https://releases.astral.sh/github/uv/releases/download/0.13.10/uv-installer.ps1 | iex"
+uv sync --locked --project tools/reagent
+uv run --locked --project tools/reagent re-agent --version
+uv run --locked --project tools/reagent re-agent --config tools/reagent/re-agent.yaml.example doctor
+```
+
+Antes de apontar o ReAgent para um driver, siga [`tools/reagent/README.md`](tools/reagent/README.md): importe um fixture sintético no Ghidra, exporte a evidência com Ghidra Bridge, gere e revise um plano limitado e execute no máximo uma função. Codex CLI usa a sessão local autenticada; nenhuma chave de API entra no projeto. As saídas e logs do ReAgent ficam fora do Git. Build, paridade e validação no aparelho são gates diferentes; uma saída aceita pelo ReAgent continua sendo candidata até revisão independente.
+
+O [Orchestrator 0.15.6](https://github.com/OrchestratorInc/agent-orchestrator/releases/tag/v0.15.6) é opcional para coordenar agentes locais. A CLI `ao.exe` vem no aplicativo desktop; não instale o antigo launcher npm. O setup oficial está na [documentação da CLI](https://docs.orchestrator.inc/cli/).
+
 O processo usa `npm ci --omit=optional`; Frida não é necessária para Ghidra estático e fica fora desta imagem. Para usar o MCP de computador, clone o repositório público e compile com .NET SDK 10. A pessoa precisa de ADB autorizado e root nativo no próprio NX809J:
 
 ```powershell
@@ -61,6 +75,7 @@ Qualquer colaborador pode seguir esse fluxo sem conta GitHub, acesso ao Coolify 
 ## Destinos públicos canônicos
 
 - Kernel Android 16 / Linux 6.12.23: [Coding-BR/android_kernel_nubia_sm8850_qwjujube](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube). O `kernel_platform/common/Makefile` da pasta oficial local tem o mesmo Git blob (`736f30e41fa9007411a864fc423b544f4eb08841`) do repositório público.
+- Ferramentas abertas fixadas para reconstrução: [REA](https://github.com/morluto/rea), [ReAgent](https://github.com/Dryxio/reagent) e [Ghidra Bridge](https://github.com/Dryxio/ghidra-bridge). Versões, hashes e proveniência ficam em `tools/toolchain.lock.json`.
 - Mapas de reconstrução e evidências: [Coding-BR/zte-kernel-nx809j-drivers](https://github.com/Coding-BR/zte-kernel-nx809j-drivers). Use este repositório para drivers validados; não publique em lote a árvore de trabalho local, que contém alterações e temporários ainda sem curadoria.
 - MCP local de computador, somente código-fonte: [Coding-BR/nx809j-driver-lab-mcp](https://github.com/Coding-BR/nx809j-driver-lab-mcp). Cada colaborador compila localmente e conecta seu próprio NX809J via ADB/root.
 - ROM userdebug NX809J 1.2.8-beta2, redistribuída com autorização confirmada pelo mantenedor: [Coding-BR/nx809j-userdebug-rom](https://github.com/Coding-BR/nx809j-userdebug-rom). Os volumes grandes ficam nos assets da Release do GitHub, fora do histórico Git; o repositório inclui hashes e script de extração.
@@ -92,7 +107,6 @@ As rotas REST são somente de leitura. Não existe endpoint REST de escrita nem 
 Tools MCP:
 
 - `get_project_status`
-- `get_local_mcp_setup_guide`
 - `get_local_mcp_setup_guide`
 - `get_snapshot`
 - `search_drivers`
