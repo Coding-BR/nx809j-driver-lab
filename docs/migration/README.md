@@ -232,3 +232,21 @@ python tools/migration/audit_reconstruction_evidence_freshness.py `
 
 The destination must be outside both input roots. The tool refuses to
 overwrite a report and never executes commands from evidence.
+
+## gpio_keys_nubia runtime load check (2026-11-29)
+
+The earlier target-binding report was a read-only snapshot. A later temporary device check is recorded in [gpio_keys_nubia-runtime-load-test-2026-11-29.json](reviews/gpio_keys_nubia-runtime-load-test-2026-11-29.json). The candidate SHA-256 was 71e0d676926830b9c108ef11172057405dfce9dee88d96717630d8381b035fdf; the staged stock rollback SHA-256 was 8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3.
+
+The candidate was rejected by insmod with Exec format error. The MCP try/finally path reinserted the exact staged stock module and verified that gpio_keys_nubia was loaded, bound to gpio-keys_nubia, and GamekeyStatus remained readable as 0. No key was actuated and no sysfs value was written. The filtered kernel log contained no matching diagnostic.
+
+The new read-only [audit_module_kmi_compatibility.py](../tools/migration/audit_module_kmi_compatibility.py) compares classic and extended CONFIG_MODVERSIONS entries without changing either .ko. Its Docker-produced report is [gpio_keys_nubia-kmi-comparison-2026-11-29.json](reviews/gpio_keys_nubia-kmi-comparison-2026-11-29.json): all 64 imported-symbol names are shared, but only 24 CRCs match and 40 differ, including module_layout (de6485ed candidate versus e976b219 stock). The candidate vermagic release component matches the running uname -r; that alone does not establish KMI compatibility. The CRC mismatch is the leading explanation for the load rejection, but remains an inference because no kernel diagnostic was captured.
+
+Use this comparator as a pre-load screen:
+
+~~~powershell
+python tools/migration/audit_module_kmi_compatibility.py --candidate <candidate.ko> --reference <target-stock.ko> --candidate-label <candidate-identity> --reference-label <stock-identity> --output <new-report.json>
+~~~
+
+Exit code 2 means CRC or ELF identity incompatibility with the supplied reference; 3 means the evidence is incomplete or unknown; 0 means the candidate matches the supplied reference entries. A match is not proof of compatibility with an independently identified running kernel. Keep the result fail-closed and preserve every report.
+
+Migration stays **HOLD**. The official extracted tree has no Module.symvers and its source provenance remains partial; the Docker STATUS.md still describes an older candidate hash. Obtain the authenticated build configuration and Module.symvers for the exact running kernel, then rebuild and compare before another device load attempt. Do not rewrite CRCs or force-load. No source, build rule, or module was copied into the official tree.

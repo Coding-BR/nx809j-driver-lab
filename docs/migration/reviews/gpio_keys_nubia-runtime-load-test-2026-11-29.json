@@ -1,0 +1,103 @@
+{
+  "schema": "nx809j.gpio-keys-nubia-runtime-load-test.v1",
+  "generated_utc": "2026-11-29T11:17:24Z",
+  "decision": "CANDIDATE_REJECTED_STOCK_ROLLBACK_VERIFIED",
+  "device": {
+    "model": "NX809J",
+    "android_release": "16",
+    "build_type": "userdebug",
+    "kernel_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "adb_serial_recorded": false
+  },
+  "tools": {
+    "computer_mcp_repository": "nx809j-driver-lab-mcp",
+    "computer_mcp_commit": "debac0694dc223b43c2a0688e43bcd2209f6fa22",
+    "dotnet_sdk": "10.0.404",
+    "adb": "1.0.41 / 37.0.1-15733141",
+    "docker_engine": "29.6.2",
+    "docker_analysis_image": "python:3.13-alpine",
+    "docker_analysis_image_digest": "sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e",
+    "kmi_auditor": {
+      "path": "tools/migration/audit_module_kmi_compatibility.py",
+      "version": "1.0.0",
+      "source_sha256": "37d6f76c7ca2dfb7d4fd355808f647154a08ee5d0c7b0aff34535ebac5f7854c"
+    }
+  },
+  "artifacts": {
+    "candidate": {
+      "path": "drivers/kernel-docker-workspace/engenharia/curated/gpio_keys_nubia/gpio_keys_nubia.ko",
+      "bytes": 242256,
+      "sha256": "71e0d676926830b9c108ef11172057405dfce9dee88d96717630d8381b035fdf",
+      "module_name": "gpio_keys_nubia",
+      "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+      "elf": "ELF64 little-endian ET_REL AArch64",
+      "candidate_source_sha256": "17c0c019258a44aed51ea6be37cf83506a1645cacefae728953f39424afc434e",
+      "reconstruction_map_sha256": "f35d70cd06548a4f170b0156a98364efd4c1737cfecb41c974c0ee974bb05f42"
+    },
+    "stock_reference": {
+      "path": "drivers/zte-kernel-nx809j-drivers-updated-20261129/reference_modules/full_vendor_boot/gpio_keys_nubia.ko",
+      "bytes": 42728,
+      "sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+      "module_name": "gpio_keys_nubia",
+      "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+    }
+  },
+  "preflight": {
+    "stock_loaded": true,
+    "stock_module_use_count": 0,
+    "remote_candidate_sha256_matches": true,
+    "remote_stock_sha256_matches": true,
+    "platform_binding": "gpio-keys_nubia",
+    "gamekey_status_read": "0"
+  },
+  "candidate_load": {
+    "attempted": true,
+    "result": "rejected",
+    "error": "insmod returned Exec format error",
+    "candidate_appeared_in_proc_modules": false,
+    "driver_binding_observed": false,
+    "sysfs_attribute_read_after_attempt": false,
+    "matching_dmesg_lines": 0
+  },
+  "rollback": {
+    "result": "verified",
+    "exact_stock_hash_reinserted": true,
+    "loaded_module": "gpio_keys_nubia",
+    "module_use_count": 0,
+    "installed_stock_file_sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+    "platform_binding": "gpio-keys_nubia",
+    "gamekey_status_read": "0",
+    "post_test_verification_utc": "2026-11-29T11:13:54Z"
+  },
+  "kmi_comparison": {
+    "report": "docs/migration/reviews/gpio_keys_nubia-kmi-comparison-2026-11-29.json",
+    "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+    "candidate_entries": 64,
+    "reference_entries": 64,
+    "shared_symbols": 64,
+    "matching_crcs": 24,
+    "mismatching_crcs": 40,
+    "candidate_only_symbols": 0,
+    "candidate_module_layout_crc": "de6485ed",
+    "stock_module_layout_crc": "e976b219",
+    "candidate_vermagic_matches_running_release": true,
+    "candidate_vermagic_matches_stock_vermagic": false
+  },
+  "source_context": {
+    "official_tree_fingerprint": "c0071bb4138287d8a04469c1a9b0f1aeb65d11b7b85e309f7c09b812ac82685a",
+    "official_tree_Module_symvers_present": false,
+    "official_tree_provenance": "PARTIAL_CONTENT_MATCH; completeness and exact build origin remain unproven",
+    "module_loader_reference": {
+      "path": "NX809J_Android16_kernel(6.12.23)/kernel_platform/common/kernel/module/version.c",
+      "sha256": "87acf846c68e0ac7678924b1faecd1eba666c9093b8df0ef7f58f6e8e49388e",
+      "note": "The checked-in loader source compares module_layout CRCs under CONFIG_MODVERSIONS; this is source-tree evidence, not a captured active-kernel log."
+    }
+  },
+  "interpretation": {
+    "likely_cause": "KMI/CONFIG_MODVERSIONS mismatch is the leading explanation: 40/64 shared symbol CRCs differ from the loaded stock module, including module_layout. The candidate ELF architecture is valid and its vermagic kernel-release component matches uname -r.",
+    "certainty": "INFERRED; the filtered dmesg query returned no matching diagnostic, and the authoritative Module.symvers for the running kernel has not been identified.",
+    "scope": "Probe/load check only. No key press, sysfs write, suspend/resume, IRQ-path, or endurance behavior was tested.",
+    "migration_status": "HOLD; do not promote or retry this candidate until rebuilt against authenticated target kernel headers/configuration and matching Module.symvers.",
+    "prohibited_shortcut": "Do not patch __versions CRCs or force-load the module."
+  }
+}

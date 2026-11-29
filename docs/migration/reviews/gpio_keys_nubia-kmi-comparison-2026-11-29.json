@@ -1,0 +1,261 @@
+{
+  "candidate": {
+    "byte_order": "little",
+    "bytes": 242256,
+    "elf_class_bits": 64,
+    "elf_type": "ET_REL",
+    "flags": 0,
+    "label": "Docker curated gpio_keys_nubia.ko",
+    "machine": "AArch64",
+    "machine_id": 183,
+    "module_name": "gpio_keys_nubia",
+    "sha256": "71e0d676926830b9c108ef11172057405dfce9dee88d96717630d8381b035fdf",
+    "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+    "version_entry_count": 64,
+    "version_format": "extended"
+  },
+  "comparison": {
+    "candidate_only_symbol_count": 0,
+    "candidate_only_symbols": [],
+    "candidate_version_entries": 64,
+    "crc_match_count": 24,
+    "crc_mismatch_count": 40,
+    "crc_mismatches": [
+      {
+        "candidate_crc": "777b6f83",
+        "reference_crc": "a95661ff",
+        "symbol": "__devm_add_action"
+      },
+      {
+        "candidate_crc": "58997344",
+        "reference_crc": "26d0cf2d",
+        "symbol": "__platform_driver_register"
+      },
+      {
+        "candidate_crc": "4a35b4cb",
+        "reference_crc": "6b10178d",
+        "symbol": "_dev_err"
+      },
+      {
+        "candidate_crc": "4a35b4cb",
+        "reference_crc": "6b10178d",
+        "symbol": "_dev_warn"
+      },
+      {
+        "candidate_crc": "ba6d2f6c",
+        "reference_crc": "22a4e35b",
+        "symbol": "cancel_delayed_work_sync"
+      },
+      {
+        "candidate_crc": "4b458a3e",
+        "reference_crc": "c6ca26bd",
+        "symbol": "device_get_child_node_count"
+      },
+      {
+        "candidate_crc": "878fde6a",
+        "reference_crc": "eccb4a48",
+        "symbol": "device_get_next_child_node"
+      },
+      {
+        "candidate_crc": "091f4c7c",
+        "reference_crc": "a83605e2",
+        "symbol": "device_property_present"
+      },
+      {
+        "candidate_crc": "65c252f4",
+        "reference_crc": "2cf218d6",
+        "symbol": "device_property_read_string"
+      },
+      {
+        "candidate_crc": "a71696c5",
+        "reference_crc": "07ce4252",
+        "symbol": "device_set_wakeup_capable"
+      },
+      {
+        "candidate_crc": "0ce73b9f",
+        "reference_crc": "27603da2",
+        "symbol": "device_wakeup_disable"
+      },
+      {
+        "candidate_crc": "b626596a",
+        "reference_crc": "036fbc53",
+        "symbol": "device_wakeup_enable"
+      },
+      {
+        "candidate_crc": "5bec3c57",
+        "reference_crc": "1c3be4d2",
+        "symbol": "devm_fwnode_gpiod_get_index"
+      },
+      {
+        "candidate_crc": "e7fd1854",
+        "reference_crc": "ffa395f1",
+        "symbol": "devm_gpio_request_one"
+      },
+      {
+        "candidate_crc": "41b81ae5",
+        "reference_crc": "837323f0",
+        "symbol": "devm_input_allocate_device"
+      },
+      {
+        "candidate_crc": "1445db3f",
+        "reference_crc": "d1263f9d",
+        "symbol": "devm_kmalloc"
+      },
+      {
+        "candidate_crc": "89f413fd",
+        "reference_crc": "db04e5eb",
+        "symbol": "devm_request_any_context_irq"
+      },
+      {
+        "candidate_crc": "339f0745",
+        "reference_crc": "806b79b6",
+        "symbol": "fwnode_property_present"
+      },
+      {
+        "candidate_crc": "5189e13f",
+        "reference_crc": "9ba07448",
+        "symbol": "fwnode_property_read_string"
+      },
+      {
+        "candidate_crc": "2d582ece",
+        "reference_crc": "300c7305",
+        "symbol": "fwnode_property_read_u32_array"
+      },
+      {
+        "candidate_crc": "cd6e7616",
+        "reference_crc": "a49e2188",
+        "symbol": "gpio_to_desc"
+      },
+      {
+        "candidate_crc": "736db730",
+        "reference_crc": "8fdfd4d8",
+        "symbol": "gpiod_get_raw_value"
+      },
+      {
+        "candidate_crc": "736db730",
+        "reference_crc": "8fdfd4d8",
+        "symbol": "gpiod_get_value_cansleep"
+      },
+      {
+        "candidate_crc": "a2671c7c",
+        "reference_crc": "e25eacec",
+        "symbol": "gpiod_set_debounce"
+      },
+      {
+        "candidate_crc": "736db730",
+        "reference_crc": "8fdfd4d8",
+        "symbol": "gpiod_to_irq"
+      },
+      {
+        "candidate_crc": "8afeee90",
+        "reference_crc": "9c6be304",
+        "symbol": "input_event"
+      },
+      {
+        "candidate_crc": "83b2ff0b",
+        "reference_crc": "ce068b64",
+        "symbol": "input_register_device"
+      },
+      {
+        "candidate_crc": "f447e7b4",
+        "reference_crc": "5696d1d0",
+        "symbol": "input_set_capability"
+      },
+      {
+        "candidate_crc": "6ff6c77a",
+        "reference_crc": "e95f7496",
+        "symbol": "irq_get_irq_data"
+      },
+      {
+        "candidate_crc": "d98895e9",
+        "reference_crc": "c38cd7f7",
+        "symbol": "irq_of_parse_and_map"
+      },
+      {
+        "candidate_crc": "92339a9b",
+        "reference_crc": "bb4f284a",
+        "symbol": "mod_delayed_work_on"
+      },
+      {
+        "candidate_crc": "de6485ed",
+        "reference_crc": "e976b219",
+        "symbol": "module_layout"
+      },
+      {
+        "candidate_crc": "b5a8a2f9",
+        "reference_crc": "a0e974c0",
+        "symbol": "of_fwnode_ops"
+      },
+      {
+        "candidate_crc": "2c6cfe34",
+        "reference_crc": "08f8b82c",
+        "symbol": "of_get_named_gpio"
+      },
+      {
+        "candidate_crc": "9c1b9f02",
+        "reference_crc": "f2308994",
+        "symbol": "of_get_next_child"
+      },
+      {
+        "candidate_crc": "45ed543a",
+        "reference_crc": "fc9f25c0",
+        "symbol": "of_property_read_string"
+      },
+      {
+        "candidate_crc": "bd0cdbf7",
+        "reference_crc": "8af50346",
+        "symbol": "platform_driver_unregister"
+      },
+      {
+        "candidate_crc": "0ce73b9f",
+        "reference_crc": "27603da2",
+        "symbol": "pm_relax"
+      },
+      {
+        "candidate_crc": "0ce73b9f",
+        "reference_crc": "27603da2",
+        "symbol": "pm_stay_awake"
+      },
+      {
+        "candidate_crc": "57ecbb9d",
+        "reference_crc": "528983ab",
+        "symbol": "pm_wakeup_dev_event"
+      }
+    ],
+    "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+    "identity_matches": true,
+    "module_layout": {
+      "candidate_crc": "de6485ed",
+      "matches": false,
+      "reference_crc": "e976b219"
+    },
+    "reference_only_symbol_count": 0,
+    "reference_only_symbols": [],
+    "reference_version_entries": 64,
+    "shared_symbol_count": 64,
+    "vermagic_matches": false
+  },
+  "generated_utc": "2026-11-29T11:12:50Z",
+  "reference": {
+    "byte_order": "little",
+    "bytes": 42728,
+    "elf_class_bits": 64,
+    "elf_type": "ET_REL",
+    "flags": 0,
+    "label": "NX809J stock gpio_keys_nubia.ko",
+    "machine": "AArch64",
+    "machine_id": 183,
+    "module_name": "gpio_keys_nubia",
+    "sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+    "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+    "version_entry_count": 64,
+    "version_format": "extended"
+  },
+  "schema": "nx809j.module-kmi-compatibility-audit.v1",
+  "scope": "Compares ELF identity and per-symbol modversion CRCs in these two modules. MATCHES_REFERENCE_ABI is only agreement with the supplied reference .ko; it does not prove semantic equivalence or compatibility with an independently identified running kernel.",
+  "tool": {
+    "name": "audit_module_kmi_compatibility.py",
+    "source_sha256": "37d6f76c7ca2dfb7d4fd355808f647154a08ee5d0c7b0aff34535ebac5f7854c",
+    "version": "1.0.0"
+  }
+}
