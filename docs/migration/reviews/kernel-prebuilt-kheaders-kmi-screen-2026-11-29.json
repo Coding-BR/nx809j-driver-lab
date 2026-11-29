@@ -1,0 +1,39 @@
+{
+  "report_schema": "nx809j-kmi-artifact-screen/v1",
+  "report_type": "official-tree-prebuilt-kheaders-kmi-screen",
+  "generated_utc": "2026-11-29T12:09:24Z",
+  "scope": "Read-only filename scan of official kernel, Docker workspace, ROM checkout, and userdebug extraction; ELF metadata extracted with the Hub KMI comparator.",
+  "device_stock_module_layout_crc": "e976b219",
+  "found_prebuilt_kheaders_modules": [
+    {
+      "path": "kernel/prebuilts/6.12/arm64/kheaders.ko",
+      "sha256": "db31ed5dea1e6f8ceb921031d31f28ed15c0d2ce0515f04b78a0158f86a5b895",
+      "vermagic": "6.12.18-android16-1-g50eb8d5d443b-ab13257114-4k SMP preempt mod_unload modversions aarch64",
+      "module_layout_crc": "0554a61d",
+      "matches_device_stock": false
+    },
+    {
+      "path": "kernel/prebuilts/6.12/arm64/system_dlkm_staging/lib/modules/6.12.18-android16-1-g50eb8d5d443b-ab13257114-4k/kernel/kernel/kheaders.ko",
+      "sha256": "1ad049286e34e5ea28fef5f0ee4928f838bf16be384947ae57f008de2d436eb1",
+      "vermagic": "6.12.18-android16-1-g50eb8d5d443b-ab13257114-4k SMP preempt mod_unload modversions aarch64",
+      "module_layout_crc": "0554a61d",
+      "matches_device_stock": false
+    },
+    {
+      "path": "kernel/prebuilts/6.6/arm64/kheaders.ko",
+      "sha256": "b01c1e1e1ad197a7a22d44ce0d069759334184bcdddf59cef1b326301949f52b",
+      "vermagic": "6.6.66-android15-8-g807ce3b4f02f-ab12996908-4k SMP preempt mod_unload modversions aarch64",
+      "module_layout_crc": "000000004e276f37",
+      "matches_device_stock": false
+    }
+  ],
+  "target_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+  "exact_target_kheaders_found_by_filename_scan": false,
+  "decision": "NO_COMPATIBLE_PREBUILT_KHEADERS_FOUND",
+  "limitations": [
+    "The filename scan does not inspect compressed ROM partition images for embedded modules.",
+    "This does not establish whether the running device exposes /sys/kernel/kheaders.tar.xz or has a target-matched kheaders.ko installed.",
+    "A prebuilt kheaders module with a different module_layout CRC is not safe evidence of target build headers."
+  ],
+  "next_step": "Use the MCP read-only device interface to check for the running kernel's /sys/kernel/kheaders.tar.xz or exact-release kheaders.ko; preserve the retrieved artifact hash and verify its release and KMI before use."
+}
