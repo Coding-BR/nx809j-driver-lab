@@ -31,6 +31,38 @@ hashes help review individual observations but do not authenticate the full
 tree. Migration therefore remains **HOLD** until the full source snapshot is
 pinned and the per-driver source and build mappings are reviewed.
 
+## Reference repository comparison
+
+[`official-root-reference-comparison-2026-11-29.json`](official-root-reference-comparison-2026-11-29.json)
+compares the official folder with the remote `main` commit
+`efee6f411184886b0fbdaf63fc9db36b3ed96036` from
+`Coding-BR/android_kernel_nubia_sm8850_qwjujube`. The remote branch matched
+that commit during the scan. This is **not** the source identity of the
+official folder: 105,575 commit paths are absent there and 188 paths have
+different sizes. The missing paths include 104,002 entries under `decompiled/`,
+916 under `kernel_platform/common`, and 606 under `vendor`. Of the size
+differences, 59 are symlink representation differences; the remaining size
+differences include paths under `kernel_platform/common` and `vendor/qcom`.
+
+This structural check reads the commit tree, not the dirty local checkout, and
+does not hash every same-sized file. The differences are sufficient to rule out
+byte-for-byte identity with that full repository commit, but they do not
+establish the origin or completeness of the extracted official tree. Keep its
+identity as **unproven** until an authoritative source archive/commit and a
+complete hash manifest are available.
+
+The comparison can be reproduced with a new report path:
+
+```powershell
+python tools/migration/compare_official_root_to_reference_commit.py `
+  --reference-root <reference-git-checkout> `
+  --official-root <official-kernel-tree> `
+  --reference <full-commit-id> `
+  --remote-branch main `
+  --manual-reference-file <manual-v3-extracted-text> `
+  --output docs/migration/official-root-reference-comparison-<date>.json
+```
+
 ## Reproduce the scan
 
 Run against a clean, fixed legacy checkout and the official tree. The report
