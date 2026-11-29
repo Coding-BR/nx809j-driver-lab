@@ -266,3 +266,9 @@ python tools/migration/audit_curated_module_kmi_corpus.py --candidate-root <dock
 ~~~
 
 These results put all 24 candidates on **HOLD** for target loading. The repeated module_layout mismatch identifies a shared build-ABI problem in the Docker candidate set. The direct gpio_keys_nubia load rejection supports that diagnosis; it does not substitute for per-driver runtime evidence. Rebuild only after the exact running-kernel build configuration and matching KMI source are identified. No candidate source or build rule has been copied into the official kernel tree.
+
+## Search for target Module.symvers (2026-11-29)
+
+[`reviews/docker-module-symvers-provenance-search-2026-11-29.json`](reviews/docker-module-symvers-provenance-search-2026-11-29.json) records a read-only scan of the official kernel tree, Docker workspace, ROM repository, and userdebug ROM extraction. The official tree and ROM roots contain no `Module.symvers`. The Docker workspace contains 906 files named `Module.symvers`; only two include `module_layout`, and both are byte-identical (`sha256` `28083216e6811ec80cee75c23da0c33168eb1206e008cd2cc469fe4592f0ac83`) with CRC `de6485ed`, while the stock module's CRC is `e976b219`.
+
+Those two files sit in old `ftmmod_target_release` cycles. Their `.config`, compiler identity, and release string match the device observations, but their `module_layout` CRC does not; the archived source path is unavailable or unreadable. Treating their names or toolchain metadata as proof of target provenance would be unsafe. No usable target `Module.symvers` was found, and all 24 Docker candidates remain **HOLD** until the authenticated build output/source is recovered.

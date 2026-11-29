@@ -1,0 +1,63 @@
+{
+  "report_schema": "nx809j-kmi-artifact-search/v1",
+  "report_type": "local-module-symvers-provenance-search",
+  "generated_utc": "2026-11-29T11:49:01Z",
+  "scope": {
+    "official_kernel_tree": "NX809J_Android16_kernel(6.12.23)",
+    "docker_workspace": "kernel-docker-workspace/engenharia",
+    "rom_repository": "nx809j-userdebug-rom",
+    "userdebug_rom": "1.2.8-beta2 userdebug extraction"
+  },
+  "scan_results": {
+    "official_kernel_tree": {
+      "module_symvers_discovered": 0,
+      "read_errors": 0
+    },
+    "docker_workspace": {
+      "module_symvers_discovered": 906,
+      "files_read": 906,
+      "read_errors": 0,
+      "files_with_module_layout": 2,
+      "files_without_module_layout_entry": 904
+    },
+    "rom_repository": {
+      "module_symvers_discovered": 0,
+      "read_errors": 0
+    },
+    "userdebug_rom": {
+      "module_symvers_discovered": 0,
+      "read_errors": 0
+    }
+  },
+  "module_layout_entries": [
+    {
+      "relative_path": "engenharia/validation/ftmmod_target_release_20261030_r4/ftmmod/kernel_build/cycle_1/Module.symvers",
+      "crc": "de6485ed",
+      "bytes": 469648,
+      "sha256": "28083216e6811ec80cee75c23da0c33168eb1206e008cd2cc469fe4592f0ac83"
+    },
+    {
+      "relative_path": "engenharia/validation/ftmmod_target_release_20261030_r5/ftmmod/kernel_build/cycle_1/Module.symvers",
+      "crc": "de6485ed",
+      "bytes": 469648,
+      "sha256": "28083216e6811ec80cee75c23da0c33168eb1206e008cd2cc469fe4592f0ac83"
+    }
+  ],
+  "comparison_to_device_stock": {
+    "stock_module_layout_crc": "e976b219",
+    "docker_symvers_crc": "de6485ed",
+    "matches": false,
+    "evidence_reference": "gpio_keys_nubia-kmi-comparison-2026-11-29.json"
+  },
+  "apparent_target_release_artifacts": {
+    "r4_and_r5_config_sha256": "b3ca00186d0849f409e760297023cd3b198202656f216f5726704c05fa944288",
+    "r4_and_r5_config_is_identical": true,
+    "reported_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "reported_clang": "Android clang 19.0.1 based on r536225, source commit b3a530ec6537146650e42be89f1089e9a3588460",
+    "extended_modversions": true,
+    "source_tree_identity": "unavailable: r4 source path does not resolve; r5 source path could not be read",
+    "assessment": "The release string, compiler identity, and selected configuration match the device observations, but the Module.symvers module_layout CRC conflicts with device stock and the source tree cannot be authenticated. These files are not valid target KMI inputs."
+  },
+  "decision": "NO_USABLE_TARGET_MODULE_SYMVERS_FOUND",
+  "next_step": "Recover the authenticated kernel build output/source used by the device, or obtain a trusted vendor build artifact that includes its complete Module.symvers and source/config provenance. Keep all candidate modules on HOLD until then."
+}
