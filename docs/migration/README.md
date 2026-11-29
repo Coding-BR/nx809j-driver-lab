@@ -33,6 +33,17 @@ keeps `gpio_keys.c` as a partial generic-base candidate only. Two mapped names,
 The source tree builds `gpio_keys.o` under `CONFIG_KEYBOARD_GPIO` and has no
 `gpio_keys_nubia` build reference. No destination mapping is approved.
 
+The focused target-binding audit
+[`reviews/gpio_keys_nubia-target-binding-audit-2026-11-29.json`](reviews/gpio_keys_nubia-target-binding-audit-2026-11-29.json)
+confirms the device-specific distinction at runtime: the NX809J has the stock
+`gpio_keys_nubia.ko` loaded, bound to `gpio-keys_nubia`, and exposes a readable
+`GamekeyStatus` attribute. Its installed module SHA-256 matches the legacy
+stock artifact. The official tree overlay requests `gpio-keys_nubia`, while
+the common source only matches `gpio-keys`; therefore the common driver is not
+the target implementation. The Docker candidate remains a separate snapshot:
+its map and current `.ko` agree on SHA-256, but its `STATUS.md` cites another,
+older candidate hash. The candidate was not loaded, mapped, or promoted.
+
 The manual's priority triage is recorded in
 [`reviews/migration-priority-path-triage-2026-11-29.json`](reviews/migration-priority-path-triage-2026-11-29.json):
 `zte_ir` has no exact-name or build-rule hit; `zlog_common` has one hit, a

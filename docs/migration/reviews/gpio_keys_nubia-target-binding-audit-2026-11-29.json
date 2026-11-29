@@ -1,0 +1,157 @@
+{
+  "schema": "nx809j.gpio-keys-nubia-target-binding-audit.v1",
+  "generated_utc": "2026-11-29T10:31:57Z",
+  "decision": "STOCK_TARGET_BINDING_CONFIRMED_CANDIDATE_MIGRATION_HOLD",
+  "manual_reference": {
+    "document": "NX809J Driver Lab Manual v3 with Migration Appendix",
+    "requirements": ["MIG-001", "MIG-004", "MIG-006"],
+    "extracted_text_sha256": "e9289dee00117c8d1dffbf493efa051fbb749e1c360dbfd5eaf3012c75501b6e"
+  },
+  "policy": {
+    "legacy_source_writes": false,
+    "docker_snapshot_writes": false,
+    "official_tree_writes": false,
+    "stock_binary_included": false,
+    "candidate_module_loaded": false,
+    "path_mapping_approved": false,
+    "candidate_promoted": false,
+    "device_serial_recorded": false
+  },
+  "legacy_reference": {
+    "repository": "https://github.com/Coding-BR/zte-kernel-nx809j-drivers.git",
+    "commit": "52d5f8deea2abed326e90fb27bd3d67700f29b4a",
+    "working_tree_clean": true,
+    "reconstruction_map": {
+      "path": "kernel_development/drivers/reconstructed/gpio_keys_nubia/reconstruction_map.json",
+      "sha256": "492d65bf2dfbf1dd99310248130d675e559cbbd245221bedf0876794749ed337",
+      "function_count": 24,
+      "review_status": "PASS",
+      "semantic_equivalence": "UNPROVEN",
+      "independent_review": "NOT_PERFORMED"
+    },
+    "source": {
+      "path": "kernel_development/drivers/reconstructed/gpio_keys_nubia/gpio_keys_nubia.c",
+      "bytes": 25529,
+      "sha256": "3953ffd4ff9f3d917cea4a1d710e2bbefc1cb8f5a23881aa14409b133b9f4f38"
+    },
+    "stock_module": {
+      "path": "reference_modules/full_vendor_boot/gpio_keys_nubia.ko",
+      "bytes": 42728,
+      "sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+      "matches_map_stock_sha256": true
+    }
+  },
+  "docker_engineering_snapshot": {
+    "path": "engenharia/curated/gpio_keys_nubia",
+    "git_metadata_present": false,
+    "reconstruction_map": {
+      "sha256": "f35d70cd06548a4f170b0156a98364efd4c1737cfecb41c974c0ee974bb05f42",
+      "function_count": 24,
+      "candidate_sha256": "71e0d676926830b9c108ef11172057405dfce9dee88d96717630d8381b035fdf",
+      "stock_sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+      "review_status": "PASS",
+      "semantic_equivalence": "UNPROVEN",
+      "independent_review": "NOT_PERFORMED",
+      "hardware_validation": "DEFERRED"
+    },
+    "candidate_source": {
+      "path": "gpio_keys_nubia/gpio_keys_nubia.c",
+      "bytes": 28108,
+      "sha256": "17c0c019258a44aed51ea6be37cf83506a1645cacefae728953f39424afc434e",
+      "matches_legacy_source": false,
+      "observed_delta": "Adds serialized suspended-state accessors and a mutex around shared report state."
+    },
+    "candidate_module": {
+      "path": "gpio_keys_nubia/gpio_keys_nubia.ko",
+      "bytes": 242256,
+      "sha256": "71e0d676926830b9c108ef11172057405dfce9dee88d96717630d8381b035fdf",
+      "matches_map_candidate_sha256": true
+    },
+    "status_document": {
+      "path": "gpio_keys_nubia/STATUS.md",
+      "sha256": "7ed7308bd93fa9ffe59a3347c6dfb6b8650e30b59aba10e41dcfe564c6814b7a",
+      "declared_candidate_sha256": "8ce42c5e81d2b472db89c69a137a8d54bfca01e90dc34f3b3dfd3346fdcf56f8",
+      "declared_candidate_bytes": 240272,
+      "matches_current_map_and_module": false
+    },
+    "interpretation": "This is a separate candidate snapshot from the clean legacy commit. Its map binds the current .ko hash, while STATUS.md describes a different older candidate. Do not merge these identities or treat the status prose as evidence for the current binary."
+  },
+  "official_tree": {
+    "label": "NX809J_Android16_kernel(6.12.23)",
+    "git_metadata_present": false,
+    "source_origin": "UNPROVEN_PARTIAL_CONTENT_MATCH",
+    "content_tree_sha256": "c0071bb4138287d8a04469c1a9b0f1aeb65d11b7b85e309f7c09b812ac82685a",
+    "content_provenance_report": "docs/migration/official-tree-content-provenance-2026-11-29.json",
+    "common_gpio_keys_source": {
+      "path": "kernel_platform/common/drivers/input/keyboard/gpio_keys.c",
+      "sha256": "f1ea24cd552a65bbeac6cf4d548dfdf793c0655ce9080bf6fbea8f259b78ede3",
+      "of_compatible": "gpio-keys",
+      "contains_GamekeyStatus": false
+    },
+    "build_integration": {
+      "makefile": {
+        "path": "kernel_platform/common/drivers/input/keyboard/Makefile",
+        "sha256": "890a0eb796106500ad856f757593db6d68414e5858ce6334de96dd249b65ab85",
+        "observation": "obj-$(CONFIG_KEYBOARD_GPIO) += gpio_keys.o"
+      },
+      "kconfig": {
+        "path": "kernel_platform/common/drivers/input/keyboard/Kconfig",
+        "sha256": "9c778dfed06e75913d156f64035459675740b3edd7daaa24c4af1899dfc832f3",
+        "observation": "KEYBOARD_GPIO is tristate; its module is named gpio_keys."
+      },
+      "gpio_keys_nubia_build_references": 0
+    },
+    "device_tree_overlays": [
+      {
+        "path": "vendor/qcom/proprietary/zte-devicetree/qwjujube/zte-qwjujube-overlay.dtsi",
+        "sha256": "f30280025993da2264f1f9b6d865a61c989273d53b5ee41f96303d195492392d",
+        "compatible": "gpio-keys_nubia",
+        "contains_game_sw_child": true
+      },
+      {
+        "path": "vendor/qcom/proprietary/zte-devicetree/qwbarley/zte-qwbarley-overlay.dtsi",
+        "sha256": "e8ded9b0e85d18018a2132661f39221204a30d761daf5f3a81270ea9d2a601b4",
+        "compatible": "gpio-keys_nubia"
+      }
+    ],
+    "binding_conclusion": "The common gpio_keys driver matches gpio-keys; it does not match the Nubia compatible declared by the overlays and has no GamekeyStatus attribute. It is a generic reference only, not the target module source or a valid destination mapping."
+  },
+  "device_observation": {
+    "observed_at_utc": "2026-11-29T10:31:57Z",
+    "collection": "Read-only ADB using su 0; no sysfs writes, module loads, or unloads.",
+    "device_model": "NX809J",
+    "android_release": "16",
+    "build_type": "userdebug",
+    "kernel_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "adb_version": "1.0.41, 37.0.1-15733141",
+    "root_confirmed": true,
+    "loaded_module": {
+      "name": "gpio_keys_nubia",
+      "proc_modules_size_bytes": 24576,
+      "installed_path": "/vendor_dlkm/lib/modules/gpio_keys_nubia.ko",
+      "installed_file_sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+      "matches_legacy_stock_module": true
+    },
+    "platform_device": "soc:gpio_keys_nubia",
+    "device_tree_compatible": "gpio-keys_nubia",
+    "bound_driver": "gpio-keys_nubia",
+    "sysfs_observation": {
+      "path": "/sys/devices/platform/soc/soc:gpio_keys_nubia/GamekeyStatus",
+      "read_value": "0"
+    },
+    "scope_limit": "Confirms the stock module identity, live binding, and readable interface on this device. The reconstructed Docker candidate was not loaded or dynamically validated."
+  },
+  "migration_state": "HOLD_FOR_TARGET_SPECIFIC_SOURCE_KBUILD_PROVENANCE_AND_INDEPENDENT_REVIEW",
+  "required_next": [
+    "Version the Docker candidate snapshot and reconcile STATUS.md to the candidate SHA-256 recorded by its current map and .ko.",
+    "Authenticate the official source snapshot and identify the device-specific source/build path; the generic gpio_keys.c is not that implementation.",
+    "Keep the candidate out of the official tree until current offline evidence and an independent review approve its exact source and build mapping.",
+    "Only then prepare an isolated migration patch and run the approved candidate validation protocol."
+  ],
+  "tooling": {
+    "docker_engine": "29.6.2",
+    "readonly_hash_audit_image": "python:3.12-slim",
+    "readonly_hash_audit_image_id": "sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b",
+    "adb": "1.0.41 / 37.0.1-15733141"
+  }
+}
