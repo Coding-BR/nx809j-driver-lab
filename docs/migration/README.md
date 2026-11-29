@@ -358,3 +358,15 @@ python tools/migration/audit_gki_symvers_stock.py `
 ~~~
 
 The tool emits JSON for every verified input set. Exit code 0 means full coverage, 2 means a CRC conflict, and 3 means missing coverage or incomplete input. Use the exact CI source, configuration, and symbol table when building modules. Compare each rebuilt module with its stock reference before considering a hardware test.
+
+The [stock vendor export follow-up](reviews/gki-13761046-stock-vendor-export-evidence-2026-11-29.json) resolved the remaining 37 entries through nine declared module dependencies. Each provider's exported CRC word matches its consumer's recorded import. The GNU build ID notes of all nine loaded providers match the stock references. Six also have matching files at the checked `/vendor_dlkm` paths. For `zte_tpd` the providers are `panel_event_notifier`, `zlog_common`, and `kmparam`. The remaining `zlog_common` import comes from `zlog_exception`.
+
+The combined reference covers all 1,117 versioned import entries across the 24 stock modules. This gives a baseline for checking rebuilt code and identifies which vendor providers must be included. Hardware validation and integration with the official vendor source still require separate evidence.
+
+Reproduce the vendor comparison with `pyelftools==0.33` and the same stock checkout:
+
+~~~powershell
+python tools/migration/audit_stock_vendor_exports.py `
+  --stock-root <full_vendor_boot> `
+  --gap-report docs/migration/reviews/aosp-gki-13761046-stock-kmi-2026-11-29.json
+~~~

@@ -1,0 +1,418 @@
+{
+  "schema": "nx809j-gki-13761046-vendor-export-evidence/v1",
+  "stock_repository": {
+    "project": "Coding-BR/zte-kernel-nx809j-drivers",
+    "commit": "52d5f8deea2abed326e90fb27bd3d67700f29b4a",
+    "root": "reference_modules/full_vendor_boot"
+  },
+  "scope": "Check the GKI gaps against declared dependencies from preserved stock modules",
+  "method": {
+    "elf_reader": "pyelftools 0.33",
+    "checks": [
+      "dep module is declared in importer's modinfo",
+      "exported symbol has a defined __ksymtab entry",
+      "matching __crc_ symbol points to a little-endian word in a CRC section without a relocation at that word",
+      "provider CRC equals importer's modversion CRC"
+    ]
+  },
+  "covered_import_entries": 37,
+  "unresolved_import_entries": 0,
+  "verified": [
+    {
+      "importer": "fp_goodix",
+      "symbol": "panel_event_notifier_register",
+      "crc32": "055dab23",
+      "provider": "panel_event_notifier",
+      "provider_stock_sha256": "b7ce336cb2e9adc911fb43ad6784219605061e2c4c93f4fc381c5aff7a256f2a",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "fp_goodix",
+      "symbol": "panel_event_notifier_unregister",
+      "crc32": "dc3bddd1",
+      "provider": "panel_event_notifier",
+      "provider_stock_sha256": "b7ce336cb2e9adc911fb43ad6784219605061e2c4c93f4fc381c5aff7a256f2a",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "fp_goodix",
+      "symbol": "zlog_client_notify",
+      "crc32": "d8fcc09c",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "fp_goodix",
+      "symbol": "zlog_client_record",
+      "crc32": "6935e881",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "fp_goodix",
+      "symbol": "zlog_register_client",
+      "crc32": "4da5b954",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "fp_goodix",
+      "symbol": "zlog_unregister_client",
+      "crc32": "5256c993",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "ftmmod",
+      "symbol": "is_secboot_device",
+      "crc32": "7851be11",
+      "provider": "kmparam",
+      "provider_stock_sha256": "9813fc808fa7de6fd86494bb33fce596a7b131b1a6d6c0e4e8346335f3c814b0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "ftmmod",
+      "symbol": "qcom_scm_qseecom_call",
+      "crc32": "bf1bc3c1",
+      "provider": "qcom-scm",
+      "provider_stock_sha256": "0ce277e1903c855b49d274e0dc305628d6bdf817f8687c91db44bf699cb49d94",
+      "provider_crc_section": "__kcrctab_gpl"
+    },
+    {
+      "importer": "rdbg",
+      "symbol": "qcom_smem_get",
+      "crc32": "869bde71",
+      "provider": "smem",
+      "provider_stock_sha256": "685ff70a66515a62986a78405cad77f32c84934166c9cc267e73d62077cd1738",
+      "provider_crc_section": "__kcrctab_gpl"
+    },
+    {
+      "importer": "zlog_common",
+      "symbol": "zlog_write_internal",
+      "crc32": "a6ebd9da",
+      "provider": "zlog_exception",
+      "provider_stock_sha256": "30948fd9026aa0a33d5602c0a395f8bf89c9aaa717317c4c2866e29ab7cad372",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zlog_test",
+      "symbol": "zlog_client_notify",
+      "crc32": "d8fcc09c",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zlog_test",
+      "symbol": "zlog_client_record",
+      "crc32": "6935e881",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zlog_test",
+      "symbol": "zlog_register_client",
+      "crc32": "4da5b954",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zlog_test",
+      "symbol": "zlog_unregister_client",
+      "crc32": "5256c993",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zlog_test",
+      "symbol": "zte_misc_register_callback",
+      "crc32": "fd820cec",
+      "provider": "zte_misc",
+      "provider_stock_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_charger_policy",
+      "symbol": "zte_misc_register_callback",
+      "crc32": "fd820cec",
+      "provider": "zte_misc",
+      "provider_stock_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_charger_policy",
+      "symbol": "zte_power_supply_get_by_name",
+      "crc32": "2442e63e",
+      "provider": "zte_power_supply",
+      "provider_stock_sha256": "2ae6f7615c9a4fea48a84fb2595d2f52dd049c11749b7cd2a3d9037dfcd813e8",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_charger_policy",
+      "symbol": "zte_power_supply_get_property",
+      "crc32": "99e4d443",
+      "provider": "zte_power_supply",
+      "provider_stock_sha256": "2ae6f7615c9a4fea48a84fb2595d2f52dd049c11749b7cd2a3d9037dfcd813e8",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_charger_policy",
+      "symbol": "zte_power_supply_put",
+      "crc32": "37f3a7b5",
+      "provider": "zte_power_supply",
+      "provider_stock_sha256": "2ae6f7615c9a4fea48a84fb2595d2f52dd049c11749b7cd2a3d9037dfcd813e8",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_charger_policy",
+      "symbol": "zte_power_supply_set_property",
+      "crc32": "a1d8d1c7",
+      "provider": "zte_power_supply",
+      "provider_stock_sha256": "2ae6f7615c9a4fea48a84fb2595d2f52dd049c11749b7cd2a3d9037dfcd813e8",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_charger_policy",
+      "symbol": "zte_poweroff_charging_status",
+      "crc32": "7851be11",
+      "provider": "zte_misc",
+      "provider_stock_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_fingerprint",
+      "symbol": "panel_event_notifier_register",
+      "crc32": "055dab23",
+      "provider": "panel_event_notifier",
+      "provider_stock_sha256": "b7ce336cb2e9adc911fb43ad6784219605061e2c4c93f4fc381c5aff7a256f2a",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_fingerprint",
+      "symbol": "panel_event_notifier_unregister",
+      "crc32": "dc3bddd1",
+      "provider": "panel_event_notifier",
+      "provider_stock_sha256": "b7ce336cb2e9adc911fb43ad6784219605061e2c4c93f4fc381c5aff7a256f2a",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_fingerprint",
+      "symbol": "zlog_client_notify",
+      "crc32": "d8fcc09c",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_fingerprint",
+      "symbol": "zlog_client_record",
+      "crc32": "6935e881",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_fingerprint",
+      "symbol": "zlog_register_client",
+      "crc32": "4da5b954",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_fingerprint",
+      "symbol": "zlog_unregister_client",
+      "crc32": "5256c993",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_led",
+      "symbol": "zlog_client_notify",
+      "crc32": "d8fcc09c",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_led",
+      "symbol": "zlog_client_record",
+      "crc32": "6935e881",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_led",
+      "symbol": "zlog_register_client",
+      "crc32": "4da5b954",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_reboot_ext",
+      "symbol": "get_ss_panic_buf_byte",
+      "crc32": "6462cbe7",
+      "provider": "qcom_q6v5",
+      "provider_stock_sha256": "b97747c2b497eff96d1f1accdc61e095a3d706ee56adc745c004c3930d121c65",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_tpd",
+      "symbol": "panel_event_notifier_register",
+      "crc32": "055dab23",
+      "provider": "panel_event_notifier",
+      "provider_stock_sha256": "b7ce336cb2e9adc911fb43ad6784219605061e2c4c93f4fc381c5aff7a256f2a",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_tpd",
+      "symbol": "panel_event_notifier_unregister",
+      "crc32": "dc3bddd1",
+      "provider": "panel_event_notifier",
+      "provider_stock_sha256": "b7ce336cb2e9adc911fb43ad6784219605061e2c4c93f4fc381c5aff7a256f2a",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_tpd",
+      "symbol": "zlog_client_notify",
+      "crc32": "d8fcc09c",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_tpd",
+      "symbol": "zlog_client_record",
+      "crc32": "6935e881",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_tpd",
+      "symbol": "zlog_register_client",
+      "crc32": "4da5b954",
+      "provider": "zlog_common",
+      "provider_stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "provider_crc_section": "__kcrctab"
+    },
+    {
+      "importer": "zte_tpd",
+      "symbol": "zte_get_boot_mode",
+      "crc32": "7851be11",
+      "provider": "kmparam",
+      "provider_stock_sha256": "9813fc808fa7de6fd86494bb33fce596a7b131b1a6d6c0e4e8346335f3c814b0",
+      "provider_crc_section": "__kcrctab"
+    }
+  ],
+  "unresolved": [],
+  "device_provider_identity_check": {
+    "model": "NX809J",
+    "kernel_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "method": "read-only ADB SHA-256 of fixed module and sysfs note paths",
+    "providers": [
+      {
+        "name": "kmparam",
+        "installed_path_checked": "/vendor_dlkm/lib/modules/kmparam.ko",
+        "installed_sha256": null,
+        "installed_hash_matches_reference": null,
+        "sysfs_note_path": "/sys/module/kmparam/notes/.note.gnu.build-id",
+        "loaded_note_sha256": "71b1f512b17f0d55f8fe51965dc6a91d4cdc6a818fdec9b5aa793c606fb0b126",
+        "stock_note_sha256": "71b1f512b17f0d55f8fe51965dc6a91d4cdc6a818fdec9b5aa793c606fb0b126",
+        "loaded_note_matches_reference": true
+      },
+      {
+        "name": "panel_event_notifier",
+        "installed_path_checked": "/vendor_dlkm/lib/modules/panel_event_notifier.ko",
+        "installed_sha256": "b7ce336cb2e9adc911fb43ad6784219605061e2c4c93f4fc381c5aff7a256f2a",
+        "installed_hash_matches_reference": true,
+        "sysfs_note_path": "/sys/module/panel_event_notifier/notes/.note.gnu.build-id",
+        "loaded_note_sha256": "7e6ee2e773326c3ba7a6655aee5304f8bcdcff1164245ad51e38b79fa0710777",
+        "stock_note_sha256": "7e6ee2e773326c3ba7a6655aee5304f8bcdcff1164245ad51e38b79fa0710777",
+        "loaded_note_matches_reference": true
+      },
+      {
+        "name": "qcom-scm",
+        "installed_path_checked": "/vendor_dlkm/lib/modules/qcom-scm.ko",
+        "installed_sha256": null,
+        "installed_hash_matches_reference": null,
+        "sysfs_note_path": "/sys/module/qcom_scm/notes/.note.gnu.build-id",
+        "loaded_note_sha256": "7a53293a98b7c5b4f7db73b9937ab059bda0663c863018f90fa49bcbc5476bcc",
+        "stock_note_sha256": "7a53293a98b7c5b4f7db73b9937ab059bda0663c863018f90fa49bcbc5476bcc",
+        "loaded_note_matches_reference": true
+      },
+      {
+        "name": "qcom_q6v5",
+        "installed_path_checked": "/vendor_dlkm/lib/modules/qcom_q6v5.ko",
+        "installed_sha256": "b97747c2b497eff96d1f1accdc61e095a3d706ee56adc745c004c3930d121c65",
+        "installed_hash_matches_reference": true,
+        "sysfs_note_path": "/sys/module/qcom_q6v5/notes/.note.gnu.build-id",
+        "loaded_note_sha256": "9984ead02db4510232d92b72ba3b24601f5f8fe0bcaecda0a2e489fdbaecb7b7",
+        "stock_note_sha256": "9984ead02db4510232d92b72ba3b24601f5f8fe0bcaecda0a2e489fdbaecb7b7",
+        "loaded_note_matches_reference": true
+      },
+      {
+        "name": "smem",
+        "installed_path_checked": "/vendor_dlkm/lib/modules/smem.ko",
+        "installed_sha256": null,
+        "installed_hash_matches_reference": null,
+        "sysfs_note_path": "/sys/module/smem/notes/.note.gnu.build-id",
+        "loaded_note_sha256": "b9b7067d64483c4c20cdf06c7ff363019b83a12118bcb95539814aff2ca63130",
+        "stock_note_sha256": "b9b7067d64483c4c20cdf06c7ff363019b83a12118bcb95539814aff2ca63130",
+        "loaded_note_matches_reference": true
+      },
+      {
+        "name": "zlog_common",
+        "installed_path_checked": "/vendor_dlkm/lib/modules/zlog_common.ko",
+        "installed_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+        "installed_hash_matches_reference": true,
+        "sysfs_note_path": "/sys/module/zlog_common/notes/.note.gnu.build-id",
+        "loaded_note_sha256": "3a9afc32cce820dd770d34426cda7256f149c871b94c0da92e11b9c65da63dfe",
+        "stock_note_sha256": "3a9afc32cce820dd770d34426cda7256f149c871b94c0da92e11b9c65da63dfe",
+        "loaded_note_matches_reference": true
+      },
+      {
+        "name": "zlog_exception",
+        "installed_path_checked": "/vendor_dlkm/lib/modules/zlog_exception.ko",
+        "installed_sha256": "30948fd9026aa0a33d5602c0a395f8bf89c9aaa717317c4c2866e29ab7cad372",
+        "installed_hash_matches_reference": true,
+        "sysfs_note_path": "/sys/module/zlog_exception/notes/.note.gnu.build-id",
+        "loaded_note_sha256": "49cee3cc3e840b0fafebf994156a67e921d2782776779047d71af0327644e7fc",
+        "stock_note_sha256": "49cee3cc3e840b0fafebf994156a67e921d2782776779047d71af0327644e7fc",
+        "loaded_note_matches_reference": true
+      },
+      {
+        "name": "zte_misc",
+        "installed_path_checked": "/vendor_dlkm/lib/modules/zte_misc.ko",
+        "installed_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+        "installed_hash_matches_reference": true,
+        "sysfs_note_path": "/sys/module/zte_misc/notes/.note.gnu.build-id",
+        "loaded_note_sha256": "89f8c5a57f3922f6f1f7782b8fe57b2cdc050a166ac36b915c672789d053916c",
+        "stock_note_sha256": "89f8c5a57f3922f6f1f7782b8fe57b2cdc050a166ac36b915c672789d053916c",
+        "loaded_note_matches_reference": true
+      },
+      {
+        "name": "zte_power_supply",
+        "installed_path_checked": "/vendor_dlkm/lib/modules/zte_power_supply.ko",
+        "installed_sha256": "2ae6f7615c9a4fea48a84fb2595d2f52dd049c11749b7cd2a3d9037dfcd813e8",
+        "installed_hash_matches_reference": true,
+        "sysfs_note_path": "/sys/module/zte_power_supply/notes/.note.gnu.build-id",
+        "loaded_note_sha256": "19461366fcaa3776fd7cfb96a49d4d462f1925321f9b2f3376d0c8b84df29e11",
+        "stock_note_sha256": "19461366fcaa3776fd7cfb96a49d4d462f1925321f9b2f3376d0c8b84df29e11",
+        "loaded_note_matches_reference": true
+      }
+    ]
+  },
+  "generated_utc": "2026-11-29T16:36:04Z",
+  "audit_script": "tools/migration/audit_stock_vendor_exports.py"
+}
