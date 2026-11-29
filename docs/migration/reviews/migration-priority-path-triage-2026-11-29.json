@@ -1,0 +1,254 @@
+{
+  "schema": "nx809j.priority-driver-path-triage.v1",
+  "generated_utc": "2026-11-29T05:14:22+00:00",
+  "decision": "NO_DESTINATION_PATH_APPROVED",
+  "scope": "Manual v3 suggested first migration targets zte_ir, then zlog_common, then zte_tpd. This pass screens local source-name and build-metadata evidence only.",
+  "policy": {
+    "legacy_tree_writes": false,
+    "official_tree_writes": false,
+    "stock_binary_included": false,
+    "candidate_is_path_mapping": false,
+    "automatic_promotion": false
+  },
+  "source": {
+    "repository": "https://github.com/Coding-BR/zte-kernel-nx809j-drivers.git",
+    "commit": "52d5f8deea2abed326e90fb27bd3d67700f29b4a",
+    "working_tree_clean": true
+  },
+  "official_tree": {
+    "label": "NX809J_Android16_kernel(6.12.23)",
+    "git_metadata_present": false,
+    "full_source_identity": "UNPROVEN"
+  },
+  "candidate_scan_report": {
+    "path": "docs/migration/official-tree-symbol-candidates-2026-11-29.json",
+    "sha256": "41ce6072df760427eb35101c317f77c2835c38fdfaa30cdb4d80c7ff8703c766",
+    "tool": {
+      "version": "ripgrep 15.2.0",
+      "sha256": "4467192ffc472e413fb895e3e781b6c20d016a5ba61a130571d87ba380cfcaff"
+    }
+  },
+  "manual_reference": {
+    "document": "NX809J Driver Lab Manual v3 with Migration Appendix",
+    "requirements": [
+      "MIG-003",
+      "MIG-004",
+      "MIG-005"
+    ],
+    "local_extracted_text_sha256": "e9289dee00117c8d1dffbf493efa051fbb749e1c360dbfd5eaf3012c75501b6e"
+  },
+  "drivers": {
+    "zte_ir": {
+      "reconstruction_map": {
+        "path": "kernel_development/drivers/reconstructed/zte_ir/reconstruction_map.json",
+        "sha256": "3720113b28c49a6d3ecab812178b7eebbdd2e4446061373198805c496cc5a17d",
+        "function_count": 8,
+        "review_status": null,
+        "semantic_equivalence": null,
+        "independent_review": "pending; tracked separately by gate O10"
+      },
+      "stock_module": {
+        "path": "reference_modules/full_vendor_boot/zte_ir.ko",
+        "size": 26736,
+        "sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1",
+        "matches_map_stock_sha256": true
+      },
+      "candidate_scan": {
+        "map_distinct_symbols": 8,
+        "any_exact_symbol_occurrences": 0,
+        "candidate_file_count": 0,
+        "candidate_paths": []
+      },
+      "approved_path_mapping": null,
+      "migration_state": "HOLD_FOR_SOURCE_AND_BUILD_REVIEW"
+    },
+    "zlog_common": {
+      "reconstruction_map": {
+        "path": "kernel_development/drivers/reconstructed/zlog_common/reconstruction_map.json",
+        "sha256": "52dd8bc70738d3e0b23ede796fc8a7cea8e036425614db1cd195a09ba536b8dd",
+        "function_count": 13,
+        "review_status": null,
+        "semantic_equivalence": null,
+        "independent_review": "pending; tracked separately by gate O10"
+      },
+      "stock_module": {
+        "path": "reference_modules/full_vendor_boot/zlog_common.ko",
+        "size": 34712,
+        "sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+        "matches_map_stock_sha256": true
+      },
+      "candidate_scan": {
+        "map_distinct_symbols": 13,
+        "any_exact_symbol_occurrences": 1,
+        "candidate_file_count": 1,
+        "candidate_paths": [
+          {
+            "path": "vendor/qcom/opensource/display-drivers/msm/zte_disp/zte_disp_zlog.c",
+            "sha256": "4a08c1b43ebadf91df448767f3736a6d1de34f2f0af77ab5dddf2c91ccc146ff",
+            "mapped_name_hit_count": 1,
+            "mapped_function_count": 13,
+            "symbols": {
+              "zlog_register_client": [
+                13
+              ]
+            },
+            "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION"
+          }
+        ]
+      },
+      "approved_path_mapping": null,
+      "migration_state": "HOLD_FOR_SOURCE_AND_BUILD_REVIEW"
+    },
+    "zte_tpd": {
+      "reconstruction_map": {
+        "path": "kernel_development/drivers/reconstructed/zte_tpd/reconstruction_map.json",
+        "sha256": "9f89609f60f9985fd60638c5d3d1d6c44f81a3482c4503265001605349c0b7ea",
+        "function_count": 367,
+        "review_status": "PASS_WITH_HARDENING_DEVIATION",
+        "semantic_equivalence": "MIXED_OFFLINE_EXACT_AND_HARDENED_DEVIATION",
+        "independent_review": "NOT_PERFORMED"
+      },
+      "stock_module": {
+        "path": "reference_modules/full_vendor_boot/zte_tpd.ko",
+        "size": 633536,
+        "sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+        "matches_map_stock_sha256": true
+      },
+      "candidate_scan": {
+        "map_distinct_symbols": 366,
+        "any_exact_symbol_occurrences": 9,
+        "candidate_file_count": 1,
+        "candidate_paths": [
+          {
+            "path": "vendor/qcom/opensource/touch-drivers/synaptics_tcm/synaptics_tcm_core.c",
+            "sha256": "6e2226fe68c0592750e9ec9360297edcc49013aa60f857e112286d915bfd5e3b",
+            "mapped_name_hit_count": 8,
+            "mapped_function_count": 367,
+            "symbols": {
+              "syna_tcm_get_app_info": [
+                2056,
+                2214
+              ],
+              "syna_tcm_get_boot_info": [
+                2116,
+                2223
+              ],
+              "syna_tcm_get_dynamic_config": [
+                2456,
+                3392
+              ],
+              "syna_tcm_identify": [
+                2161,
+                3387
+              ],
+              "syna_tcm_reset": [
+                2642,
+                3385
+              ],
+              "syna_tcm_rezero": [
+                2807,
+                2965
+              ],
+              "syna_tcm_set_dynamic_config": [
+                2502,
+                3393
+              ],
+              "syna_tcm_sleep": [
+                2603,
+                3386
+              ]
+            },
+            "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION"
+          }
+        ]
+      },
+      "approved_path_mapping": null,
+      "migration_state": "HOLD_FOR_SOURCE_AND_BUILD_REVIEW"
+    }
+  },
+  "build_metadata_search": {
+    "tool": {
+      "version": "ripgrep 15.2.0",
+      "sha256": "4467192ffc472e413fb895e3e781b6c20d016a5ba61a130571d87ba380cfcaff"
+    },
+    "build_file_globs": [
+      "Makefile",
+      "Kbuild",
+      "Kconfig",
+      "Android.mk",
+      "*.mk",
+      "*.bzl"
+    ],
+    "literal_driver_name_hits": {
+      "zte_ir": 0,
+      "zlog_common": 0,
+      "zte_tpd": 0
+    },
+    "notes": "The touch tree instead refers to synaptics_tcm_ts; no build metadata reference for stock module name zte_tpd was found."
+  },
+  "source_build_observations": {
+    "zlog_common_client_call": {
+      "path": "vendor/qcom/opensource/display-drivers/msm/zte_disp/zte_disp_zlog.c",
+      "sha256": "4a08c1b43ebadf91df448767f3736a6d1de34f2f0af77ab5dddf2c91ccc146ff",
+      "line": 13,
+      "symbol": "zlog_register_client",
+      "role": "call from zte display code; not a provider implementation"
+    },
+    "zte_tpd_synaptics_core": {
+      "path": "vendor/qcom/opensource/touch-drivers/synaptics_tcm/synaptics_tcm_core.c",
+      "sha256": "6e2226fe68c0592750e9ec9360297edcc49013aa60f857e112286d915bfd5e3b",
+      "mapped_name_hits_in_this_file": 8,
+      "stock_mapped_functions": 367,
+      "module_name_in_build": "synaptics_tcm_ts.ko",
+      "config": "CONFIG_TOUCHSCREEN_SYNAPTICS_TCM",
+      "sources_in_Kbuild": [
+        "synaptics_tcm/synaptics_tcm_core.c",
+        "synaptics_tcm/synaptics_tcm_i2c.c",
+        "synaptics_tcm/synaptics_tcm_touch.c"
+      ]
+    },
+    "build_file_records": {
+      "touch_modules": {
+        "path": "vendor/qcom/opensource/touch-drivers/touch_modules.bzl",
+        "sha256": "c9ff7763901e0113c7612d6f4119a3ccff362a3a6b647b85be392fd0e278b832"
+      },
+      "touch_kbuild": {
+        "path": "vendor/qcom/opensource/touch-drivers/Kbuild",
+        "sha256": "3ca1f7dfdd15ca0e2fb0337f69073488ea51dff396c2ad43f8f92bd9a368779b"
+      },
+      "touch_android_mk": {
+        "path": "vendor/qcom/opensource/touch-drivers/Android.mk",
+        "sha256": "81573ab8f8c1e8af49d79ccf7ed115dacb7ec17bbdef5291fcaafdb1a4f00a2c"
+      },
+      "touch_product_mk": {
+        "path": "vendor/qcom/opensource/touch-drivers/touch_driver_product.mk",
+        "sha256": "48ca37b911a3c882d903e5d9455d56ec49604e842fd857c2252e91b4b7660fd4"
+      },
+      "touch_board_mk": {
+        "path": "vendor/qcom/opensource/touch-drivers/touch_driver_board.mk",
+        "sha256": "cd91b9084fdd865a1aa4c3cf4a0d5abb9cee84092629d4b9688d1e135303ee5c"
+      }
+    },
+    "zlog_provider_source_found": false,
+    "zte_ir_source_or_build_reference_found": false
+  },
+  "next_work": [
+    {
+      "driver": "zte_ir",
+      "action": "Start first per MIG-005: review the reconstructed 8-function source and derive a target build integration from local stock evidence; keep the target mapping null until independently reviewed."
+    },
+    {
+      "driver": "zlog_common",
+      "action": "Find or reconstruct the provider implementation; the sole source hit is a client call from display code."
+    },
+    {
+      "driver": "zte_tpd",
+      "action": "Treat synaptics_tcm as a partial reference only; reconcile all 367 mapped stock functions and stock module naming before any migration. Validate hashes of the 200 previous microtasks before rescheduling work."
+    }
+  ],
+  "limits": [
+    "Exact name occurrences do not establish function-body equivalence.",
+    "No full official-tree commit identity is established.",
+    "No driver source was copied, edited, or promoted in this triage."
+  ]
+}

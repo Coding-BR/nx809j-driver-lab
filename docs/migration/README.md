@@ -33,6 +33,14 @@ keeps `gpio_keys.c` as a partial generic-base candidate only. Two mapped names,
 The source tree builds `gpio_keys.o` under `CONFIG_KEYBOARD_GPIO` and has no
 `gpio_keys_nubia` build reference. No destination mapping is approved.
 
+The manual's priority triage is recorded in
+[`reviews/migration-priority-path-triage-2026-11-29.json`](reviews/migration-priority-path-triage-2026-11-29.json):
+`zte_ir` has no exact-name or build-rule hit; `zlog_common` has one hit, a
+display client's call to `zlog_register_client`; and `zte_tpd` has an 8/367
+name cluster in Synaptics TCM, whose build product is `synaptics_tcm_ts.ko`.
+All three stock module hashes match their maps, but none has an approved
+destination mapping.
+
 The official tree currently has no `.git` metadata. Marker and matched-file
 hashes help review individual observations but do not authenticate the full
 tree. Migration therefore remains **HOLD** until the full source snapshot is
