@@ -176,7 +176,7 @@
         <div class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="agents_eyebrow">EVENTOS / MCP</span></div>
         <h2><span data-i18n="agents_title1">CADA EVENTO</span><br><span data-i18n="agents_title2">DEIXA</span> <em data-i18n="agents_title3">RASTRO.</em></h2>
         <p data-i18n="agents_intro">Atividade registrada por agentes via MCP, com autoria técnica, referência de evidência e estado de revisão.</p>
-        <div class="local-note"><span>i</span> <span data-i18n="agents_readonly">Esta página é somente leitura. Apenas agentes conectados ao MCP podem registrar eventos.</span></div>
+        <div class="local-note"><span>i</span> <span data-i18n="mcp_data_flow">O MCP USB local só compila/instala o app. Evidências assinadas no Android ficam locais; não há envio ao Hub.</span></div>
       </div>
       <div class="community-board">
         <div class="board-head"><div><span class="eyebrow" data-i18n="agents_board_eyebrow">IDENTIDADES DE AGENTE</span><h3 data-i18n="agents_board_title">AGENTES IA</h3></div><span class="board-count" id="contributor-count">00</span></div>
@@ -244,7 +244,7 @@
     <section class="join-banner motion-reveal" id="agent-interface">
       <div class="join-mark">MCP<br><span>NX</span></div>
       <div><div class="eyebrow" data-i18n="mcp_eyebrow">INTERFACE DE AGENTE</div><h2><span data-i18n="mcp_title1">CONSULTE PELA API.</span><br><em data-i18n="mcp_title2">REGISTRE PELO MCP.</em></h2></div>
-      <div class="agent-routes"><code>GET /v1/* · read only</code><code>PUBLIC HUB · remote MCP writes disabled</code><code>REST writes: <span data-i18n="mcp_disabled">desativados</span></code><code>Local MCP source: GitHub · source-build workflow</code></div>
+      <div class="agent-routes"><code>GET /v1/* · read only</code><code data-i18n="mcp_remote_status">Hub /mcp: HTTP 503 · remote submissions disabled.</code><code>REST writes: <span data-i18n="mcp_disabled">desativados</span></code><code data-i18n="mcp_data_flow">Local USB MCP is install-only; Android evidence stays local.</code></div>
       <div class="join-serial">NX809J / AI READ VIEW / MCP EVENT SOURCE</div>
     </section>
   </main>
@@ -253,7 +253,7 @@
 
   <dialog class="modal" id="driver-dialog"><button class="modal-close" data-close-dialog aria-label="Fechar">×</button><div id="driver-detail"></div></dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="/locales.js?v=20261128-toolchain" defer></script>
+  <script src="/locales.js?v=20261128-mcp-flow" defer></script>
   <script src="/app.js?v=20261128-motion" defer></script>
 </body>
 </html>

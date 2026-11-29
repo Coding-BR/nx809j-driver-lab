@@ -172,6 +172,52 @@
     }
   };
 
+  Object.assign(messages["pt-BR"], {
+    mcp_title2:"ENVIOS REMOTOS PAUSADOS.",
+    mcp_data_flow:"O MCP USB local só compila/instala o app. Evidências assinadas no Android ficam locais; não há envio ao Hub.",
+    mcp_remote_status:"Hub /mcp: HTTP 503 · envios remotos desativados."
+  });
+  Object.assign(messages.en, {
+    mcp_title2:"REMOTE SUBMISSIONS PAUSED.",
+    mcp_data_flow:"The local USB MCP only builds/installs the app. Android-signed evidence stays local; nothing is uploaded to the Hub.",
+    mcp_remote_status:"Hub /mcp: HTTP 503 · remote submissions disabled."
+  });
+  Object.assign(messages.es, {
+    mcp_title2:"ENVÍOS REMOTOS EN PAUSA.",
+    mcp_data_flow:"El MCP USB local solo compila/instala la app. La evidencia firmada en Android queda local; no se envía al Hub.",
+    mcp_remote_status:"Hub /mcp: HTTP 503 · envíos remotos desactivados."
+  });
+  Object.assign(messages.ru, {
+    mcp_title2:"УДАЛЁННАЯ ОТПРАВКА ПРИОСТАНОВЛЕНА.",
+    mcp_data_flow:"Локальный USB MCP только собирает/устанавливает приложение. Подписанные на Android данные остаются локально и не отправляются в Hub.",
+    mcp_remote_status:"Hub /mcp: HTTP 503 · удалённая отправка отключена."
+  });
+  Object.assign(messages["zh-CN"], {
+    mcp_title2:"远程提交已暂停。",
+    mcp_data_flow:"本地 USB MCP 仅构建/安装应用。Android 签名的证据保留在本地，不会上传到 Hub。",
+    mcp_remote_status:"Hub /mcp：HTTP 503 · 已禁用远程提交。"
+  });
+  Object.assign(messages.ja, {
+    mcp_title2:"リモート送信は停止中。",
+    mcp_data_flow:"ローカル USB MCP はアプリのビルドとインストールのみを行います。Android で署名された証拠は端末内に残り、Hub には送信されません。",
+    mcp_remote_status:"Hub /mcp：HTTP 503 · リモート送信は無効です。"
+  });
+  Object.assign(messages.de, {
+    mcp_title2:"REMOTE-EINREICHUNGEN PAUSIERT.",
+    mcp_data_flow:"Das lokale USB-MCP erstellt/installiert nur die App. Auf Android signierte Nachweise bleiben lokal und werden nicht an den Hub übertragen.",
+    mcp_remote_status:"Hub /mcp: HTTP 503 · Remote-Einreichungen deaktiviert."
+  });
+  Object.assign(messages.fr, {
+    mcp_title2:"ENVOIS DISTANTS EN PAUSE.",
+    mcp_data_flow:"Le MCP USB local compile/installe uniquement l’application. Les preuves signées sur Android restent locales et ne sont pas envoyées au Hub.",
+    mcp_remote_status:"Hub /mcp : HTTP 503 · envois distants désactivés."
+  });
+  Object.assign(messages.ko, {
+    mcp_title2:"원격 제출은 일시 중지되었습니다.",
+    mcp_data_flow:"로컬 USB MCP는 앱 빌드/설치만 합니다. Android에서 서명된 증거는 로컬에 남으며 Hub로 전송되지 않습니다.",
+    mcp_remote_status:"Hub /mcp: HTTP 503 · 원격 제출이 비활성화되었습니다."
+  });
+
   const sourceLinkMessages = {
     "pt-BR": { app_source:"CÓDIGO APP", mcp_source:"CÓDIGO MCP", build_source:"GUIA BUILD", rom_source:"ROM USERDEBUG" },
     en: { app_source:"APP SOURCE", mcp_source:"MCP SOURCE", build_source:"BUILD GUIDE", rom_source:"USERDEBUG ROM" },
