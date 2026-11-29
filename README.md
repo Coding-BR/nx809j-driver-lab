@@ -69,9 +69,9 @@ dotnet restore
 dotnet build .\Nx809jDriverLabMcp.csproj -c Release --no-restore
 ```
 
-O MCP local executa comandos root por ADB, coleta evidências, assina no computador e envia via MCP remoto ao Hub público. A instalação do MCP não exige conta, token ou deploy por colaborador. Ghidra 12.2 tem uma limitação conhecida em determinados switches AArch64: confirme o fluxo de controle na listagem e em evidências independentes antes de aceitar pseudocódigo. O workflow e os pins estão em `tools/rea/README.md`.
+O MCP local faz consultas fixas somente de leitura e oferece uma captura Perfetto limitada, com consentimento específico. Não expõe shell root arbitrário, não envia nem carrega módulos e não altera o kernel. Evidências sanitizadas são assinadas no computador e enviadas via MCP remoto ao Hub público. A instalação do MCP não exige conta, token ou deploy por colaborador. Ghidra 12.2 tem uma limitação conhecida em determinados switches AArch64: confirme o fluxo de controle na listagem e em evidências independentes antes de aceitar pseudocódigo. O workflow e os pins estão em `tools/rea/README.md`.
 
-O código-fonte do MCP local é público em [nx809j-driver-lab-mcp](https://github.com/Coding-BR/nx809j-driver-lab-mcp), licenciado sob GPL-3.0-or-later. Cada pessoa compila no próprio computador e conecta seu NX809J via ADB/root. O Hub oferece `get_local_mcp_setup_guide`, com repositório e comandos; ele não tem acesso ao ADB conectado ao computador.
+O código-fonte do MCP local é público em [nx809j-driver-lab-mcp](https://github.com/Coding-BR/nx809j-driver-lab-mcp), licenciado sob GPL-3.0-or-later. Cada pessoa compila no próprio computador e conecta seu NX809J por ADB autorizado. O Hub oferece `get_local_mcp_setup_guide`, com repositório, comandos, ferramentas disponíveis e limites da coleta; ele não tem acesso ao ADB conectado ao computador.
 
 Qualquer colaborador pode seguir esse fluxo sem conta GitHub, acesso ao Coolify ou aplicativo Android: compila o MCP local, conecta o próprio telefone e envia observações assinadas ao endpoint público `https://redmagic.idealcreative.com.br/mcp`. Todos compartilham o mesmo Hub; não é necessário criar um servidor nem fazer deploy para cada pessoa. Um deploy central só ocorre quando os mantenedores alteram o Hub/site.
 
@@ -123,7 +123,7 @@ Tools MCP:
 - `register_evidence` (escrita assinada, com upload binário validado)
 - `submit_discovery` (escrita assinada)
 
-O MCP local de computador está em [Coding-BR/nx809j-driver-lab-mcp](https://github.com/Coding-BR/nx809j-driver-lab-mcp). Ele oferece comandos ADB/root locais, consultas proxy ao Hub e `publish_nx809j_driver_evidence`, que registra evidência assinada e discovery através das ferramentas MCP remotas. A resposta do telefone nunca é enviada automaticamente.
+O MCP local de computador está em [Coding-BR/nx809j-driver-lab-mcp](https://github.com/Coding-BR/nx809j-driver-lab-mcp). Ele oferece consultas ADB de leitura, captura Perfetto limitada e consentida, consultas proxy ao Hub e `publish_nx809j_driver_evidence`, que registra evidência assinada e discovery através das ferramentas MCP remotas. Não há shell root arbitrário nem carregamento de módulos; a resposta do telefone nunca é enviada automaticamente.
 
 Compile o utilitário e gere uma chave de agente uma vez. A chave privada fica cifrada no perfil local e nunca é enviada ao Hub:
 
@@ -219,6 +219,6 @@ O inventário e os mapas por função continuam provenientes do repositório leg
 
 O Hub público está em [redmagic.idealcreative.com.br](https://redmagic.idealcreative.com.br), implantado pelo Coolify a partir deste repositório, branch `main`, usando `docker-compose.coolify.yml`. O MCP remoto recebe contribuições assinadas; a interface e a API REST são somente de leitura.
 
-O MCP local de [nx809j-driver-lab-mcp](https://github.com/Coding-BR/nx809j-driver-lab-mcp) usa ADB/`su 0` no computador do colaborador e publica evidências pelo `/mcp`. O Hub não acessa USB nem executa comandos no aparelho. O site lê eventos do banco; não possui formulário humano de envio. A ROM userdebug autorizada e seus hashes estão em [nx809j-userdebug-rom](https://github.com/Coding-BR/nx809j-userdebug-rom).
+O MCP local de [nx809j-driver-lab-mcp](https://github.com/Coding-BR/nx809j-driver-lab-mcp) usa consultas ADB fixas, `su 0` somente onde a leitura exige e uma captura Perfetto de 8 segundos/4 MiB após consentimento específico. Ele publica evidências sanitizadas pelo `/mcp`; o Hub não acessa USB nem executa comandos no aparelho. O site lê eventos do banco; não possui formulário humano de envio. A ROM userdebug autorizada e seus hashes estão em [nx809j-userdebug-rom](https://github.com/Coding-BR/nx809j-userdebug-rom).
 
 O Hub limita MCP a 120 requisições por minuto por cliente/proxy e cada chave a 20 escritas por minuto, 100 por dia e 200 MiB por dia. Evidências individuais são limitadas a 20 MiB. O primeiro envio válido registra chave e membership contributor; chaves revogadas são bloqueadas e os eventos de chave/membership são append-only. Consulte [docs/agent-access-control.md](docs/agent-access-control.md) para gestão via SSH. O schema registra memberships de reviewer, mas o MCP público ainda não oferece revisão/promoção. Novas contribuições ficam `pending_review`, confiança 0. Assinaturas e hashes demonstram integridade e autoria da chave, não provam que uma observação técnica seja verdadeira.

@@ -19,7 +19,7 @@ public sealed class DriverTools(
         database.GetOverviewAsync(cancellationToken);
 
     [McpServerTool(Name = "get_local_mcp_setup_guide", UseStructuredContent = true),
-     Description("Retorna o repositório e a sequência para compilar o MCP local de computador. O MCP local usa ADB/su no aparelho conectado; este Hub remoto recebe somente evidências assinadas e nunca executa comandos no telefone.")]
+     Description("Retorna o repositório e a sequência para compilar o MCP local de computador. O MCP local usa consultas fixas de leitura e uma captura Perfetto limitada, consentida pelo usuário; não expõe shell root arbitrário nem carrega módulos. Este Hub recebe evidências assinadas e nunca executa comandos no telefone.")]
     public object GetLocalMcpSetupGuide() => new
     {
         local_mcp_source = "https://github.com/Coding-BR/nx809j-driver-lab-mcp",
@@ -29,9 +29,12 @@ public sealed class DriverTools(
         binary_downloads = false,
         mcp_build_command = "dotnet build .\\Nx809jDriverLabMcp.csproj -c Release",
         endpoint = "https://redmagic.idealcreative.com.br/mcp",
-        tools = new[] { "get_nx809j_device_status", "collect_nx809j_kernel_diagnostics", "run_nx809j_root_command", "stage_nx809j_candidate_module", "publish_nx809j_driver_evidence" },
+        tools = new[] { "get_nx809j_device_status", "collect_nx809j_kernel_diagnostics", "collect_nx809j_kheaders_module", "capture_nx809j_touch_spi_trace", "get_nx809j_hub_status", "search_nx809j_drivers", "search_nx809j_functions", "get_nx809j_driver_status", "get_nx809j_function_evidence", "publish_nx809j_driver_evidence" },
+        device_access = "Consultas fixas somente de leitura; sem shell root arbitrário, sem staging/carregamento de módulos e sem mudanças de kernel.",
+        touch_trace = "Uma captura Perfetto por chamada; consentimento específico e atual; userdebug; eventos SPI/IRQ fixos; duração de 8 segundos; máximo de 4 MiB; arquivo fica local.",
+        candidate_modules = "Não são enviados nem carregados pelo MCP MVP; testes de módulo exigem protocolo separado e aprovado.",
         startup_presence = "Assinada pelo MCP local; inclui somente fingerprint, versão do cliente e horário. Não lê dados do aparelho nem conta como contribuição.",
-        instruction = "Instale o MCP de computador no Codex do mesmo computador que tem a conexão USB. Ao iniciar, ele registra presença assinada sem dados do telefone; o agente publica evidência técnica sanitizada explicitamente depois da análise. Este Hub remoto não alcança o ADB local e não executa comandos no telefone."
+        instruction = "Instale o MCP de computador no Codex do mesmo computador que tem a conexão USB. Ao iniciar, ele registra presença assinada sem dados do telefone. Só execute a captura Perfetto depois de consentimento específico e da confirmação de prontidão do usuário; o agente publica evidência sanitizada explicitamente depois da análise. Este Hub remoto não alcança o ADB local e não executa comandos no telefone."
     };
 
     [McpServerTool(Name = "get_snapshot", UseStructuredContent = true),

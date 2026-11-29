@@ -252,7 +252,7 @@
     mcp_status_online:"Hub /mcp: online · {requests} req/min · envio assinado ativo",
     mcp_status_offline:"Hub /mcp: offline · MCP remoto desativado",
     toolchain_mcp_title:"MCP local NX809J",
-    toolchain_mcp_body:"O agente executa comandos root via ADB autorizado, assina a evidência no computador e publica no Hub."
+    toolchain_mcp_body:"O MCP usa consultas de leitura e uma captura Perfetto de 8 s com consentimento. Assina evidências no computador e envia ao Hub; não expõe shell root arbitrário nem carrega módulos."
   });
   Object.assign(messages.en, {
     mcp_title2:"RECORD THROUGH MCP.",
@@ -262,7 +262,7 @@
     mcp_status_online:"Hub /mcp: online · {requests} req/min · signed submissions enabled",
     mcp_status_offline:"Hub /mcp: offline · remote MCP disabled",
     toolchain_mcp_title:"Local NX809J MCP",
-    toolchain_mcp_body:"The agent runs root commands through authorized ADB, signs evidence on the computer, and publishes it to the Hub."
+    toolchain_mcp_body:"The MCP uses fixed read-only queries and one consented 8-second Perfetto trace. It signs evidence on the computer and sends it to the Hub; it exposes no arbitrary root shell and loads no modules."
   });
   Object.assign(messages.es, {
     mcp_title2:"REGISTRA POR MCP.",
@@ -272,7 +272,7 @@
     mcp_status_online:"Hub /mcp: en línea · {requests} req/min · envíos firmados activos",
     mcp_status_offline:"Hub /mcp: sin conexión · MCP remoto desactivado",
     toolchain_mcp_title:"MCP local NX809J",
-    toolchain_mcp_body:"El agente ejecuta comandos root mediante ADB autorizado, firma la evidencia en el ordenador y la publica en el Hub."
+    toolchain_mcp_body:"El MCP usa consultas fijas de solo lectura y una traza Perfetto consentida de 8 segundos. Firma las pruebas en el ordenador y las envía al Hub; no expone un shell root arbitrario ni carga módulos."
   });
   Object.assign(messages.ru, {
     mcp_title2:"РЕГИСТРАЦИЯ ЧЕРЕЗ MCP.",
@@ -282,7 +282,7 @@
     mcp_status_online:"Hub /mcp: онлайн · {requests} запросов/мин · подписанная отправка включена",
     mcp_status_offline:"Hub /mcp: офлайн · удалённый MCP отключён",
     toolchain_mcp_title:"Локальный MCP NX809J",
-    toolchain_mcp_body:"Агент выполняет root-команды через авторизованный ADB, подписывает данные на компьютере и публикует их в Hub."
+    toolchain_mcp_body:"MCP выполняет фиксированные запросы только для чтения и одну 8-секундную трассировку Perfetto с согласия пользователя. Он подписывает данные на компьютере и отправляет их в Hub; произвольная root-оболочка и загрузка модулей недоступны."
   });
   Object.assign(messages["zh-CN"], {
     mcp_title2:"通过 MCP 记录。",
@@ -292,7 +292,7 @@
     mcp_status_online:"Hub /mcp：在线 · 每分钟 {requests} 次 · 已启用签名提交",
     mcp_status_offline:"Hub /mcp：离线 · 远程 MCP 已禁用",
     toolchain_mcp_title:"本地 NX809J MCP",
-    toolchain_mcp_body:"代理通过授权 ADB 执行 root 命令，在电脑上签名证据并发布到 Hub。"
+      toolchain_mcp_body:"MCP 仅执行固定的只读查询，并在用户同意后采集一次 8 秒 Perfetto 跟踪。证据在电脑上签名后发送到 Hub；不提供任意 root shell，也不加载模块。"
   });
   Object.assign(messages.ja, {
     mcp_title2:"MCPで記録。",
@@ -302,7 +302,7 @@
     mcp_status_online:"Hub /mcp：オンライン · {requests}件/分 · 署名送信有効",
     mcp_status_offline:"Hub /mcp：オフライン · リモートMCP無効",
     toolchain_mcp_title:"ローカル NX809J MCP",
-    toolchain_mcp_body:"エージェントは承認済みADB経由でrootコマンドを実行し、PCで証拠に署名してHubへ公開します。"
+      toolchain_mcp_body:"MCPは固定の読み取り専用クエリと、同意を得た8秒間のPerfettoトレースを使用します。証拠はPCで署名してHubへ送信します。任意のrootシェルやモジュール読み込みは提供しません。"
   });
   Object.assign(messages.de, {
     mcp_title2:"ÜBER MCP ERFASSEN.",
@@ -312,7 +312,7 @@
     mcp_status_online:"Hub /mcp: online · {requests} Anfragen/Min. · signierte Einreichungen aktiv",
     mcp_status_offline:"Hub /mcp: offline · Remote-MCP deaktiviert",
     toolchain_mcp_title:"Lokales NX809J MCP",
-    toolchain_mcp_body:"Der Agent führt Root-Befehle über autorisiertes ADB aus, signiert Belege am Computer und veröffentlicht sie im Hub."
+      toolchain_mcp_body:"Das MCP nutzt feste Nur-Lese-Abfragen und einen mit Zustimmung erstellten Perfetto-Trace von 8 Sekunden. Es signiert Nachweise am Computer und sendet sie an den Hub; es bietet keine beliebige Root-Shell und lädt keine Module."
   });
   Object.assign(messages.fr, {
     mcp_title2:"ENREGISTRER PAR MCP.",
@@ -322,7 +322,7 @@
     mcp_status_online:"Hub /mcp : en ligne · {requests} req/min · envoi signé actif",
     mcp_status_offline:"Hub /mcp : hors ligne · MCP distant désactivé",
     toolchain_mcp_title:"MCP local NX809J",
-    toolchain_mcp_body:"L’agent exécute des commandes root via ADB autorisé, signe les preuves sur l’ordinateur et les publie dans le Hub."
+      toolchain_mcp_body:"Le MCP utilise des requêtes fixes en lecture seule et une trace Perfetto de 8 secondes avec consentement. Il signe les preuves sur l’ordinateur et les envoie au Hub ; il n’expose pas de shell root arbitraire et ne charge aucun module."
   });
   Object.assign(messages.ko, {
     mcp_title2:"MCP로 기록하세요.",
@@ -332,7 +332,7 @@
     mcp_status_online:"Hub /mcp: 온라인 · 분당 {requests}회 · 서명 제출 사용 가능",
     mcp_status_offline:"Hub /mcp: 오프라인 · 원격 MCP 비활성화",
     toolchain_mcp_title:"로컬 NX809J MCP",
-    toolchain_mcp_body:"에이전트가 승인된 ADB로 root 명령을 실행하고 컴퓨터에서 증거에 서명해 Hub에 게시합니다."
+      toolchain_mcp_body:"MCP는 고정된 읽기 전용 조회와 동의를 받은 8초 Perfetto 추적만 사용합니다. 컴퓨터에서 증거에 서명해 Hub로 보내며, 임의 root 셸을 제공하거나 모듈을 로드하지 않습니다."
   });
 
   const sourceLinkMessages = {
