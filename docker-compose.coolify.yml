@@ -22,22 +22,19 @@ services:
       - data
       - coolify
     labels:
-      coolify.managed: "true"
-      coolify.applicationUuid: "${COOLIFY_RESOURCE_UUID:?Coolify resource UUID is required}"
-      coolify.type: application
-      traefik.enable: "true"
-      traefik.docker.network: coolify
-      traefik.http.routers.nx809j-redmagic.rule: Host(`redmagic.idealcreative.com.br`)
-      traefik.http.routers.nx809j-redmagic.entrypoints: https
-      traefik.http.routers.nx809j-redmagic.tls: "true"
-      traefik.http.routers.nx809j-redmagic.tls.certresolver: letsencrypt
-      traefik.http.routers.nx809j-redmagic.service: nx809j-redmagic
-      traefik.http.routers.nx809j-redmagic-http.rule: Host(`redmagic.idealcreative.com.br`)
-      traefik.http.routers.nx809j-redmagic-http.entrypoints: http
-      traefik.http.routers.nx809j-redmagic-http.middlewares: nx809j-redmagic-https
-      traefik.http.routers.nx809j-redmagic-http.service: nx809j-redmagic
-      traefik.http.middlewares.nx809j-redmagic-https.redirectscheme.scheme: https
-      traefik.http.services.nx809j-redmagic.loadbalancer.server.port: "8080"
+      - "traefik.enable=true"
+      - "traefik.docker.network=coolify"
+      - "traefik.http.routers.nx809j-redmagic.rule=Host(`redmagic.idealcreative.com.br`)"
+      - "traefik.http.routers.nx809j-redmagic.entrypoints=https"
+      - "traefik.http.routers.nx809j-redmagic.tls=true"
+      - "traefik.http.routers.nx809j-redmagic.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.nx809j-redmagic.service=nx809j-redmagic"
+      - "traefik.http.routers.nx809j-redmagic-http.rule=Host(`redmagic.idealcreative.com.br`)"
+      - "traefik.http.routers.nx809j-redmagic-http.entrypoints=http"
+      - "traefik.http.routers.nx809j-redmagic-http.middlewares=nx809j-redmagic-https"
+      - "traefik.http.routers.nx809j-redmagic-http.service=nx809j-redmagic"
+      - "traefik.http.middlewares.nx809j-redmagic-https.redirectscheme.scheme=https"
+      - "traefik.http.services.nx809j-redmagic.loadbalancer.server.port=8080"
 
 volumes:
   nx809j-redmagic-evidence:
