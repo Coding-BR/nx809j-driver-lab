@@ -1,0 +1,102 @@
+{
+  "candidate": {
+    "sha256": "93ac1e150d12b1c950ab93ed307c6adedb030cac40045c2efe9a8332b875d493",
+    "bytes": 117800,
+    "vermagic": "6.12.23-4k-gf1bdb13583da SMP preempt mod_unload modversions aarch64",
+    "version_format": "extended",
+    "version_entry_count": 28,
+    "module_layout_crc32": "e976b219",
+    "gnu_build_ids": [
+      "f02a41740a3ba2a7185c7544f93b8cbb2adaa639"
+    ],
+    "btf_sections": [],
+    "module_signature_trailer_present": false
+  },
+  "stock": {
+    "sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1",
+    "bytes": 26736,
+    "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+    "version_format": "extended",
+    "version_entry_count": 28,
+    "module_layout_crc32": "e976b219",
+    "gnu_build_ids": [
+      "a7071df44c0337ffba0500929318b79726b8a3c2"
+    ],
+    "btf_sections": [],
+    "module_signature_trailer_present": false
+  },
+  "comparison": {
+    "standard_auditor_decision": "MATCHES_REFERENCE_ABI",
+    "shared_matches": 28,
+    "mismatches": [],
+    "only_candidate": [],
+    "only_stock": [],
+    "candidate_entries_matching_official_ci": 28
+  },
+  "source_manifest_sha256": "6d18dd5f7745f5d877dd0f486a4e1705030890e31930cd551bab90deee6bd140",
+  "build_log_sha256": "632e803e0fe6d2c5b229fd2047cb2eb72b8f8a93c3614455a8226c2eadb3e1eb",
+  "schema": "nx809j-zt-ir-offline-gki-build/v1",
+  "generated_utc": "2026-11-29T16:38:57Z",
+  "decision": "OFFLINE_BUILD_AND_VERSIONED_ABI_CONFIRMED",
+  "hardware_validation": "DEFERRED",
+  "source_integration": "NOT_PERFORMED",
+  "stock_provenance": {
+    "repository": "Coding-BR/zte-kernel-nx809j-drivers",
+    "commit": "52d5f8deea2abed326e90fb27bd3d67700f29b4a",
+    "path": "reference_modules/full_vendor_boot/zte_ir.ko"
+  },
+  "candidate_inputs": {
+    "origin": "curated engineering snapshot",
+    "files": {
+      "Makefile": "9d6a3699ebfe8422e6b4dd9745c2f7264dabc54da74591b2777341d0f53fd453",
+      "exact_stock_sections/stock_rodata_str.bin": "f71159f214192aaede9bf75571498472dbc669cb55ca0931524c20f0d6116a20",
+      "zte_ir.c": "dfee2800c5f1205acbebad46802f05a2e6b7b5d071f766f745756170be3b57b0",
+      "zte_ir_abi_surface.S": "e53fafe5f7875a7556f3731d43bdea58a53ffd6bb73dacaae9b52042d9caf4b0",
+      "zte_ir_cleanup_exact.S": "7b7d49229de9efa641f6e8b2da1ab3bcba1cdbdc289802bfd6dd73570f1d8392",
+      "zte_ir_core.c": "da6bab22197c88ead37df00251912d4098ac04eeefb0e73f082f204221ae8e06",
+      "zte_ir_exact_bases.S": "6147cbd6544cfebedd5a371c9d550ffa5dc5255ea0a22656ef30017cdb25cf01",
+      "zte_ir_init_exact.S": "48d4c933746752851d3fc85bb8a3d0181f0a08d21ae7fb5b7abbd722eac20f00",
+      "zte_ir_ioctl_exact.S": "bf4f4921e019859e339b9f2125a55599e6162b9531c1af7edaf8e0963e6d39b7",
+      "zte_ir_open_exact.S": "fad9216cc566ce3aad3c614f09d4af791fca0d7bee83a3dbfe316efa46c21f25",
+      "zte_ir_probe_exact.S": "e11b56379fa117f4a68173d06133f9f3e05ddf7ee0b9403f1132e358091a844d",
+      "zte_ir_release_exact.S": "4e62e94a7e4bfea701ed18d7fee2b60a853a6579eb59103781bdd102ccd06d9a",
+      "zte_ir_remove_exact.S": "c94fa31bd420e45a02852234379d2828114556f0133bb69db18ccad985760a8b",
+      "zte_ir_write_exact.S": "a720d90d7850bc4802fc272b189c82f57e3c04879b31d819cd4ec5daf66661b2"
+    }
+  },
+  "gki": {
+    "tag": "android16-6.12-2025-06_r8",
+    "build_id": 13761046,
+    "android_common_commit": "f1bdb13583da85a47fcf1632a78ef52d6e6da651",
+    "android_common_tree": "cd6d185cff679a2e93141170b08c46ab6b343669",
+    "symvers_sha256": "f14c17901de899939c53745b7618dc3f73fdf0e93f5440e85d0c4fc216d83c1c",
+    "config_sha256": "be5ff2bf6ef47c79a6288e0d6c2191949a867c031171aece6cc9cb3a3e0c3b0a",
+    "checked_named_options_after_olddefconfig": 6398,
+    "changed_options": 0,
+    "protected_modules_generated_from_official_modules_bzl": 101,
+    "protected_modules_list_sha256": "cadf8cf671bb022084795b459db7e0d0a9e84bf759ef6a3e202d5470e6580482",
+    "running_device_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "prepared_release": "6.12.23-4k-gf1bdb13583da"
+  },
+  "build": {
+    "recipe": "tools/migration/build_zte_ir_gki13761046.sh",
+    "recipe_sha256": "92e8c848187fe0f47b30b261f5a78aef233de3faaae38db07d0eb74bd6c2599f",
+    "container_manifest": "sha256:32ca00bdd58a44611fcf13f5551ae483de4c1aaa0025ce8b3590b8dc006fbb9c",
+    "network": "disabled",
+    "host_tooling": "Debian build dependencies with AArch64 cross sysroot and libdw-dev",
+    "compiler": "Android Clang r536225, 19.0.1",
+    "clang_sha256": "2603435cc1f030ded14648f6ad19c70fa640c9f4b53aad73a83321753571a4b5",
+    "rust": "Android linux-12909517, Rust 1.82.0-dev at f6e511eec",
+    "bindgen": "0.69.5",
+    "bindgen_sha256": "80cd7d3962a33094cba36b507e420b069a972fa6b32030520357a7327e30f349",
+    "pahole": "1.25",
+    "pahole_sha256": "03785239d7f5d4f65ef849da5b7369e40850434acad7b64127d68d25ff8e2a13",
+    "modules_prepare_log_sha256": "505b4097ba848385e00cc64d4c868173a8c93b50abed133ca07aefe0d8855db3"
+  },
+  "limits": [
+    "The rebuilt ELF was compared offline. Its release string differs from the running kernel.",
+    "This build skipped BTF generation because vmlinux was unavailable in the build container. The stock reference also has no BTF section.",
+    "The rebuilt file has no module signature trailer. Hardware acceptance and the appropriate signing policy remain to be verified.",
+    "The pilot does not establish behavioral equivalence or an approved path in the requested official source tree."
+  ]
+}

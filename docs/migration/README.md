@@ -370,3 +370,11 @@ python tools/migration/audit_stock_vendor_exports.py `
   --stock-root <full_vendor_boot> `
   --gap-report docs/migration/reviews/aosp-gki-13761046-stock-kmi-2026-11-29.json
 ~~~
+
+### First GKI rebuild: zte_ir
+
+The [offline build report](reviews/zte-ir-gki-13761046-offline-build-2026-11-29.json) records the first rebuilt `zte_ir.ko` from the exact GKI common source, CI configuration, and official symbol table. Kconfig preserved all checked options after the builder gained the ARM64 sysroot. The build completed in Docker with matching Android Clang, Rust, Bindgen, and Pahole. All 28 versioned imports match both the stock module and the official CI table, including `module_layout` `e976b219`.
+
+The [tested pilot recipe](../../tools/migration/build_zte_ir_gki13761046.sh) expects the pinned source and staged module source under `/pilot`, the CI artifacts at `/ci`, the toolchains at `/tc` and `/official-tools`, and an empty `/export` directory for results. Its documented input hashes bind the assembly and C files to the result. The produced binary and the build logs remain in local storage.
+
+The release string produced by this pilot differs from the NX809J's running release. BTF generation was skipped because the container lacked `vmlinux`. Both the stock reference and pilot lack a BTF section and a module signature trailer. Validation on the device and integration into the official vendor source tree remain pending.
