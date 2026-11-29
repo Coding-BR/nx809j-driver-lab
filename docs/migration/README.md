@@ -167,6 +167,40 @@ python tools/migration/audit_existing_public_driver_sources.py `
   --output docs/migration/reviews/public-kernel-existing-driver-audit-<date>.json
 ```
 
+### Exact `zte_ir` Git-blob identity
+
+[`reviews/zte-ir-exact-git-blob-audit-2026-11-29.json`](reviews/zte-ir-exact-git-blob-audit-2026-11-29.json)
+adds the immutable Git blob IDs and raw `git cat-file` hashes for both public
+`zte_ir` source copies. The earlier v2 audit's public source SHA-256 is from
+`git archive` materialization on Windows: it contains 516 CRLF line endings and
+is not the raw commit blob hash. After line-ending normalization the archive
+bytes match the blob. For exact provenance, use blob
+`e70399ededecea10ca66a8185cae6dcb5b17d3b3` and SHA-256
+`66653741ffdea4afe523226cbb7fe0275de5af7bf76fe57fceb2e635776493cb`.
+
+The clean legacy snapshot at commit `52d5f8deea2abed326e90fb27bd3d67700f29b4a`
+contains a reconstructed source file with SHA-256
+`dfee2800c5f1205acbebad46802f05a2e6b7b5d071f766f745756170be3b57b0`. All eight
+mapped names occur in both files, but their bytes differ. The official extracted
+tree has neither public source copy nor its public parent Makefile, has no Git
+metadata, and remains of unproven identity. No destination mapping is approved.
+
+Reproduce into a new report path outside all three input roots:
+
+```powershell
+python tools/migration/audit_exact_zte_ir_git_blob.py `
+  --legacy-root <clean-legacy-driver-checkout> `
+  --kernel-repo <public-kernel-git-checkout> `
+  --official-root <NX809J_Android16_kernel(6.12.23)> `
+  --reference efee6f411184886b0fbdaf63fc9db36b3ed96036 `
+  --remote-branch main `
+  --output docs/migration/reviews/zte-ir-exact-git-blob-audit-<date>.json
+```
+
+The audit refuses a dirty legacy checkout and an existing output file. It reads
+the public commit's Git objects rather than its dirty worktree and does not edit
+or copy source into either kernel tree.
+
 ## Reproduce the scan
 
 Run against a clean, fixed legacy checkout and the official tree. The report

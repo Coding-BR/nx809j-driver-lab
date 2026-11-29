@@ -1,0 +1,107 @@
+{
+  "schema": "nx809j.zte-ir-exact-git-blob-audit.v1",
+  "generated_utc": "2026-11-29T14:56:19.494190+00:00",
+  "decision": "NO_DESTINATION_PATH_APPROVED",
+  "policy": {
+    "legacy_tree_writes": false,
+    "official_tree_writes": false,
+    "stock_binary_included": false,
+    "automatic_path_mapping": false,
+    "semantic_equivalence_claim": false
+  },
+  "legacy_source": {
+    "repository": "https://github.com/Coding-BR/zte-kernel-nx809j-drivers.git",
+    "commit": "52d5f8deea2abed326e90fb27bd3d67700f29b4a",
+    "working_tree_clean": true,
+    "reconstruction_map": {
+      "path": "kernel_development/drivers/reconstructed/zte_ir/reconstruction_map.json",
+      "sha256": "3720113b28c49a6d3ecab812178b7eebbdd2e4446061373198805c496cc5a17d",
+      "function_count": 8,
+      "distinct_mapped_function_names": 8,
+      "candidate_module_sha256": "c407065234817f1f3269b9a70f5777b4be6461a3cd3d2531818a27e59d432966",
+      "stock_module_sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1",
+      "stock_sha256_matches_map": true
+    },
+    "reconstructed_source": {
+      "path": "kernel_development/drivers/reconstructed/zte_ir/zte_ir.c",
+      "sha256": "dfee2800c5f1205acbebad46802f05a2e6b7b5d071f766f745756170be3b57b0",
+      "size_bytes": 13928,
+      "mapped_identifier_hits": 8
+    },
+    "separate_driver_source": {
+      "path": "kernel_development/drivers/zte_ir/zte_ir.c",
+      "sha256": "4bfcc92209bb0a1dd58b58f072856b29935aa7726e13e60d573ac55000ac1b27",
+      "size_bytes": 12662,
+      "note": "This is a separate tracked source path; it is not the reconstructed candidate file."
+    }
+  },
+  "public_kernel_reference": {
+    "repository": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube.git",
+    "reference_commit": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "remote_branch": "main",
+    "remote_branch_commit": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "remote_branch_matches_reference": true,
+    "checkout_working_tree_dirty": true,
+    "comparison_reads_immutable_git_objects": true,
+    "integrated_source": {
+      "path": "kernel_platform/common/drivers/soc/qcom/zte/zte_ir/zte_ir.c",
+      "git_blob": "e70399ededecea10ca66a8185cae6dcb5b17d3b3",
+      "sha256": "66653741ffdea4afe523226cbb7fe0275de5af7bf76fe57fceb2e635776493cb",
+      "size_bytes": 13000,
+      "line_count": 516,
+      "mapped_identifier_hits": 8
+    },
+    "second_vendor_copy": {
+      "path": "vendor/qcom/opensource/zte-drivers/zte_ir/zte_ir.c",
+      "git_blob": "e70399ededecea10ca66a8185cae6dcb5b17d3b3",
+      "sha256": "66653741ffdea4afe523226cbb7fe0275de5af7bf76fe57fceb2e635776493cb",
+      "size_bytes": 13000,
+      "line_count": 516,
+      "mapped_identifier_hits": 8,
+      "byte_identical_to_integrated_source": true
+    },
+    "build_integration": {
+      "parent_makefile_path": "kernel_platform/common/drivers/soc/qcom/zte/Makefile",
+      "parent_makefile_references_module": true,
+      "module_makefile_path": "kernel_platform/common/drivers/soc/qcom/zte/zte_ir/Makefile",
+      "module_makefile_text": "obj-m += zte_ir.o"
+    },
+    "git_archive_materialization": {
+      "sha256": "e107fd7bbcfea9cd9ac7107d62557b4d9916a2442db217496b5c7d5ecfa03d42",
+      "size_bytes": 13516,
+      "crlf_count": 516,
+      "normalized_bytes_match_git_blob": true,
+      "interpretation": "Archive materialization changes LF to CRLF on this Windows checkout; use git_blob and sha256 from cat-file for immutable source identity."
+    }
+  },
+  "official_tree": {
+    "label": "NX809J_Android16_kernel(6.12.23)",
+    "git_metadata_present": false,
+    "full_source_identity": "UNPROVEN",
+    "public_common_source_exists": false,
+    "public_vendor_source_exists": false,
+    "public_parent_makefile_exists": false,
+    "path_mapping": null
+  },
+  "comparison": {
+    "candidate_source_sha256": "dfee2800c5f1205acbebad46802f05a2e6b7b5d071f766f745756170be3b57b0",
+    "public_git_blob_sha256": "66653741ffdea4afe523226cbb7fe0275de5af7bf76fe57fceb2e635776493cb",
+    "source_bytes_identical": false,
+    "mapped_function_names": 8,
+    "mapped_names_found_in_candidate": 8,
+    "mapped_names_found_in_public_source": 8,
+    "interpretation": "Identifier presence and differing bytes do not establish function-body equivalence. The public build rule and duplicate copy are historical leads only."
+  },
+  "required_before_migration": [
+    "Authenticate a complete source snapshot for the official extracted tree.",
+    "Review the current eight mapped function bodies against the exact stock module and the public Git-blob source.",
+    "Review one canonical destination and its Kbuild/Kconfig integration without inheriting historical gate results.",
+    "Keep the destination mapping null until independent source and build review is complete."
+  ],
+  "tooling": {
+    "script": "tools/migration/audit_exact_zte_ir_git_blob.py",
+    "script_sha256": "eeb3c0766aa1c54746a97f647fa6aedf9d35ef1e6b9c461da935017179897e7a",
+    "python_version": "3.12.10",
+    "git_version": "git version 2.47.1.windows.1"
+  }
+}
