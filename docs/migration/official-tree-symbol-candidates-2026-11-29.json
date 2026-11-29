@@ -1,0 +1,1570 @@
+{
+  "schema": "nx809j.official-tree-symbol-candidate-discovery.v1",
+  "generated_utc": "2026-11-29T04:43:37+00:00",
+  "decision": "EXPLORATORY_ONLY",
+  "manual_reference": {
+    "document": "NX809J Driver Lab Manual v3 with Migration Appendix",
+    "requirements": [
+      "MIG-001",
+      "MIG-002",
+      "MIG-006"
+    ],
+    "rule": "No candidate is promoted by import, upstream similarity, or name overlap.",
+    "local_extracted_text": {
+      "filename": "NX809J_Driver_Lab_Manual_v3_com_Migracao.txt",
+      "sha256": "e9289dee00117c8d1dffbf493efa051fbb749e1c360dbfd5eaf3012c75501b6e"
+    }
+  },
+  "policy": {
+    "source_tree_writes": false,
+    "official_tree_writes": false,
+    "automatic_path_mapping": false,
+    "automatic_driver_promotion": false,
+    "text_match_proves_equivalence": false
+  },
+  "source": {
+    "repository": "https://github.com/Coding-BR/zte-kernel-nx809j-drivers.git",
+    "commit": "52d5f8deea2abed326e90fb27bd3d67700f29b4a",
+    "working_tree_dirty": false,
+    "snapshot_pinned_and_clean": true,
+    "map_count": 24,
+    "combined_reconstruction_map_sha256": "cf0ca7a0e85be57fe73fb961a90eb14cf3cdf8b8707d7038fbae9005d26c6a9f",
+    "reconstruction_maps": {
+      "aw86320": {
+        "path": "kernel_development/drivers/reconstructed/aw86320/reconstruction_map.json",
+        "sha256": "5d307709126db150d7bf8fb5f65a70c4b951a2028ef60d5a9b965997e71d4d49"
+      },
+      "aw9620x": {
+        "path": "kernel_development/drivers/reconstructed/aw9620x/reconstruction_map.json",
+        "sha256": "e855da5d9ba82d2132fa4e7fb509f7bd510b685ef8d2eaf1aa51f1e833e04ef8"
+      },
+      "fp_goodix": {
+        "path": "kernel_development/drivers/reconstructed/fp_goodix/reconstruction_map.json",
+        "sha256": "196e83394d7f32ccd3ff6b19b17536f1727c5d3d701f4b6aa3325ed7192500cb"
+      },
+      "ftmmod": {
+        "path": "kernel_development/drivers/reconstructed/ftmmod/reconstruction_map.json",
+        "sha256": "9013bdcd159be7e5c3bbe2ed83da48362c63b17c27eaf86d34f7df67ed533a6c"
+      },
+      "gpio_keys_nubia": {
+        "path": "kernel_development/drivers/reconstructed/gpio_keys_nubia/reconstruction_map.json",
+        "sha256": "492d65bf2dfbf1dd99310248130d675e559cbbd245221bedf0876794749ed337"
+      },
+      "haptic_86938": {
+        "path": "kernel_development/drivers/reconstructed/haptic_86938/reconstruction_map.json",
+        "sha256": "8ed7140592b9275894e8a19254024b9b869a9d91b71e153ebcad4c5bdda481e7"
+      },
+      "nubia_hw_version": {
+        "path": "kernel_development/drivers/reconstructed/nubia_hw_version/reconstruction_map.json",
+        "sha256": "85d9b1fc0946c3c7583b1a6f28ae5b2243ecca50531b551f7041e7726701c575"
+      },
+      "rdbg": {
+        "path": "kernel_development/drivers/reconstructed/rdbg/reconstruction_map.json",
+        "sha256": "29e3e5e934e487107786f1279c1f5347664be15315b1887943470040be8dfde0"
+      },
+      "soc_fan": {
+        "path": "kernel_development/drivers/reconstructed/soc_fan/reconstruction_map.json",
+        "sha256": "a257f53d3d381b2fddb130541d2065f310f2990fd2c57372b2b6f785cd6c782b"
+      },
+      "zlog_common": {
+        "path": "kernel_development/drivers/reconstructed/zlog_common/reconstruction_map.json",
+        "sha256": "52dd8bc70738d3e0b23ede796fc8a7cea8e036425614db1cd195a09ba536b8dd"
+      },
+      "zlog_exception": {
+        "path": "kernel_development/drivers/reconstructed/zlog_exception/reconstruction_map.json",
+        "sha256": "a382f17e62687580d63095e5c5da2a16e37f797ee0e408e6114c92f708a012c4"
+      },
+      "zlog_test": {
+        "path": "kernel_development/drivers/reconstructed/zlog_test/reconstruction_map.json",
+        "sha256": "8cbc253c42ebe6962e0b2e752c9e31943a3f05739df0e3d6db7f5e0cdb227d3c"
+      },
+      "zte_charger_policy": {
+        "path": "kernel_development/drivers/reconstructed/zte_charger_policy/reconstruction_map.json",
+        "sha256": "1739e7111386a62ad3c5e39bc517f021849e1c8bd2b46b057535a03bfcd1f233"
+      },
+      "zte_fingerprint": {
+        "path": "kernel_development/drivers/reconstructed/zte_fingerprint/reconstruction_map.json",
+        "sha256": "4adb639b97f1284979ad57161552acba1695d6ee6bbd7a675c265b895ec042b5"
+      },
+      "zte_imem_info": {
+        "path": "kernel_development/drivers/reconstructed/zte_imem_info/reconstruction_map.json",
+        "sha256": "f3155c6d8241f01461cc5b6b02ad72d8ee02bc8812a9b322b0f0d983d8370517"
+      },
+      "zte_ir": {
+        "path": "kernel_development/drivers/reconstructed/zte_ir/reconstruction_map.json",
+        "sha256": "3720113b28c49a6d3ecab812178b7eebbdd2e4446061373198805c496cc5a17d"
+      },
+      "zte_led": {
+        "path": "kernel_development/drivers/reconstructed/zte_led/reconstruction_map.json",
+        "sha256": "7807ec333aef4c5b7bda103da29340e86b37d30263ba2c049dae9df135a6c281"
+      },
+      "zte_misc": {
+        "path": "kernel_development/drivers/reconstructed/zte_misc/reconstruction_map.json",
+        "sha256": "e8ec875786e7d6ac423318c7f353ce9e1898b544ad9198ac5621e160c3f5e11f"
+      },
+      "zte_power_supply": {
+        "path": "kernel_development/drivers/reconstructed/zte_power_supply/reconstruction_map.json",
+        "sha256": "80a06698bdf98794384fbb33c256682d8de4bcf97b0441b7011a93c183de1553"
+      },
+      "zte_ramdisk_reboot": {
+        "path": "kernel_development/drivers/reconstructed/zte_ramdisk_reboot/reconstruction_map.json",
+        "sha256": "61ef6325dcd7b3729dab0705150998162d6ce1dcb94dd4071fab05e4a48106a5"
+      },
+      "zte_reboot_ext": {
+        "path": "kernel_development/drivers/reconstructed/zte_reboot_ext/reconstruction_map.json",
+        "sha256": "a9c7a5665e8641b66e39cada71064417cb7db41ed8f493c0bae0ac61522e58ec"
+      },
+      "zte_sensor_sensitivity": {
+        "path": "kernel_development/drivers/reconstructed/zte_sensor_sensitivity/reconstruction_map.json",
+        "sha256": "d88ee6dc7919f37b76ad68a743bdfe1e191508f50541a01284859d9a8b451f21"
+      },
+      "zte_stats_info": {
+        "path": "kernel_development/drivers/reconstructed/zte_stats_info/reconstruction_map.json",
+        "sha256": "bf85fe9e77c74f8a3452771282d1f61c1c707ff9b67fdadf62e6b7843a1c7913"
+      },
+      "zte_tpd": {
+        "path": "kernel_development/drivers/reconstructed/zte_tpd/reconstruction_map.json",
+        "sha256": "9f89609f60f9985fd60638c5d3d1d6c44f81a3482c4503265001605349c0b7ea"
+      }
+    }
+  },
+  "official_tree": {
+    "label": "NX809J_Android16_kernel(6.12.23)",
+    "git_metadata_present": false,
+    "full_tree_identity": "UNPROVEN_NO_GIT_METADATA",
+    "identity_markers": [
+      {
+        "path": "kernel_platform/common/Makefile",
+        "exists": true,
+        "sha256": "67c73e2fb229d8b0be7cbb24076c95a827e5e72100e17bcd623c8403339543d6"
+      },
+      {
+        "path": "kernel/Makefile",
+        "exists": false,
+        "sha256": null
+      },
+      {
+        "path": "vendor/qcom/proprietary/zte-devicetree/qwjujube/zte-qwjujube-overlay.dtsi",
+        "exists": true,
+        "sha256": "f30280025993da2264f1f9b6d865a61c989273d53b5ee41f96303d195492392d"
+      }
+    ]
+  },
+  "search": {
+    "script": {
+      "path": "tools/migration/discover_official_tree_symbol_candidates.py",
+      "sha256": "f8631626b1feda774960213c3ee7d55491fc859bf61ca298af17c7ce86fec2ca"
+    },
+    "tool": "ripgrep",
+    "tool_version": {
+      "version": "ripgrep 15.2.0",
+      "sha256": "4467192ffc472e413fb895e3e781b6c20d016a5ba61a130571d87ba380cfcaff"
+    },
+    "python_version": "3.12.10",
+    "symbol_count": 976,
+    "symbol_source": "source_function, falling back to stock_function in each reconstruction_map.json",
+    "excluded_symbols": [
+      "cleanup_module",
+      "init_module"
+    ],
+    "exact_match_only": true,
+    "searched_source_globs": [
+      "*.c",
+      "*.h",
+      "*.s",
+      "*.S"
+    ],
+    "excluded_globs": [
+      "!**/.git/**",
+      "!**/.repo/**",
+      "!**/out/**",
+      "!**/build/**",
+      "!**/prebuilts/**",
+      "!**/bazel-*/**"
+    ],
+    "rg_stats": {
+      "bytes_searched": 1594225673,
+      "matches": 13058,
+      "searches": 68482,
+      "searches_with_match": 4195
+    },
+    "limitations": [
+      "Matches may be calls, declarations, comments, or unrelated code; they are not parsed function definitions.",
+      "Common symbol names can produce unrelated matches; file-frequency weighting only prioritizes review.",
+      "A missing match is not proof that an implementation is absent or functionally different.",
+      "The official tree has no Git commit identity; marker hashes and matched-file hashes do not identify the full tree."
+    ]
+  },
+  "summary": {
+    "driver_count": 24,
+    "candidate_driver_count": 11,
+    "reviewed_path_mapping_count": 0,
+    "decision": "HOLD"
+  },
+  "drivers": [
+    {
+      "driver": "aw86320",
+      "map_function_count": 37,
+      "distinct_search_symbols": 35,
+      "matched_search_symbols": 8,
+      "candidate_file_count_before_top_limit": 8,
+      "candidate_paths": [
+        {
+          "path": "kernel_platform/common/drivers/uio/uio_fsl_elbc_gpcm.c",
+          "file_sha256": "9b6a67c2152379a6a01a81632ba911d5a63de1082b66f41b7daf968bbd7878b5",
+          "matched_symbol_count": 2,
+          "mapped_symbol_coverage": 0.057143,
+          "rare_symbol_count": 2,
+          "rank_score_inverse_log_file_frequency": 0.861353,
+          "matched_symbols": {
+            "reg_show": {
+              "global_source_file_frequency": 3,
+              "line_numbers_capped": [
+                66,
+                71,
+                72,
+                81
+              ]
+            },
+            "reg_store": {
+              "global_source_file_frequency": 3,
+              "line_numbers_capped": [
+                68,
+                71,
+                72,
+                100
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "vendor/qcom/opensource/audio-kernel/dsp/aw882xx/aw882xx.c",
+          "file_sha256": "1234fefa48c5c56c73c681d6d9679a97fddb432d438cd7314e839db207fbfaec",
+          "matched_symbol_count": 2,
+          "mapped_symbol_coverage": 0.057143,
+          "rare_symbol_count": 2,
+          "rank_score_inverse_log_file_frequency": 0.861353,
+          "matched_symbols": {
+            "reg_show": {
+              "global_source_file_frequency": 3,
+              "line_numbers_capped": [
+                2421
+              ]
+            },
+            "reg_store": {
+              "global_source_file_frequency": 3,
+              "line_numbers_capped": [
+                2409
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/usb/misc/trancevibrator.c",
+          "file_sha256": "d6aab30b85991d286147c17b9763391eeda267afabe922d301085aaec79f64b5",
+          "matched_symbol_count": 2,
+          "mapped_symbol_coverage": 0.057143,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.815465,
+          "matched_symbols": {
+            "speed_show": {
+              "global_source_file_frequency": 7,
+              "line_numbers_capped": [
+                33
+              ]
+            },
+            "speed_store": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                42
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/w1/slaves/w1_ds28e17.c",
+          "file_sha256": "2c67b14a042318ed6ebd1ef1ef7c6e80363d5fcb325c900c105c06de62d142f0",
+          "matched_symbol_count": 2,
+          "mapped_symbol_coverage": 0.057143,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.815465,
+          "matched_symbols": {
+            "speed_show": {
+              "global_source_file_frequency": 7,
+              "line_numbers_capped": [
+                574
+              ]
+            },
+            "speed_store": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                589
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/include/linux/uaccess.h",
+          "file_sha256": "c6a6fcbe55f2a7b05f67cc7150085f0025636bb7fbce7ff8e0cfd6d6d6ed74bf",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.028571,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.5,
+          "matched_symbols": {
+            "_inline_copy_from_user": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                159,
+                210
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/lib/usercopy.c",
+          "file_sha256": "0381ab51bb4ff787c0e7b6a78d7e90c88c7bb74e1a2121fde4cf0c35300ceacc",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.028571,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.5,
+          "matched_symbols": {
+            "_inline_copy_from_user": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                18
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/net/wireless/ath/ath5k/debug.c",
+          "file_sha256": "fe229178c3bf2610b1d59c92aad1b7d22b1478a8b9f822edb92e63490979f446",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.028571,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.430677,
+          "matched_symbols": {
+            "reg_show": {
+              "global_source_file_frequency": 3,
+              "line_numbers_capped": [
+                155,
+                168
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gp_timer.c",
+          "file_sha256": "5c7f9d563fca0123dd60ae8657f0d81f8d4a7ea174e762864b4c03757036e7a1",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.028571,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.430677,
+          "matched_symbols": {
+            "reg_store": {
+              "global_source_file_frequency": 3,
+              "line_numbers_capped": [
+                25
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        }
+      ],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "aw9620x",
+      "map_function_count": 79,
+      "distinct_search_symbols": 77,
+      "matched_search_symbols": 10,
+      "candidate_file_count_before_top_limit": 2,
+      "candidate_paths": [
+        {
+          "path": "vendor/qcom/opensource/audio-kernel/dsp/aw882xx/aw882xx_bin_parse.c",
+          "file_sha256": "d04a2e6c15689b982f994729854a986e8ecf78bcf348a4a6615f3457fbaf4b54",
+          "matched_symbol_count": 10,
+          "mapped_symbol_coverage": 0.12987,
+          "rare_symbol_count": 10,
+          "rank_score_inverse_log_file_frequency": 5.916508,
+          "matched_symbols": {
+            "aw_check_data_version": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                101,
+                447
+              ]
+            },
+            "aw_check_dsp_reg_num_v1": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                149,
+                465
+              ]
+            },
+            "aw_check_register_num_v1": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                116,
+                457
+              ]
+            },
+            "aw_check_soc_app_num_v1": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                188,
+                473
+              ]
+            },
+            "aw_check_sum": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                68,
+                441
+              ]
+            },
+            "aw_get_multi_bin_header_1_0_0": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                309,
+                378
+              ]
+            },
+            "aw_get_single_bin_header_1_0_0": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                233,
+                322,
+                370
+              ]
+            },
+            "aw_parse_bin_header_1_0_0": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                61,
+                304,
+                345,
+                407
+              ]
+            },
+            "aw_parse_each_of_multi_bins_1_0_0": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                278,
+                326
+              ]
+            },
+            "aw_parsing_bin_file": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                415,
+                718,
+                792
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/sound/soc/codecs/aw88395/aw88395_lib.c",
+          "file_sha256": "71438db86a612a25efb0fe35efeba204a0bebbb68d6bf18e187a0ea47e231391",
+          "matched_symbol_count": 3,
+          "mapped_symbol_coverage": 0.038961,
+          "rare_symbol_count": 3,
+          "rank_score_inverse_log_file_frequency": 1.5,
+          "matched_symbols": {
+            "aw_check_data_version": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                53,
+                289
+              ]
+            },
+            "aw_check_sum": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                27,
+                284
+              ]
+            },
+            "aw_parsing_bin_file": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                263,
+                376,
+                439
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        }
+      ],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "fp_goodix",
+      "map_function_count": 30,
+      "distinct_search_symbols": 30,
+      "matched_search_symbols": 3,
+      "candidate_file_count_before_top_limit": 6,
+      "candidate_paths": [
+        {
+          "path": "kernel_platform/common/include/linux/uaccess.h",
+          "file_sha256": "c6a6fcbe55f2a7b05f67cc7150085f0025636bb7fbce7ff8e0cfd6d6d6ed74bf",
+          "matched_symbol_count": 2,
+          "mapped_symbol_coverage": 0.066667,
+          "rare_symbol_count": 2,
+          "rank_score_inverse_log_file_frequency": 1.0,
+          "matched_symbols": {
+            "_inline_copy_from_user": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                159,
+                210
+              ]
+            },
+            "_inline_copy_to_user": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                190,
+                223
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/lib/usercopy.c",
+          "file_sha256": "0381ab51bb4ff787c0e7b6a78d7e90c88c7bb74e1a2121fde4cf0c35300ceacc",
+          "matched_symbol_count": 2,
+          "mapped_symbol_coverage": 0.066667,
+          "rare_symbol_count": 2,
+          "rank_score_inverse_log_file_frequency": 1.0,
+          "matched_symbols": {
+            "_inline_copy_from_user": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                18
+              ]
+            },
+            "_inline_copy_to_user": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                26
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/staging/gdm724x/gdm_lte.c",
+          "file_sha256": "6d90b35412133a2d5a469f0a5703cafa170da72d2360abce79dc8b7b5623bf91",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.033333,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.386853,
+          "matched_symbols": {
+            "netlink_init": {
+              "global_source_file_frequency": 4,
+              "line_numbers_capped": [
+                531
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/staging/gdm724x/netlink_k.c",
+          "file_sha256": "6e4b6fcdaba832b5b51048490a9d8151aaa7823b17c6f5d17db0f49371c0341a",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.033333,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.386853,
+          "matched_symbols": {
+            "netlink_init": {
+              "global_source_file_frequency": 4,
+              "line_numbers_capped": [
+                75
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/staging/gdm724x/netlink_k.h",
+          "file_sha256": "e993195e45fae60826ec6dbe685e74d71abbfe467d8d69f0bd9c77576e318e08",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.033333,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.386853,
+          "matched_symbols": {
+            "netlink_init": {
+              "global_source_file_frequency": 4,
+              "line_numbers_capped": [
+                10
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/net/netlink/af_netlink.c",
+          "file_sha256": "60a65ec8f9699d7894de72a1cff4a47f4062d3803565b363c4d22c685b2663f2",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.033333,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.386853,
+          "matched_symbols": {
+            "netlink_init": {
+              "global_source_file_frequency": 4,
+              "line_numbers_capped": [
+                2942
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        }
+      ],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "ftmmod",
+      "map_function_count": 9,
+      "distinct_search_symbols": 9,
+      "matched_search_symbols": 0,
+      "candidate_file_count_before_top_limit": 0,
+      "candidate_paths": [],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "gpio_keys_nubia",
+      "map_function_count": 24,
+      "distinct_search_symbols": 24,
+      "matched_search_symbols": 22,
+      "candidate_file_count_before_top_limit": 1,
+      "candidate_paths": [
+        {
+          "path": "kernel_platform/common/drivers/input/keyboard/gpio_keys.c",
+          "file_sha256": "f1ea24cd552a65bbeac6cf4d548dfdf793c0655ce9080bf6fbea8f259b78ede3",
+          "matched_symbol_count": 22,
+          "mapped_symbol_coverage": 0.916667,
+          "rare_symbol_count": 22,
+          "rank_score_inverse_log_file_frequency": 13.880455,
+          "matched_symbols": {
+            "gpio_keys_attr_show_helper": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                186,
+                199,
+                300
+              ]
+            },
+            "gpio_keys_attr_store_helper": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                234,
+                243,
+                328
+              ]
+            },
+            "gpio_keys_close": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                740,
+                885,
+                1058
+              ]
+            },
+            "gpio_keys_exit": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                1113,
+                1119
+              ]
+            },
+            "gpio_keys_gpio_isr": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                411,
+                599
+              ]
+            },
+            "gpio_keys_gpio_report_event": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                360,
+                386,
+                717
+              ]
+            },
+            "gpio_keys_gpio_work_func": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                393,
+                593
+              ]
+            },
+            "gpio_keys_init": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                1108,
+                1118
+              ]
+            },
+            "gpio_keys_irq_isr": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                461,
+                637
+              ]
+            },
+            "gpio_keys_irq_timer": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                445,
+                635
+              ]
+            },
+            "gpio_keys_open": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                722,
+                884,
+                1076
+              ]
+            },
+            "gpio_keys_probe": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                839,
+                1098
+              ]
+            },
+            "gpio_keys_quiesce_key": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                130,
+                162,
+                654
+              ]
+            },
+            "gpio_keys_resume": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                1064,
+                1086
+              ]
+            },
+            "gpio_keys_show_disabled_keys": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                345
+              ]
+            },
+            "gpio_keys_show_disabled_switches": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                348
+              ]
+            },
+            "gpio_keys_show_keys": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                315
+              ]
+            },
+            "gpio_keys_show_switches": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                316
+              ]
+            },
+            "gpio_keys_shutdown": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                1088,
+                1099
+              ]
+            },
+            "gpio_keys_store_disabled_keys": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                346
+              ]
+            },
+            "gpio_keys_store_disabled_switches": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                349
+              ]
+            },
+            "gpio_keys_suspend": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                1044,
+                1086,
+                1092
+              ]
+            }
+          },
+          "signal": "MULTI_SYMBOL_CLUSTER_REVIEW_FIRST",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        }
+      ],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "haptic_86938",
+      "map_function_count": 160,
+      "distinct_search_symbols": 160,
+      "matched_search_symbols": 18,
+      "candidate_file_count_before_top_limit": 10,
+      "candidate_paths": [
+        {
+          "path": "vendor/qcom/opensource/audio-kernel/dsp/aw882xx/aw882xx.c",
+          "file_sha256": "1234fefa48c5c56c73c681d6d9679a97fddb432d438cd7314e839db207fbfaec",
+          "matched_symbol_count": 4,
+          "mapped_symbol_coverage": 0.025,
+          "rare_symbol_count": 4,
+          "rank_score_inverse_log_file_frequency": 2.123213,
+          "matched_symbols": {
+            "awrw_show": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                2605
+              ]
+            },
+            "awrw_store": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                2586
+              ]
+            },
+            "reg_show": {
+              "global_source_file_frequency": 3,
+              "line_numbers_capped": [
+                2421
+              ]
+            },
+            "reg_store": {
+              "global_source_file_frequency": 3,
+              "line_numbers_capped": [
+                2409
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "vendor/qcom/opensource/audio-kernel/dsp/aw882xx/aw882xx_calib.c",
+          "file_sha256": "360f9baabf5feb74e986dd1a0228c4d0d66c5415da5e921f8c3a18308374e430",
+          "matched_symbol_count": 2,
+          "mapped_symbol_coverage": 0.0125,
+          "rare_symbol_count": 2,
+          "rank_score_inverse_log_file_frequency": 1.26186,
+          "matched_symbols": {
+            "cali_store": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                1057
+              ]
+            },
+            "f0_show": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                1272,
+                1603
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/nvdimm/dimm_devs.c",
+          "file_sha256": "467271b522e5c58988aaf9d7cd3d294405d025990b1aadd61c3886fb6d14e526",
+          "matched_symbol_count": 3,
+          "mapped_symbol_coverage": 0.01875,
+          "rare_symbol_count": 2,
+          "rank_score_inverse_log_file_frequency": 1.1892,
+          "matched_symbols": {
+            "activate_show": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                478
+              ]
+            },
+            "activate_store": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                502
+              ]
+            },
+            "state_show": {
+              "global_source_file_frequency": 37,
+              "line_numbers_capped": [
+                303
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/nvdimm/core.c",
+          "file_sha256": "c9bbb1b3e89a1499c5f54e4c9b25890f9c646a44e7852816d0f1bd62d7d7cc41",
+          "matched_symbol_count": 2,
+          "mapped_symbol_coverage": 0.0125,
+          "rare_symbol_count": 2,
+          "rank_score_inverse_log_file_frequency": 1.0,
+          "matched_symbols": {
+            "activate_show": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                384
+              ]
+            },
+            "activate_store": {
+              "global_source_file_frequency": 2,
+              "line_numbers_capped": [
+                422
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/uio/uio_fsl_elbc_gpcm.c",
+          "file_sha256": "9b6a67c2152379a6a01a81632ba911d5a63de1082b66f41b7daf968bbd7878b5",
+          "matched_symbol_count": 2,
+          "mapped_symbol_coverage": 0.0125,
+          "rare_symbol_count": 2,
+          "rank_score_inverse_log_file_frequency": 0.861353,
+          "matched_symbols": {
+            "reg_show": {
+              "global_source_file_frequency": 3,
+              "line_numbers_capped": [
+                66,
+                71,
+                72,
+                81
+              ]
+            },
+            "reg_store": {
+              "global_source_file_frequency": 3,
+              "line_numbers_capped": [
+                68,
+                71,
+                72,
+                100
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/platform/x86/think-lmi.c",
+          "file_sha256": "f0fac2847314887229fe0f6ef2ed18b7c4bc07896ee996de55652d6521fdddbf",
+          "matched_symbol_count": 2,
+          "mapped_symbol_coverage": 0.0125,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.964263,
+          "matched_symbols": {
+            "index_show": {
+              "global_source_file_frequency": 6,
+              "line_numbers_capped": [
+                593
+              ]
+            },
+            "index_store": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                601
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/crypto/caam/desc_constr.h",
+          "file_sha256": "2c56bba4ba14f4384d961bcb4be97ed0a69579e68825b33835db05b24b4e59f4",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.00625,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.63093,
+          "matched_symbols": {
+            "seq_store": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                277
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/net/wireless/ath/ath5k/debug.c",
+          "file_sha256": "fe229178c3bf2610b1d59c92aad1b7d22b1478a8b9f822edb92e63490979f446",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.00625,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.430677,
+          "matched_symbols": {
+            "reg_show": {
+              "global_source_file_frequency": 3,
+              "line_numbers_capped": [
+                155,
+                168
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gp_timer.c",
+          "file_sha256": "5c7f9d563fca0123dd60ae8657f0d81f8d4a7ea174e762864b4c03757036e7a1",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.00625,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.430677,
+          "matched_symbols": {
+            "reg_store": {
+              "global_source_file_frequency": 3,
+              "line_numbers_capped": [
+                25
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/net/rfkill/core.c",
+          "file_sha256": "52ae0dd2aebcb3626cfa63934d5cb3f1ea92a5761be5e27bdb3e797f7cda46bd",
+          "matched_symbol_count": 3,
+          "mapped_symbol_coverage": 0.01875,
+          "rare_symbol_count": 0,
+          "rank_score_inverse_log_file_frequency": 0.778492,
+          "matched_symbols": {
+            "index_show": {
+              "global_source_file_frequency": 6,
+              "line_numbers_capped": [
+                709
+              ]
+            },
+            "state_show": {
+              "global_source_file_frequency": 37,
+              "line_numbers_capped": [
+                794
+              ]
+            },
+            "state_store": {
+              "global_source_file_frequency": 13,
+              "line_numbers_capped": [
+                806
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        }
+      ],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "nubia_hw_version",
+      "map_function_count": 19,
+      "distinct_search_symbols": 19,
+      "matched_search_symbols": 0,
+      "candidate_file_count_before_top_limit": 0,
+      "candidate_paths": [],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "rdbg",
+      "map_function_count": 8,
+      "distinct_search_symbols": 7,
+      "matched_search_symbols": 0,
+      "candidate_file_count_before_top_limit": 0,
+      "candidate_paths": [],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "soc_fan",
+      "map_function_count": 15,
+      "distinct_search_symbols": 13,
+      "matched_search_symbols": 0,
+      "candidate_file_count_before_top_limit": 0,
+      "candidate_paths": [],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zlog_common",
+      "map_function_count": 13,
+      "distinct_search_symbols": 13,
+      "matched_search_symbols": 1,
+      "candidate_file_count_before_top_limit": 1,
+      "candidate_paths": [
+        {
+          "path": "vendor/qcom/opensource/display-drivers/msm/zte_disp/zte_disp_zlog.c",
+          "file_sha256": "4a08c1b43ebadf91df448767f3736a6d1de34f2f0af77ab5dddf2c91ccc146ff",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.076923,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.63093,
+          "matched_symbols": {
+            "zlog_register_client": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                13
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        }
+      ],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zlog_exception",
+      "map_function_count": 10,
+      "distinct_search_symbols": 10,
+      "matched_search_symbols": 0,
+      "candidate_file_count_before_top_limit": 0,
+      "candidate_paths": [],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zlog_test",
+      "map_function_count": 11,
+      "distinct_search_symbols": 11,
+      "matched_search_symbols": 2,
+      "candidate_file_count_before_top_limit": 0,
+      "candidate_paths": [],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zte_charger_policy",
+      "map_function_count": 38,
+      "distinct_search_symbols": 36,
+      "matched_search_symbols": 0,
+      "candidate_file_count_before_top_limit": 0,
+      "candidate_paths": [],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zte_fingerprint",
+      "map_function_count": 30,
+      "distinct_search_symbols": 28,
+      "matched_search_symbols": 1,
+      "candidate_file_count_before_top_limit": 4,
+      "candidate_paths": [
+        {
+          "path": "kernel_platform/common/drivers/staging/gdm724x/gdm_lte.c",
+          "file_sha256": "6d90b35412133a2d5a469f0a5703cafa170da72d2360abce79dc8b7b5623bf91",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.035714,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.386853,
+          "matched_symbols": {
+            "netlink_init": {
+              "global_source_file_frequency": 4,
+              "line_numbers_capped": [
+                531
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/staging/gdm724x/netlink_k.c",
+          "file_sha256": "6e4b6fcdaba832b5b51048490a9d8151aaa7823b17c6f5d17db0f49371c0341a",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.035714,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.386853,
+          "matched_symbols": {
+            "netlink_init": {
+              "global_source_file_frequency": 4,
+              "line_numbers_capped": [
+                75
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/drivers/staging/gdm724x/netlink_k.h",
+          "file_sha256": "e993195e45fae60826ec6dbe685e74d71abbfe467d8d69f0bd9c77576e318e08",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.035714,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.386853,
+          "matched_symbols": {
+            "netlink_init": {
+              "global_source_file_frequency": 4,
+              "line_numbers_capped": [
+                10
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        },
+        {
+          "path": "kernel_platform/common/net/netlink/af_netlink.c",
+          "file_sha256": "60a65ec8f9699d7894de72a1cff4a47f4062d3803565b363c4d22c685b2663f2",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.035714,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.386853,
+          "matched_symbols": {
+            "netlink_init": {
+              "global_source_file_frequency": 4,
+              "line_numbers_capped": [
+                2942
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        }
+      ],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zte_imem_info",
+      "map_function_count": 6,
+      "distinct_search_symbols": 6,
+      "matched_search_symbols": 0,
+      "candidate_file_count_before_top_limit": 0,
+      "candidate_paths": [],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zte_ir",
+      "map_function_count": 8,
+      "distinct_search_symbols": 8,
+      "matched_search_symbols": 0,
+      "candidate_file_count_before_top_limit": 0,
+      "candidate_paths": [],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zte_led",
+      "map_function_count": 58,
+      "distinct_search_symbols": 58,
+      "matched_search_symbols": 0,
+      "candidate_file_count_before_top_limit": 0,
+      "candidate_paths": [],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zte_misc",
+      "map_function_count": 14,
+      "distinct_search_symbols": 14,
+      "matched_search_symbols": 0,
+      "candidate_file_count_before_top_limit": 0,
+      "candidate_paths": [],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zte_power_supply",
+      "map_function_count": 47,
+      "distinct_search_symbols": 46,
+      "matched_search_symbols": 1,
+      "candidate_file_count_before_top_limit": 1,
+      "candidate_paths": [
+        {
+          "path": "kernel_platform/common/drivers/power/supply/power_supply_sysfs.c",
+          "file_sha256": "aee8b63fda8ee81719a45e3676fdeb3e4ac0f2e7645fe6c6942c32fa8b683f26",
+          "matched_symbol_count": 1,
+          "mapped_symbol_coverage": 0.021739,
+          "rare_symbol_count": 1,
+          "rank_score_inverse_log_file_frequency": 0.63093,
+          "matched_symbols": {
+            "power_supply_attr_is_visible": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                363,
+                397
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        }
+      ],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zte_ramdisk_reboot",
+      "map_function_count": 13,
+      "distinct_search_symbols": 11,
+      "matched_search_symbols": 2,
+      "candidate_file_count_before_top_limit": 1,
+      "candidate_paths": [
+        {
+          "path": "kernel_platform/common/drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.c",
+          "file_sha256": "6b9e65ae881e4d135dae7698933771ef07f8de7f53dabea46d1fa6332056cc4d",
+          "matched_symbol_count": 2,
+          "mapped_symbol_coverage": 0.181818,
+          "rare_symbol_count": 2,
+          "rank_score_inverse_log_file_frequency": 1.26186,
+          "matched_symbols": {
+            "attr_show": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                681,
+                728
+              ]
+            },
+            "attr_store": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                693,
+                751,
+                771
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        }
+      ],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zte_reboot_ext",
+      "map_function_count": 14,
+      "distinct_search_symbols": 12,
+      "matched_search_symbols": 2,
+      "candidate_file_count_before_top_limit": 1,
+      "candidate_paths": [
+        {
+          "path": "kernel_platform/common/drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.c",
+          "file_sha256": "6b9e65ae881e4d135dae7698933771ef07f8de7f53dabea46d1fa6332056cc4d",
+          "matched_symbol_count": 2,
+          "mapped_symbol_coverage": 0.166667,
+          "rare_symbol_count": 2,
+          "rank_score_inverse_log_file_frequency": 1.26186,
+          "matched_symbols": {
+            "attr_show": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                681,
+                728
+              ]
+            },
+            "attr_store": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                693,
+                751,
+                771
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        }
+      ],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zte_sensor_sensitivity",
+      "map_function_count": 21,
+      "distinct_search_symbols": 19,
+      "matched_search_symbols": 0,
+      "candidate_file_count_before_top_limit": 0,
+      "candidate_paths": [],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zte_stats_info",
+      "map_function_count": 8,
+      "distinct_search_symbols": 8,
+      "matched_search_symbols": 0,
+      "candidate_file_count_before_top_limit": 0,
+      "candidate_paths": [],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    },
+    {
+      "driver": "zte_tpd",
+      "map_function_count": 367,
+      "distinct_search_symbols": 366,
+      "matched_search_symbols": 9,
+      "candidate_file_count_before_top_limit": 1,
+      "candidate_paths": [
+        {
+          "path": "vendor/qcom/opensource/touch-drivers/synaptics_tcm/synaptics_tcm_core.c",
+          "file_sha256": "6e2226fe68c0592750e9ec9360297edcc49013aa60f857e112286d915bfd5e3b",
+          "matched_symbol_count": 8,
+          "mapped_symbol_coverage": 0.021858,
+          "rare_symbol_count": 8,
+          "rank_score_inverse_log_file_frequency": 5.047438,
+          "matched_symbols": {
+            "syna_tcm_get_app_info": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                2056,
+                2214
+              ]
+            },
+            "syna_tcm_get_boot_info": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                2116,
+                2223
+              ]
+            },
+            "syna_tcm_get_dynamic_config": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                2456,
+                3392
+              ]
+            },
+            "syna_tcm_identify": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                2161,
+                3387
+              ]
+            },
+            "syna_tcm_reset": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                2642,
+                3385
+              ]
+            },
+            "syna_tcm_rezero": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                2807,
+                2965
+              ]
+            },
+            "syna_tcm_set_dynamic_config": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                2502,
+                3393
+              ]
+            },
+            "syna_tcm_sleep": {
+              "global_source_file_frequency": 1,
+              "line_numbers_capped": [
+                2603,
+                3386
+              ]
+            }
+          },
+          "signal": "SPARSE_OR_POSSIBLY_SHARED_NAMES_REVIEW_REQUIRED",
+          "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION",
+          "reviewed_destination_mapping": false
+        }
+      ],
+      "path_mapping": null,
+      "migration_state": "UNASSESSED_HOLD_FOR_MANUAL_REVIEW"
+    }
+  ],
+  "required_before_migration": [
+    "Pin and authenticate the complete official-tree source snapshot.",
+    "Review each candidate source definition and the module Kconfig/Makefile/build integration.",
+    "Map stock identity by SHA-256 plus function section/address/extent; reject name-only matches.",
+    "Reproduce the local offline gates at the pinned source and toolchain revisions.",
+    "Keep every driver INCOMPLETE/UNKNOWN until its required gates and independent review pass."
+  ]
+}
