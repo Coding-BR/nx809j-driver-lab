@@ -1,0 +1,77 @@
+{
+  "schema": "nx809j-site-snapshot-refresh-v1",
+  "status": "applied_and_live_verified",
+  "generated_at_utc": "2026-11-29T06:12:51Z",
+  "site": "https://redmagic.idealcreative.com.br",
+  "source": {
+    "repository": "Coding-BR/zte-kernel-nx809j-drivers",
+    "selected_ref": "refs/heads/codex/zlog-common-lifetime-hardening",
+    "selected_commit": "ed204787993100e29c0d0092c731a5b6c08ae2bf",
+    "selected_commit_time": "2026-11-11T17:17:24-03:00",
+    "remote_heads_checked_at_utc": "2026-11-29T06:12:51Z",
+    "selected_ref_was_newest_remote_head": true
+  },
+  "previous_snapshot": {
+    "snapshot_id": "591f7bb7-b510-53af-bf70-0dc129c5f4da",
+    "source_head": "e9101232ceb98edd6203ea9969485c44b2ee9020",
+    "source_worktree_clean": false,
+    "dirty_item_count": 7412,
+    "source_manifest_sha256": "dd8817abb949cb6118dbbbb07e6a7365c01ac946ab9527c905bef80a762c23b2",
+    "imported_at": "2026-11-28T15:53:29.644457-03:00",
+    "inventory_module_count": 335,
+    "mapped_driver_count": 24,
+    "mapped_function_count": 1039,
+    "offline_exact_count": 970,
+    "deviation_count": 44,
+    "review_count": 25,
+    "hardware_validated_count": 0
+  },
+  "current_snapshot": {
+    "snapshot_id": "5215bdac-119a-5cc4-9a08-dbf81db11578",
+    "source_head": "ed204787993100e29c0d0092c731a5b6c08ae2bf",
+    "source_worktree_clean": true,
+    "dirty_item_count": 0,
+    "source_manifest_sha256": "e1844bf5bc0f033eb3e1c4b3f10d4f179182b53bee972903b0d005d31c3c9b33",
+    "imported_at": "2026-11-29T03:09:36.286221-03:00",
+    "inventory_module_count": 335,
+    "mapped_driver_count": 24,
+    "mapped_function_count": 1039,
+    "offline_exact_count": 903,
+    "deviation_count": 69,
+    "review_count": 67,
+    "hardware_validated_count": 0
+  },
+  "changed_reconstruction_maps": [
+    "kernel_development/drivers/reconstructed/aw9620x/reconstruction_map.json",
+    "kernel_development/drivers/reconstructed/fp_goodix/reconstruction_map.json",
+    "kernel_development/drivers/reconstructed/gpio_keys_nubia/reconstruction_map.json",
+    "kernel_development/drivers/reconstructed/haptic_86938/reconstruction_map.json",
+    "kernel_development/drivers/reconstructed/rdbg/reconstruction_map.json",
+    "kernel_development/drivers/reconstructed/zlog_common/reconstruction_map.json",
+    "kernel_development/drivers/reconstructed/zlog_test/reconstruction_map.json",
+    "kernel_development/drivers/reconstructed/zte_charger_policy/reconstruction_map.json",
+    "kernel_development/drivers/reconstructed/zte_fingerprint/reconstruction_map.json",
+    "kernel_development/drivers/reconstructed/zte_misc/reconstruction_map.json",
+    "kernel_development/drivers/reconstructed/zte_power_supply/reconstruction_map.json",
+    "kernel_development/drivers/reconstructed/zte_tpd/reconstruction_map.json"
+  ],
+  "official_kernel_target": {
+    "version": "6.12.23",
+    "source_root": "NX809J_Android16_kernel(6.12.23)",
+    "source_status": "SOURCE_BUNDLE_NO_GIT_METADATA",
+    "source_manifest_sha256": "dfb938379d3b6864dac0f0fcc9c4e35d47974fe5c73c075f329f91282a070524",
+    "manifest_file_count": 155,
+    "board_file_count": 2
+  },
+  "live_verification": {
+    "verified_at_utc": "2026-11-29T06:09:36Z",
+    "healthz_status": "ok",
+    "overview_snapshot_id": "5215bdac-119a-5cc4-9a08-dbf81db11578",
+    "overview_source_head": "ed204787993100e29c0d0092c731a5b6c08ae2bf",
+    "overview_source_status": "CLEAN_SNAPSHOT",
+    "remote_mcp_enabled": true,
+    "backup_file": "/home/ubuntu/nx809j-driver-lab-redmagic/data/legacy-import.pre-5215bdac.json",
+    "import_file_sha256": "933bc490d166b9020516b70f605304908fe520c95a127831d1e908ba64be5469"
+  },
+  "interpretation": "The old dashboard snapshot came from a dirty checkout and overstated offline-exact progress. The refreshed snapshot is pinned to the newest public remote head, with no uncommitted source changes. Hardware validation remains zero; this refresh does not claim dynamic completion or authorize migration into the official kernel tree."
+}
