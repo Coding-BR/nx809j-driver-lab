@@ -1,0 +1,3903 @@
+{
+  "candidate_root_label": "Docker engenharia/curated",
+  "decision": "INCOMPATIBLE_CANDIDATES_PRESENT",
+  "generated_utc": "2026-11-29T11:24:07Z",
+  "modules": [
+    {
+      "candidate": {
+        "bytes": 165168,
+        "path": "aw86320/aw86320.ko",
+        "sha256": "1e8b30b92fea439507a5e7e3b9fa982ac06a9aef54145250273ad8197ef0ada1",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 46,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 46,
+        "crc_match_count": 27,
+        "crc_mismatch_count": 19,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_err"
+          },
+          {
+            "candidate_crc": "ba6d2f6c",
+            "reference_crc": "22a4e35b",
+            "symbol": "cancel_delayed_work_sync"
+          },
+          {
+            "candidate_crc": "1445db3f",
+            "reference_crc": "d1263f9d",
+            "symbol": "devm_kmalloc"
+          },
+          {
+            "candidate_crc": "4425203c",
+            "reference_crc": "4683501f",
+            "symbol": "devm_request_threaded_irq"
+          },
+          {
+            "candidate_crc": "cd6e7616",
+            "reference_crc": "a49e2188",
+            "symbol": "gpio_to_desc"
+          },
+          {
+            "candidate_crc": "76ddeae0",
+            "reference_crc": "107cc0bb",
+            "symbol": "gpiod_direction_output_raw"
+          },
+          {
+            "candidate_crc": "cb788097",
+            "reference_crc": "ef821497",
+            "symbol": "i2c_del_driver"
+          },
+          {
+            "candidate_crc": "7230141c",
+            "reference_crc": "6f0760fb",
+            "symbol": "i2c_register_driver"
+          },
+          {
+            "candidate_crc": "3902a1ac",
+            "reference_crc": "a293b777",
+            "symbol": "i2c_transfer"
+          },
+          {
+            "candidate_crc": "c1dc028f",
+            "reference_crc": "3d552686",
+            "symbol": "i2c_transfer_buffer_flags"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "75abbb63",
+            "reference_crc": "9a0c7532",
+            "symbol": "of_find_property"
+          },
+          {
+            "candidate_crc": "2c6cfe34",
+            "reference_crc": "08f8b82c",
+            "symbol": "of_get_named_gpio"
+          },
+          {
+            "candidate_crc": "4ebccdb7",
+            "reference_crc": "5de0294f",
+            "symbol": "of_property_read_variable_u32_array"
+          },
+          {
+            "candidate_crc": "b7151959",
+            "reference_crc": "bcb84f5d",
+            "symbol": "proc_create"
+          },
+          {
+            "candidate_crc": "b4d26434",
+            "reference_crc": "17dad4e0",
+            "symbol": "proc_mkdir"
+          },
+          {
+            "candidate_crc": "92339a9b",
+            "reference_crc": "bb4f284a",
+            "symbol": "queue_delayed_work_on"
+          },
+          {
+            "candidate_crc": "3da00d6c",
+            "reference_crc": "1b68847f",
+            "symbol": "remove_proc_entry"
+          },
+          {
+            "candidate_crc": "2933e3d1",
+            "reference_crc": "19cf6b96",
+            "symbol": "request_firmware_nowait"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 46,
+        "shared_symbol_count": 46,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "aw86320",
+      "reference": {
+        "bytes": 71344,
+        "path": "aw86320.ko",
+        "sha256": "0ea02c77294f3cc5eeafb1ae1c47cd4e6e1d9f3491662f17ed26d3da2224fddc",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 46,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 270608,
+        "path": "aw9620x/aw9620x.ko",
+        "sha256": "415ecdadac15591b3bddebea79514c142cc92e612cc586f26eba93622259f2f0",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 63,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 63,
+        "crc_match_count": 26,
+        "crc_mismatch_count": 37,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_err"
+          },
+          {
+            "candidate_crc": "0211b945",
+            "reference_crc": "3e67dfb6",
+            "symbol": "_dev_printk"
+          },
+          {
+            "candidate_crc": "e7fd1854",
+            "reference_crc": "ffa395f1",
+            "symbol": "devm_gpio_request_one"
+          },
+          {
+            "candidate_crc": "c0d1070f",
+            "reference_crc": "963fe25e",
+            "symbol": "devm_kfree"
+          },
+          {
+            "candidate_crc": "1445db3f",
+            "reference_crc": "d1263f9d",
+            "symbol": "devm_kmalloc"
+          },
+          {
+            "candidate_crc": "87748dfe",
+            "reference_crc": "3a6fd135",
+            "symbol": "devm_led_classdev_register_ext"
+          },
+          {
+            "candidate_crc": "d10ee1a9",
+            "reference_crc": "b0d7647e",
+            "symbol": "devm_pinctrl_get"
+          },
+          {
+            "candidate_crc": "ccb621e1",
+            "reference_crc": "4a2e74aa",
+            "symbol": "devm_pinctrl_put"
+          },
+          {
+            "candidate_crc": "4425203c",
+            "reference_crc": "4683501f",
+            "symbol": "devm_request_threaded_irq"
+          },
+          {
+            "candidate_crc": "cd6e7616",
+            "reference_crc": "a49e2188",
+            "symbol": "gpio_to_desc"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_to_irq"
+          },
+          {
+            "candidate_crc": "cb788097",
+            "reference_crc": "ef821497",
+            "symbol": "i2c_del_driver"
+          },
+          {
+            "candidate_crc": "7230141c",
+            "reference_crc": "6f0760fb",
+            "symbol": "i2c_register_driver"
+          },
+          {
+            "candidate_crc": "3902a1ac",
+            "reference_crc": "a293b777",
+            "symbol": "i2c_transfer"
+          },
+          {
+            "candidate_crc": "66117795",
+            "reference_crc": "ea626f72",
+            "symbol": "input_allocate_device"
+          },
+          {
+            "candidate_crc": "8afeee90",
+            "reference_crc": "9c6be304",
+            "symbol": "input_event"
+          },
+          {
+            "candidate_crc": "fa0959b5",
+            "reference_crc": "0b61283a",
+            "symbol": "input_free_device"
+          },
+          {
+            "candidate_crc": "83b2ff0b",
+            "reference_crc": "ce068b64",
+            "symbol": "input_register_device"
+          },
+          {
+            "candidate_crc": "dce386f1",
+            "reference_crc": "7c3a820b",
+            "symbol": "input_set_abs_params"
+          },
+          {
+            "candidate_crc": "fa0959b5",
+            "reference_crc": "0b61283a",
+            "symbol": "input_unregister_device"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "75abbb63",
+            "reference_crc": "9a0c7532",
+            "symbol": "of_find_property"
+          },
+          {
+            "candidate_crc": "2c6cfe34",
+            "reference_crc": "08f8b82c",
+            "symbol": "of_get_named_gpio"
+          },
+          {
+            "candidate_crc": "4ebccdb7",
+            "reference_crc": "5de0294f",
+            "symbol": "of_property_read_variable_u32_array"
+          },
+          {
+            "candidate_crc": "d2b70215",
+            "reference_crc": "4a59b739",
+            "symbol": "pinctrl_lookup_state"
+          },
+          {
+            "candidate_crc": "7c2f5040",
+            "reference_crc": "5be6d775",
+            "symbol": "pinctrl_select_state"
+          },
+          {
+            "candidate_crc": "92339a9b",
+            "reference_crc": "bb4f284a",
+            "symbol": "queue_delayed_work_on"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_count_voltages"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_disable"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_enable"
+          },
+          {
+            "candidate_crc": "4ad27897",
+            "reference_crc": "5c7a3bfa",
+            "symbol": "regulator_get"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_get_voltage"
+          },
+          {
+            "candidate_crc": "3a6848b5",
+            "reference_crc": "ee6e57ff",
+            "symbol": "regulator_put"
+          },
+          {
+            "candidate_crc": "54471eaa",
+            "reference_crc": "0eecf958",
+            "symbol": "regulator_set_voltage"
+          },
+          {
+            "candidate_crc": "1a09ef8f",
+            "reference_crc": "69d48229",
+            "symbol": "request_firmware"
+          },
+          {
+            "candidate_crc": "21475af2",
+            "reference_crc": "3ee3b24e",
+            "symbol": "sysfs_create_group"
+          },
+          {
+            "candidate_crc": "0339dbfa",
+            "reference_crc": "e6c16e7a",
+            "symbol": "sysfs_remove_group"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 63,
+        "shared_symbol_count": 63,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "aw9620x",
+      "reference": {
+        "bytes": 180744,
+        "path": "aw9620x.ko",
+        "sha256": "3211fdc4b97aabe3c0db8f06f3ec07da8c3c382a6273412adb089940e9d4b532",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 63,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 723944,
+        "path": "fp_goodix/fp_goodix.ko",
+        "sha256": "155b696fd615aa907936d5328520393873fb458af38ef428764d38e1ce43f77d",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 75,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 2,
+        "candidate_only_symbols": [
+          "devres_open_group",
+          "devres_release_group"
+        ],
+        "candidate_version_entries": 75,
+        "crc_match_count": 27,
+        "crc_mismatch_count": 46,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "120906f6",
+            "reference_crc": "f9414958",
+            "symbol": "__alloc_skb"
+          },
+          {
+            "candidate_crc": "cba1cc76",
+            "reference_crc": "f83c5a93",
+            "symbol": "__netlink_kernel_create"
+          },
+          {
+            "candidate_crc": "a46cebd0",
+            "reference_crc": "6ddde1da",
+            "symbol": "__nlmsg_put"
+          },
+          {
+            "candidate_crc": "ec931d28",
+            "reference_crc": "e99699d5",
+            "symbol": "__of_parse_phandle_with_args"
+          },
+          {
+            "candidate_crc": "58997344",
+            "reference_crc": "26d0cf2d",
+            "symbol": "__platform_driver_register"
+          },
+          {
+            "candidate_crc": "95cd1ec9",
+            "reference_crc": "2805073e",
+            "symbol": "__register_chrdev"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_err"
+          },
+          {
+            "candidate_crc": "ba6d2f6c",
+            "reference_crc": "22a4e35b",
+            "symbol": "cancel_delayed_work_sync"
+          },
+          {
+            "candidate_crc": "dc5f8372",
+            "reference_crc": "934914c3",
+            "symbol": "class_create"
+          },
+          {
+            "candidate_crc": "e66cdaff",
+            "reference_crc": "0eaa09a8",
+            "symbol": "class_destroy"
+          },
+          {
+            "candidate_crc": "bdd865ba",
+            "reference_crc": "ecc3b985",
+            "symbol": "device_create"
+          },
+          {
+            "candidate_crc": "8b487fa5",
+            "reference_crc": "1416903f",
+            "symbol": "device_destroy"
+          },
+          {
+            "candidate_crc": "b18ed447",
+            "reference_crc": "a37d0770",
+            "symbol": "devm_gpio_request"
+          },
+          {
+            "candidate_crc": "d10ee1a9",
+            "reference_crc": "b0d7647e",
+            "symbol": "devm_pinctrl_get"
+          },
+          {
+            "candidate_crc": "cae628c3",
+            "reference_crc": "98863b61",
+            "symbol": "devm_regulator_get"
+          },
+          {
+            "candidate_crc": "cd6e7616",
+            "reference_crc": "a49e2188",
+            "symbol": "gpio_to_desc"
+          },
+          {
+            "candidate_crc": "cf0a82f0",
+            "reference_crc": "ee449b83",
+            "symbol": "gpiod_direction_input"
+          },
+          {
+            "candidate_crc": "c1a43599",
+            "reference_crc": "ffbbe456",
+            "symbol": "gpiod_set_raw_value"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_to_irq"
+          },
+          {
+            "candidate_crc": "aac6c3df",
+            "reference_crc": "853101e3",
+            "symbol": "init_net"
+          },
+          {
+            "candidate_crc": "66117795",
+            "reference_crc": "ea626f72",
+            "symbol": "input_allocate_device"
+          },
+          {
+            "candidate_crc": "8afeee90",
+            "reference_crc": "9c6be304",
+            "symbol": "input_event"
+          },
+          {
+            "candidate_crc": "fa0959b5",
+            "reference_crc": "0b61283a",
+            "symbol": "input_free_device"
+          },
+          {
+            "candidate_crc": "83b2ff0b",
+            "reference_crc": "ce068b64",
+            "symbol": "input_register_device"
+          },
+          {
+            "candidate_crc": "f447e7b4",
+            "reference_crc": "5696d1d0",
+            "symbol": "input_set_capability"
+          },
+          {
+            "candidate_crc": "fa0959b5",
+            "reference_crc": "0b61283a",
+            "symbol": "input_unregister_device"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "d3e18723",
+            "reference_crc": "6bb4d6ba",
+            "symbol": "netlink_kernel_release"
+          },
+          {
+            "candidate_crc": "881cfb14",
+            "reference_crc": "89ebab58",
+            "symbol": "netlink_unicast"
+          },
+          {
+            "candidate_crc": "e010ab8e",
+            "reference_crc": "59a03148",
+            "symbol": "nonseekable_open"
+          },
+          {
+            "candidate_crc": "1c6fbb68",
+            "reference_crc": "8144ad5b",
+            "symbol": "of_count_phandle_with_args"
+          },
+          {
+            "candidate_crc": "8c83d153",
+            "reference_crc": "daefb31f",
+            "symbol": "of_drm_find_panel"
+          },
+          {
+            "candidate_crc": "2c6cfe34",
+            "reference_crc": "08f8b82c",
+            "symbol": "of_get_named_gpio"
+          },
+          {
+            "candidate_crc": "1988207d",
+            "reference_crc": "055dab23",
+            "symbol": "panel_event_notifier_register"
+          },
+          {
+            "candidate_crc": "57bbc774",
+            "reference_crc": "dc3bddd1",
+            "symbol": "panel_event_notifier_unregister"
+          },
+          {
+            "candidate_crc": "d2b70215",
+            "reference_crc": "4a59b739",
+            "symbol": "pinctrl_lookup_state"
+          },
+          {
+            "candidate_crc": "7c2f5040",
+            "reference_crc": "5be6d775",
+            "symbol": "pinctrl_select_state"
+          },
+          {
+            "candidate_crc": "bd0cdbf7",
+            "reference_crc": "8af50346",
+            "symbol": "platform_driver_unregister"
+          },
+          {
+            "candidate_crc": "073dd9d9",
+            "reference_crc": "fc8c6e4e",
+            "symbol": "pm_wakeup_ws_event"
+          },
+          {
+            "candidate_crc": "92339a9b",
+            "reference_crc": "bb4f284a",
+            "symbol": "queue_delayed_work_on"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_disable"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_enable"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_is_enabled"
+          },
+          {
+            "candidate_crc": "14e15a63",
+            "reference_crc": "3334991b",
+            "symbol": "sk_skb_reason_drop"
+          },
+          {
+            "candidate_crc": "788be0c4",
+            "reference_crc": "a2abfdcd",
+            "symbol": "wakeup_source_add"
+          },
+          {
+            "candidate_crc": "788be0c4",
+            "reference_crc": "a2abfdcd",
+            "symbol": "wakeup_source_remove"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 1,
+        "reference_only_symbols": [
+          "gpio_free"
+        ],
+        "reference_version_entries": 74,
+        "shared_symbol_count": 73,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "fp_goodix",
+      "reference": {
+        "bytes": 62088,
+        "path": "fp_goodix.ko",
+        "sha256": "534bdb87c4612ef6b7fe5663a10203179181cf3da1ce407b602b5e4fa8e67562",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 74,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 208008,
+        "path": "ftmmod/ftmmod.ko",
+        "sha256": "dbfd12aa737e5ae4a3719e359b400cc555bf80bc9cb579fd3312a0a5ae21ca38",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 16,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 16,
+        "crc_match_count": 8,
+        "crc_mismatch_count": 8,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "3588e479",
+            "reference_crc": "69024949",
+            "symbol": "__platform_driver_probe"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "4d0f6ae5",
+            "reference_crc": "730d7351",
+            "symbol": "of_find_compatible_node"
+          },
+          {
+            "candidate_crc": "dfd26a4d",
+            "reference_crc": "e2ff4068",
+            "symbol": "of_iomap"
+          },
+          {
+            "candidate_crc": "1a1478f3",
+            "reference_crc": "f64980e1",
+            "symbol": "platform_device_register"
+          },
+          {
+            "candidate_crc": "cf7ab190",
+            "reference_crc": "34abe26a",
+            "symbol": "platform_device_unregister"
+          },
+          {
+            "candidate_crc": "bd0cdbf7",
+            "reference_crc": "8af50346",
+            "symbol": "platform_driver_unregister"
+          },
+          {
+            "candidate_crc": "21475af2",
+            "reference_crc": "3ee3b24e",
+            "symbol": "sysfs_create_group"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 16,
+        "shared_symbol_count": 16,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "ftmmod",
+      "reference": {
+        "bytes": 20552,
+        "path": "ftmmod.ko",
+        "sha256": "fe598a656ef1dbbcc48c78b0f9eb94ee1e6fe05c07f4e073f3e1c6470abbc4eb",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 16,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 242256,
+        "path": "gpio_keys_nubia/gpio_keys_nubia.ko",
+        "sha256": "71e0d676926830b9c108ef11172057405dfce9dee88d96717630d8381b035fdf",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 64,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 64,
+        "crc_match_count": 24,
+        "crc_mismatch_count": 40,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "777b6f83",
+            "reference_crc": "a95661ff",
+            "symbol": "__devm_add_action"
+          },
+          {
+            "candidate_crc": "58997344",
+            "reference_crc": "26d0cf2d",
+            "symbol": "__platform_driver_register"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_err"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_warn"
+          },
+          {
+            "candidate_crc": "ba6d2f6c",
+            "reference_crc": "22a4e35b",
+            "symbol": "cancel_delayed_work_sync"
+          },
+          {
+            "candidate_crc": "4b458a3e",
+            "reference_crc": "c6ca26bd",
+            "symbol": "device_get_child_node_count"
+          },
+          {
+            "candidate_crc": "878fde6a",
+            "reference_crc": "eccb4a48",
+            "symbol": "device_get_next_child_node"
+          },
+          {
+            "candidate_crc": "091f4c7c",
+            "reference_crc": "a83605e2",
+            "symbol": "device_property_present"
+          },
+          {
+            "candidate_crc": "65c252f4",
+            "reference_crc": "2cf218d6",
+            "symbol": "device_property_read_string"
+          },
+          {
+            "candidate_crc": "a71696c5",
+            "reference_crc": "07ce4252",
+            "symbol": "device_set_wakeup_capable"
+          },
+          {
+            "candidate_crc": "0ce73b9f",
+            "reference_crc": "27603da2",
+            "symbol": "device_wakeup_disable"
+          },
+          {
+            "candidate_crc": "b626596a",
+            "reference_crc": "036fbc53",
+            "symbol": "device_wakeup_enable"
+          },
+          {
+            "candidate_crc": "5bec3c57",
+            "reference_crc": "1c3be4d2",
+            "symbol": "devm_fwnode_gpiod_get_index"
+          },
+          {
+            "candidate_crc": "e7fd1854",
+            "reference_crc": "ffa395f1",
+            "symbol": "devm_gpio_request_one"
+          },
+          {
+            "candidate_crc": "41b81ae5",
+            "reference_crc": "837323f0",
+            "symbol": "devm_input_allocate_device"
+          },
+          {
+            "candidate_crc": "1445db3f",
+            "reference_crc": "d1263f9d",
+            "symbol": "devm_kmalloc"
+          },
+          {
+            "candidate_crc": "89f413fd",
+            "reference_crc": "db04e5eb",
+            "symbol": "devm_request_any_context_irq"
+          },
+          {
+            "candidate_crc": "339f0745",
+            "reference_crc": "806b79b6",
+            "symbol": "fwnode_property_present"
+          },
+          {
+            "candidate_crc": "5189e13f",
+            "reference_crc": "9ba07448",
+            "symbol": "fwnode_property_read_string"
+          },
+          {
+            "candidate_crc": "2d582ece",
+            "reference_crc": "300c7305",
+            "symbol": "fwnode_property_read_u32_array"
+          },
+          {
+            "candidate_crc": "cd6e7616",
+            "reference_crc": "a49e2188",
+            "symbol": "gpio_to_desc"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_get_raw_value"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_get_value_cansleep"
+          },
+          {
+            "candidate_crc": "a2671c7c",
+            "reference_crc": "e25eacec",
+            "symbol": "gpiod_set_debounce"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_to_irq"
+          },
+          {
+            "candidate_crc": "8afeee90",
+            "reference_crc": "9c6be304",
+            "symbol": "input_event"
+          },
+          {
+            "candidate_crc": "83b2ff0b",
+            "reference_crc": "ce068b64",
+            "symbol": "input_register_device"
+          },
+          {
+            "candidate_crc": "f447e7b4",
+            "reference_crc": "5696d1d0",
+            "symbol": "input_set_capability"
+          },
+          {
+            "candidate_crc": "6ff6c77a",
+            "reference_crc": "e95f7496",
+            "symbol": "irq_get_irq_data"
+          },
+          {
+            "candidate_crc": "d98895e9",
+            "reference_crc": "c38cd7f7",
+            "symbol": "irq_of_parse_and_map"
+          },
+          {
+            "candidate_crc": "92339a9b",
+            "reference_crc": "bb4f284a",
+            "symbol": "mod_delayed_work_on"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "b5a8a2f9",
+            "reference_crc": "a0e974c0",
+            "symbol": "of_fwnode_ops"
+          },
+          {
+            "candidate_crc": "2c6cfe34",
+            "reference_crc": "08f8b82c",
+            "symbol": "of_get_named_gpio"
+          },
+          {
+            "candidate_crc": "9c1b9f02",
+            "reference_crc": "f2308994",
+            "symbol": "of_get_next_child"
+          },
+          {
+            "candidate_crc": "45ed543a",
+            "reference_crc": "fc9f25c0",
+            "symbol": "of_property_read_string"
+          },
+          {
+            "candidate_crc": "bd0cdbf7",
+            "reference_crc": "8af50346",
+            "symbol": "platform_driver_unregister"
+          },
+          {
+            "candidate_crc": "0ce73b9f",
+            "reference_crc": "27603da2",
+            "symbol": "pm_relax"
+          },
+          {
+            "candidate_crc": "0ce73b9f",
+            "reference_crc": "27603da2",
+            "symbol": "pm_stay_awake"
+          },
+          {
+            "candidate_crc": "57ecbb9d",
+            "reference_crc": "528983ab",
+            "symbol": "pm_wakeup_dev_event"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 64,
+        "shared_symbol_count": 64,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "gpio_keys_nubia",
+      "reference": {
+        "bytes": 42728,
+        "path": "gpio_keys_nubia.ko",
+        "sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 64,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 6723232,
+        "path": "haptic_86938/haptic_86938.ko",
+        "sha256": "a2ec3ce4d51e1878e199017bda6cb01623589f54dc3c074f6b22a0586fd3ad0b",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 94,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 9,
+        "candidate_only_symbols": [
+          "__init_waitqueue_head",
+          "__wake_up",
+          "destroy_workqueue",
+          "finish_wait",
+          "init_wait_entry",
+          "led_classdev_unregister",
+          "prepare_to_wait_event",
+          "refcount_warn_saturate",
+          "schedule"
+        ],
+        "candidate_version_entries": 94,
+        "crc_match_count": 53,
+        "crc_mismatch_count": 32,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "266d672c",
+            "reference_crc": "6cc46e45",
+            "symbol": "__kmalloc_cache_noprof"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_err"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_info"
+          },
+          {
+            "candidate_crc": "ba6d2f6c",
+            "reference_crc": "22a4e35b",
+            "symbol": "cancel_delayed_work_sync"
+          },
+          {
+            "candidate_crc": "963deaae",
+            "reference_crc": "a792bbd4",
+            "symbol": "devm_free_irq"
+          },
+          {
+            "candidate_crc": "e7fd1854",
+            "reference_crc": "ffa395f1",
+            "symbol": "devm_gpio_request_one"
+          },
+          {
+            "candidate_crc": "c0d1070f",
+            "reference_crc": "963fe25e",
+            "symbol": "devm_kfree"
+          },
+          {
+            "candidate_crc": "1445db3f",
+            "reference_crc": "d1263f9d",
+            "symbol": "devm_kmalloc"
+          },
+          {
+            "candidate_crc": "87748dfe",
+            "reference_crc": "3a6fd135",
+            "symbol": "devm_led_classdev_register_ext"
+          },
+          {
+            "candidate_crc": "4425203c",
+            "reference_crc": "4683501f",
+            "symbol": "devm_request_threaded_irq"
+          },
+          {
+            "candidate_crc": "cd6e7616",
+            "reference_crc": "a49e2188",
+            "symbol": "gpio_to_desc"
+          },
+          {
+            "candidate_crc": "c1a43599",
+            "reference_crc": "ffbbe456",
+            "symbol": "gpiod_set_raw_value_cansleep"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_to_irq"
+          },
+          {
+            "candidate_crc": "cb788097",
+            "reference_crc": "ef821497",
+            "symbol": "i2c_del_driver"
+          },
+          {
+            "candidate_crc": "7230141c",
+            "reference_crc": "6f0760fb",
+            "symbol": "i2c_register_driver"
+          },
+          {
+            "candidate_crc": "3902a1ac",
+            "reference_crc": "a293b777",
+            "symbol": "i2c_transfer"
+          },
+          {
+            "candidate_crc": "c1dc028f",
+            "reference_crc": "3d552686",
+            "symbol": "i2c_transfer_buffer_flags"
+          },
+          {
+            "candidate_crc": "760296b1",
+            "reference_crc": "d6ce5659",
+            "symbol": "kmalloc_caches"
+          },
+          {
+            "candidate_crc": "e9f2260b",
+            "reference_crc": "78d4940f",
+            "symbol": "misc_deregister"
+          },
+          {
+            "candidate_crc": "49d10c61",
+            "reference_crc": "d9a13df1",
+            "symbol": "misc_register"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "c3b9d2ad",
+            "reference_crc": "648e225c",
+            "symbol": "module_put"
+          },
+          {
+            "candidate_crc": "75abbb63",
+            "reference_crc": "9a0c7532",
+            "symbol": "of_find_property"
+          },
+          {
+            "candidate_crc": "2c6cfe34",
+            "reference_crc": "08f8b82c",
+            "symbol": "of_get_named_gpio"
+          },
+          {
+            "candidate_crc": "4ebccdb7",
+            "reference_crc": "5de0294f",
+            "symbol": "of_property_read_variable_u32_array"
+          },
+          {
+            "candidate_crc": "bd8af747",
+            "reference_crc": "8df6595f",
+            "symbol": "of_property_read_variable_u8_array"
+          },
+          {
+            "candidate_crc": "92339a9b",
+            "reference_crc": "bb4f284a",
+            "symbol": "queue_delayed_work_on"
+          },
+          {
+            "candidate_crc": "40fda619",
+            "reference_crc": "04a0a438",
+            "symbol": "remap_pfn_range"
+          },
+          {
+            "candidate_crc": "1a09ef8f",
+            "reference_crc": "69d48229",
+            "symbol": "request_firmware"
+          },
+          {
+            "candidate_crc": "2933e3d1",
+            "reference_crc": "19cf6b96",
+            "symbol": "request_firmware_nowait"
+          },
+          {
+            "candidate_crc": "21475af2",
+            "reference_crc": "3ee3b24e",
+            "symbol": "sysfs_create_group"
+          },
+          {
+            "candidate_crc": "ab374879",
+            "reference_crc": "8b4800b3",
+            "symbol": "try_module_get"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 1,
+        "reference_only_symbols": [
+          "gpio_free"
+        ],
+        "reference_version_entries": 86,
+        "shared_symbol_count": 85,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "haptic_86938",
+      "reference": {
+        "bytes": 189328,
+        "path": "haptic_86938.ko",
+        "sha256": "05e946134e27ef741fcbb67cdb2dcc93bf9a75f439fa341178459c3e8825187e",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 86,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 235480,
+        "path": "nubia_hw_version/nubia_hw_version.ko",
+        "sha256": "7d978e520c3401716073b35d8dda561439c5d00473f9a8cd2d7062c69d2c8963",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 25,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 25,
+        "crc_match_count": 8,
+        "crc_mismatch_count": 17,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "58997344",
+            "reference_crc": "26d0cf2d",
+            "symbol": "__platform_driver_register"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_err"
+          },
+          {
+            "candidate_crc": "c0d1070f",
+            "reference_crc": "963fe25e",
+            "symbol": "devm_kfree"
+          },
+          {
+            "candidate_crc": "1445db3f",
+            "reference_crc": "d1263f9d",
+            "symbol": "devm_kmalloc"
+          },
+          {
+            "candidate_crc": "d10ee1a9",
+            "reference_crc": "b0d7647e",
+            "symbol": "devm_pinctrl_get"
+          },
+          {
+            "candidate_crc": "ccb621e1",
+            "reference_crc": "4a2e74aa",
+            "symbol": "devm_pinctrl_put"
+          },
+          {
+            "candidate_crc": "cd6e7616",
+            "reference_crc": "a49e2188",
+            "symbol": "gpio_to_desc"
+          },
+          {
+            "candidate_crc": "cf0a82f0",
+            "reference_crc": "ee449b83",
+            "symbol": "gpiod_direction_input"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_get_raw_value"
+          },
+          {
+            "candidate_crc": "c6e98b8a",
+            "reference_crc": "3e531720",
+            "symbol": "kobject_create_and_add"
+          },
+          {
+            "candidate_crc": "f8f94d15",
+            "reference_crc": "1291a453",
+            "symbol": "kobject_put"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "2c6cfe34",
+            "reference_crc": "08f8b82c",
+            "symbol": "of_get_named_gpio"
+          },
+          {
+            "candidate_crc": "d2b70215",
+            "reference_crc": "4a59b739",
+            "symbol": "pinctrl_lookup_state"
+          },
+          {
+            "candidate_crc": "7c2f5040",
+            "reference_crc": "5be6d775",
+            "symbol": "pinctrl_select_state"
+          },
+          {
+            "candidate_crc": "21475af2",
+            "reference_crc": "3ee3b24e",
+            "symbol": "sysfs_create_group"
+          },
+          {
+            "candidate_crc": "0339dbfa",
+            "reference_crc": "e6c16e7a",
+            "symbol": "sysfs_remove_group"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 25,
+        "shared_symbol_count": 25,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "nubia_hw_version",
+      "reference": {
+        "bytes": 36488,
+        "path": "nubia_hw_version.ko",
+        "sha256": "b24e66e189267f240d637d826169d1bcb28abda390260a88cf52124dbbabfc6c",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 25,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 797936,
+        "path": "rdbg/rdbg.ko",
+        "sha256": "30a548c904a8cb8e6ea53966c427a9276a4727b8958017cf9e86a854342d23a5",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 46,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 10,
+        "candidate_only_symbols": [
+          "__of_parse_phandle_with_args",
+          "__stack_chk_fail",
+          "device_link_add",
+          "free_irq",
+          "of_find_device_by_node",
+          "of_get_parent",
+          "of_property_match_string",
+          "platform_driver_unregister",
+          "put_device",
+          "qcom_smem_state_put"
+        ],
+        "candidate_version_entries": 46,
+        "crc_match_count": 20,
+        "crc_mismatch_count": 16,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "266d672c",
+            "reference_crc": "6cc46e45",
+            "symbol": "__kmalloc_cache_noprof"
+          },
+          {
+            "candidate_crc": "58997344",
+            "reference_crc": "26d0cf2d",
+            "symbol": "__platform_driver_register"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_err"
+          },
+          {
+            "candidate_crc": "fa855fab",
+            "reference_crc": "67805d93",
+            "symbol": "cdev_add"
+          },
+          {
+            "candidate_crc": "f97173b5",
+            "reference_crc": "0d26250f",
+            "symbol": "cdev_del"
+          },
+          {
+            "candidate_crc": "44f7075e",
+            "reference_crc": "c6764f2d",
+            "symbol": "cdev_init"
+          },
+          {
+            "candidate_crc": "dc5f8372",
+            "reference_crc": "934914c3",
+            "symbol": "class_create"
+          },
+          {
+            "candidate_crc": "e66cdaff",
+            "reference_crc": "0eaa09a8",
+            "symbol": "class_destroy"
+          },
+          {
+            "candidate_crc": "bdd865ba",
+            "reference_crc": "ecc3b985",
+            "symbol": "device_create"
+          },
+          {
+            "candidate_crc": "8b487fa5",
+            "reference_crc": "1416903f",
+            "symbol": "device_destroy"
+          },
+          {
+            "candidate_crc": "760296b1",
+            "reference_crc": "d6ce5659",
+            "symbol": "kmalloc_caches"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "3118db51",
+            "reference_crc": "c993f0e5",
+            "symbol": "of_device_is_compatible"
+          },
+          {
+            "candidate_crc": "75abbb63",
+            "reference_crc": "9a0c7532",
+            "symbol": "of_find_property"
+          },
+          {
+            "candidate_crc": "8345e27c",
+            "reference_crc": "2e70b08b",
+            "symbol": "of_irq_get_byname"
+          },
+          {
+            "candidate_crc": "873dc599",
+            "reference_crc": "0e5e7e55",
+            "symbol": "qcom_smem_state_get"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 36,
+        "shared_symbol_count": 36,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "rdbg",
+      "reference": {
+        "bytes": 35280,
+        "path": "rdbg.ko",
+        "sha256": "05aaaf7e0da03cbf25343e32d9a0a7a965de6907eef342a1d9d4b0b55cd11a12",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 36,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 290368,
+        "path": "soc_fan/soc_fan.ko",
+        "sha256": "65ee4afb56a9aa01c665fa33ba984d26683234e06cafae0b72e2eba9f6464076",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 43,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 5,
+        "candidate_only_symbols": [
+          "devm_gpio_request",
+          "devm_regulator_get",
+          "devm_request_threaded_irq",
+          "hrtimer_cancel",
+          "kobject_put"
+        ],
+        "candidate_version_entries": 43,
+        "crc_match_count": 14,
+        "crc_mismatch_count": 24,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "58997344",
+            "reference_crc": "26d0cf2d",
+            "symbol": "__platform_driver_register"
+          },
+          {
+            "candidate_crc": "2e17ace9",
+            "reference_crc": "35a64a0f",
+            "symbol": "devm_fwnode_pwm_get"
+          },
+          {
+            "candidate_crc": "1445db3f",
+            "reference_crc": "d1263f9d",
+            "symbol": "devm_kmalloc"
+          },
+          {
+            "candidate_crc": "d10ee1a9",
+            "reference_crc": "b0d7647e",
+            "symbol": "devm_pinctrl_get"
+          },
+          {
+            "candidate_crc": "cd6e7616",
+            "reference_crc": "a49e2188",
+            "symbol": "gpio_to_desc"
+          },
+          {
+            "candidate_crc": "76ddeae0",
+            "reference_crc": "107cc0bb",
+            "symbol": "gpiod_direction_output_raw"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_get_raw_value"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_to_irq"
+          },
+          {
+            "candidate_crc": "b4f2cf3c",
+            "reference_crc": "45e1f39a",
+            "symbol": "kernel_kobj"
+          },
+          {
+            "candidate_crc": "c6e98b8a",
+            "reference_crc": "3e531720",
+            "symbol": "kobject_create_and_add"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "2c6cfe34",
+            "reference_crc": "08f8b82c",
+            "symbol": "of_get_named_gpio"
+          },
+          {
+            "candidate_crc": "9c1b9f02",
+            "reference_crc": "f2308994",
+            "symbol": "of_get_next_available_child"
+          },
+          {
+            "candidate_crc": "fe63d2cc",
+            "reference_crc": "25eb83ce",
+            "symbol": "of_get_property"
+          },
+          {
+            "candidate_crc": "4ebccdb7",
+            "reference_crc": "5de0294f",
+            "symbol": "of_property_read_variable_u32_array"
+          },
+          {
+            "candidate_crc": "d2b70215",
+            "reference_crc": "4a59b739",
+            "symbol": "pinctrl_lookup_state"
+          },
+          {
+            "candidate_crc": "7c2f5040",
+            "reference_crc": "5be6d775",
+            "symbol": "pinctrl_select_state"
+          },
+          {
+            "candidate_crc": "bd0cdbf7",
+            "reference_crc": "8af50346",
+            "symbol": "platform_driver_unregister"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_disable"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_enable"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_is_enabled"
+          },
+          {
+            "candidate_crc": "54471eaa",
+            "reference_crc": "0eecf958",
+            "symbol": "regulator_set_voltage"
+          },
+          {
+            "candidate_crc": "21475af2",
+            "reference_crc": "3ee3b24e",
+            "symbol": "sysfs_create_group"
+          },
+          {
+            "candidate_crc": "0339dbfa",
+            "reference_crc": "e6c16e7a",
+            "symbol": "sysfs_remove_group"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 3,
+        "reference_only_symbols": [
+          "gpio_request",
+          "regulator_get",
+          "request_threaded_irq"
+        ],
+        "reference_version_entries": 41,
+        "shared_symbol_count": 38,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "soc_fan",
+      "reference": {
+        "bytes": 42728,
+        "path": "soc_fan.ko",
+        "sha256": "4da6fb10051f99abf84552f6f0dd7ef2dc21f331871ec9988ce2e922e0012793",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 41,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 248616,
+        "path": "zlog_common/zlog_common.ko",
+        "sha256": "75fefa2df68104316824fadc75a4c0153c9c8468795c5b2c5b9b9b60ed1d9d8e",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 33,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 1,
+        "candidate_only_symbols": [
+          "destroy_workqueue"
+        ],
+        "candidate_version_entries": 33,
+        "crc_match_count": 25,
+        "crc_mismatch_count": 7,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "266d672c",
+            "reference_crc": "6cc46e45",
+            "symbol": "__kmalloc_cache_noprof"
+          },
+          {
+            "candidate_crc": "ba6d2f6c",
+            "reference_crc": "22a4e35b",
+            "symbol": "cancel_delayed_work"
+          },
+          {
+            "candidate_crc": "760296b1",
+            "reference_crc": "d6ce5659",
+            "symbol": "kmalloc_caches"
+          },
+          {
+            "candidate_crc": "49d10c61",
+            "reference_crc": "d9a13df1",
+            "symbol": "misc_register"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "92339a9b",
+            "reference_crc": "bb4f284a",
+            "symbol": "queue_delayed_work_on"
+          },
+          {
+            "candidate_crc": "6f3d45ca",
+            "reference_crc": "a6ebd9da",
+            "symbol": "zlog_write_internal"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 32,
+        "shared_symbol_count": 32,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zlog_common",
+      "reference": {
+        "bytes": 34712,
+        "path": "zlog_common.ko",
+        "sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 32,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 231808,
+        "path": "zlog_exception/zlog_exception.ko",
+        "sha256": "13362b3bf56c500de39cc26615323c0b55e55c31ed4cc3c3c2c9d0817af22c5c",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 28,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 28,
+        "crc_match_count": 24,
+        "crc_mismatch_count": 4,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "266d672c",
+            "reference_crc": "6cc46e45",
+            "symbol": "__kmalloc_cache_noprof"
+          },
+          {
+            "candidate_crc": "760296b1",
+            "reference_crc": "d6ce5659",
+            "symbol": "kmalloc_caches"
+          },
+          {
+            "candidate_crc": "49d10c61",
+            "reference_crc": "d9a13df1",
+            "symbol": "misc_register"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 28,
+        "shared_symbol_count": 28,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zlog_exception",
+      "reference": {
+        "bytes": 28984,
+        "path": "zlog_exception.ko",
+        "sha256": "30948fd9026aa0a33d5602c0a395f8bf89c9aaa717317c4c2866e29ab7cad372",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 28,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 166904,
+        "path": "zlog_test/zlog_test.ko",
+        "sha256": "5c761945f2206ea9ad941a1a95eccb71477d9db9862905ff7ba1d92cf1bd9944",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 24,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 7,
+        "candidate_only_symbols": [
+          "_raw_spin_lock_irqsave",
+          "_raw_spin_unlock_irqrestore",
+          "destroy_workqueue",
+          "disable_delayed_work_sync",
+          "mutex_lock",
+          "mutex_unlock",
+          "zte_misc_unregister_callback"
+        ],
+        "candidate_version_entries": 24,
+        "crc_match_count": 13,
+        "crc_mismatch_count": 4,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "ba6d2f6c",
+            "reference_crc": "22a4e35b",
+            "symbol": "cancel_delayed_work_sync"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "92339a9b",
+            "reference_crc": "bb4f284a",
+            "symbol": "queue_delayed_work_on"
+          },
+          {
+            "candidate_crc": "61afab7e",
+            "reference_crc": "fd820cec",
+            "symbol": "zte_misc_register_callback"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 1,
+        "reference_only_symbols": [
+          "flush_delayed_work"
+        ],
+        "reference_version_entries": 18,
+        "shared_symbol_count": 17,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zlog_test",
+      "reference": {
+        "bytes": 31608,
+        "path": "zlog_test.ko",
+        "sha256": "e595c91cb5ef517c620d362c82eb05bca98cd5726757b9a6cb7cb96a788747e1",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 18,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 331368,
+        "path": "zte_charger_policy/zte_charger_policy.ko",
+        "sha256": "2f87a9fa003ec14c8d2a4ab42f6cea598b99460cae13363c072ec05699093cec",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 44,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 6,
+        "candidate_only_symbols": [
+          "alarm_cancel",
+          "cancel_delayed_work_sync",
+          "destroy_workqueue",
+          "power_supply_register",
+          "power_supply_unregister",
+          "zte_misc_unregister_callback"
+        ],
+        "candidate_version_entries": 44,
+        "crc_match_count": 16,
+        "crc_mismatch_count": 22,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "58997344",
+            "reference_crc": "26d0cf2d",
+            "symbol": "__platform_driver_register"
+          },
+          {
+            "candidate_crc": "788be0c4",
+            "reference_crc": "a2abfdcd",
+            "symbol": "__pm_relax"
+          },
+          {
+            "candidate_crc": "788be0c4",
+            "reference_crc": "a2abfdcd",
+            "symbol": "__pm_stay_awake"
+          },
+          {
+            "candidate_crc": "1445db3f",
+            "reference_crc": "d1263f9d",
+            "symbol": "devm_kmalloc"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "45ed543a",
+            "reference_crc": "fc9f25c0",
+            "symbol": "of_property_read_string"
+          },
+          {
+            "candidate_crc": "4ebccdb7",
+            "reference_crc": "5de0294f",
+            "symbol": "of_property_read_variable_u32_array"
+          },
+          {
+            "candidate_crc": "bd0cdbf7",
+            "reference_crc": "8af50346",
+            "symbol": "platform_driver_unregister"
+          },
+          {
+            "candidate_crc": "f15b050c",
+            "reference_crc": "c5d0024b",
+            "symbol": "power_supply_changed"
+          },
+          {
+            "candidate_crc": "00601e9b",
+            "reference_crc": "4c5ea0f6",
+            "symbol": "power_supply_get_by_name"
+          },
+          {
+            "candidate_crc": "2f1754a4",
+            "reference_crc": "8d332884",
+            "symbol": "power_supply_get_drvdata"
+          },
+          {
+            "candidate_crc": "a3a25682",
+            "reference_crc": "b7cfc328",
+            "symbol": "power_supply_get_property"
+          },
+          {
+            "candidate_crc": "f15b050c",
+            "reference_crc": "c5d0024b",
+            "symbol": "power_supply_put"
+          },
+          {
+            "candidate_crc": "1d343ab5",
+            "reference_crc": "9bda58c6",
+            "symbol": "power_supply_set_property"
+          },
+          {
+            "candidate_crc": "92339a9b",
+            "reference_crc": "bb4f284a",
+            "symbol": "queue_delayed_work_on"
+          },
+          {
+            "candidate_crc": "8ad53b05",
+            "reference_crc": "6f3ab219",
+            "symbol": "wakeup_source_register"
+          },
+          {
+            "candidate_crc": "788be0c4",
+            "reference_crc": "a2abfdcd",
+            "symbol": "wakeup_source_unregister"
+          },
+          {
+            "candidate_crc": "61afab7e",
+            "reference_crc": "fd820cec",
+            "symbol": "zte_misc_register_callback"
+          },
+          {
+            "candidate_crc": "9e2746ce",
+            "reference_crc": "2442e63e",
+            "symbol": "zte_power_supply_get_by_name"
+          },
+          {
+            "candidate_crc": "b8286b5c",
+            "reference_crc": "99e4d443",
+            "symbol": "zte_power_supply_get_property"
+          },
+          {
+            "candidate_crc": "be37a6a1",
+            "reference_crc": "37f3a7b5",
+            "symbol": "zte_power_supply_put"
+          },
+          {
+            "candidate_crc": "3659ace3",
+            "reference_crc": "a1d8d1c7",
+            "symbol": "zte_power_supply_set_property"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 2,
+        "reference_only_symbols": [
+          "devm_kfree",
+          "devm_power_supply_register"
+        ],
+        "reference_version_entries": 40,
+        "shared_symbol_count": 38,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zte_charger_policy",
+      "reference": {
+        "bytes": 68872,
+        "path": "zte_charger_policy.ko",
+        "sha256": "0513da230bbc9b82efacdac8309bbc24f94c9ae40f7faefc617ca7e86bf8316c",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 40,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 395992,
+        "path": "zte_fingerprint/zte_fingerprint.ko",
+        "sha256": "e79cc7305b471d2a94192ef26708bf273c552d78c15c7b24e190a1972dfdde21",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 75,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 2,
+        "candidate_only_symbols": [
+          "devres_open_group",
+          "devres_release_group"
+        ],
+        "candidate_version_entries": 75,
+        "crc_match_count": 27,
+        "crc_mismatch_count": 46,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "120906f6",
+            "reference_crc": "f9414958",
+            "symbol": "__alloc_skb"
+          },
+          {
+            "candidate_crc": "cba1cc76",
+            "reference_crc": "f83c5a93",
+            "symbol": "__netlink_kernel_create"
+          },
+          {
+            "candidate_crc": "a46cebd0",
+            "reference_crc": "6ddde1da",
+            "symbol": "__nlmsg_put"
+          },
+          {
+            "candidate_crc": "ec931d28",
+            "reference_crc": "e99699d5",
+            "symbol": "__of_parse_phandle_with_args"
+          },
+          {
+            "candidate_crc": "58997344",
+            "reference_crc": "26d0cf2d",
+            "symbol": "__platform_driver_register"
+          },
+          {
+            "candidate_crc": "95cd1ec9",
+            "reference_crc": "2805073e",
+            "symbol": "__register_chrdev"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_err"
+          },
+          {
+            "candidate_crc": "ba6d2f6c",
+            "reference_crc": "22a4e35b",
+            "symbol": "cancel_delayed_work_sync"
+          },
+          {
+            "candidate_crc": "dc5f8372",
+            "reference_crc": "934914c3",
+            "symbol": "class_create"
+          },
+          {
+            "candidate_crc": "e66cdaff",
+            "reference_crc": "0eaa09a8",
+            "symbol": "class_destroy"
+          },
+          {
+            "candidate_crc": "bdd865ba",
+            "reference_crc": "ecc3b985",
+            "symbol": "device_create"
+          },
+          {
+            "candidate_crc": "8b487fa5",
+            "reference_crc": "1416903f",
+            "symbol": "device_destroy"
+          },
+          {
+            "candidate_crc": "b18ed447",
+            "reference_crc": "a37d0770",
+            "symbol": "devm_gpio_request"
+          },
+          {
+            "candidate_crc": "d10ee1a9",
+            "reference_crc": "b0d7647e",
+            "symbol": "devm_pinctrl_get"
+          },
+          {
+            "candidate_crc": "cae628c3",
+            "reference_crc": "98863b61",
+            "symbol": "devm_regulator_get"
+          },
+          {
+            "candidate_crc": "cd6e7616",
+            "reference_crc": "a49e2188",
+            "symbol": "gpio_to_desc"
+          },
+          {
+            "candidate_crc": "cf0a82f0",
+            "reference_crc": "ee449b83",
+            "symbol": "gpiod_direction_input"
+          },
+          {
+            "candidate_crc": "c1a43599",
+            "reference_crc": "ffbbe456",
+            "symbol": "gpiod_set_raw_value"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_to_irq"
+          },
+          {
+            "candidate_crc": "aac6c3df",
+            "reference_crc": "853101e3",
+            "symbol": "init_net"
+          },
+          {
+            "candidate_crc": "66117795",
+            "reference_crc": "ea626f72",
+            "symbol": "input_allocate_device"
+          },
+          {
+            "candidate_crc": "8afeee90",
+            "reference_crc": "9c6be304",
+            "symbol": "input_event"
+          },
+          {
+            "candidate_crc": "fa0959b5",
+            "reference_crc": "0b61283a",
+            "symbol": "input_free_device"
+          },
+          {
+            "candidate_crc": "83b2ff0b",
+            "reference_crc": "ce068b64",
+            "symbol": "input_register_device"
+          },
+          {
+            "candidate_crc": "f447e7b4",
+            "reference_crc": "5696d1d0",
+            "symbol": "input_set_capability"
+          },
+          {
+            "candidate_crc": "fa0959b5",
+            "reference_crc": "0b61283a",
+            "symbol": "input_unregister_device"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "d3e18723",
+            "reference_crc": "6bb4d6ba",
+            "symbol": "netlink_kernel_release"
+          },
+          {
+            "candidate_crc": "881cfb14",
+            "reference_crc": "89ebab58",
+            "symbol": "netlink_unicast"
+          },
+          {
+            "candidate_crc": "e010ab8e",
+            "reference_crc": "59a03148",
+            "symbol": "nonseekable_open"
+          },
+          {
+            "candidate_crc": "1c6fbb68",
+            "reference_crc": "8144ad5b",
+            "symbol": "of_count_phandle_with_args"
+          },
+          {
+            "candidate_crc": "8c83d153",
+            "reference_crc": "daefb31f",
+            "symbol": "of_drm_find_panel"
+          },
+          {
+            "candidate_crc": "2c6cfe34",
+            "reference_crc": "08f8b82c",
+            "symbol": "of_get_named_gpio"
+          },
+          {
+            "candidate_crc": "1988207d",
+            "reference_crc": "055dab23",
+            "symbol": "panel_event_notifier_register"
+          },
+          {
+            "candidate_crc": "57bbc774",
+            "reference_crc": "dc3bddd1",
+            "symbol": "panel_event_notifier_unregister"
+          },
+          {
+            "candidate_crc": "d2b70215",
+            "reference_crc": "4a59b739",
+            "symbol": "pinctrl_lookup_state"
+          },
+          {
+            "candidate_crc": "7c2f5040",
+            "reference_crc": "5be6d775",
+            "symbol": "pinctrl_select_state"
+          },
+          {
+            "candidate_crc": "bd0cdbf7",
+            "reference_crc": "8af50346",
+            "symbol": "platform_driver_unregister"
+          },
+          {
+            "candidate_crc": "073dd9d9",
+            "reference_crc": "fc8c6e4e",
+            "symbol": "pm_wakeup_ws_event"
+          },
+          {
+            "candidate_crc": "92339a9b",
+            "reference_crc": "bb4f284a",
+            "symbol": "queue_delayed_work_on"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_disable"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_enable"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_is_enabled"
+          },
+          {
+            "candidate_crc": "14e15a63",
+            "reference_crc": "3334991b",
+            "symbol": "sk_skb_reason_drop"
+          },
+          {
+            "candidate_crc": "788be0c4",
+            "reference_crc": "a2abfdcd",
+            "symbol": "wakeup_source_add"
+          },
+          {
+            "candidate_crc": "788be0c4",
+            "reference_crc": "a2abfdcd",
+            "symbol": "wakeup_source_remove"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 1,
+        "reference_only_symbols": [
+          "gpio_free"
+        ],
+        "reference_version_entries": 74,
+        "shared_symbol_count": 73,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zte_fingerprint",
+      "reference": {
+        "bytes": 62600,
+        "path": "zte_fingerprint.ko",
+        "sha256": "4ad15396f5c4fa1f6153dbb6e469476a9ec437daee186498dce94bc28f7d8675",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 74,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 196472,
+        "path": "zte_imem_info/zte_imem_info.ko",
+        "sha256": "1a733a506ea3853bec428f7482c6633c4744bf50cecdbc21c6d53ac17e9411a3",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 12,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 12,
+        "crc_match_count": 1,
+        "crc_mismatch_count": 11,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "4d0f6ae5",
+            "reference_crc": "730d7351",
+            "symbol": "of_find_compatible_node"
+          },
+          {
+            "candidate_crc": "dfd26a4d",
+            "reference_crc": "e2ff4068",
+            "symbol": "of_iomap"
+          },
+          {
+            "candidate_crc": "b7151959",
+            "reference_crc": "bcb84f5d",
+            "symbol": "proc_create"
+          },
+          {
+            "candidate_crc": "b4d26434",
+            "reference_crc": "17dad4e0",
+            "symbol": "proc_mkdir"
+          },
+          {
+            "candidate_crc": "3da00d6c",
+            "reference_crc": "1b68847f",
+            "symbol": "remove_proc_entry"
+          },
+          {
+            "candidate_crc": "c089a003",
+            "reference_crc": "e22a5996",
+            "symbol": "seq_lseek"
+          },
+          {
+            "candidate_crc": "89604536",
+            "reference_crc": "8b6a8169",
+            "symbol": "seq_printf"
+          },
+          {
+            "candidate_crc": "eef6b5ee",
+            "reference_crc": "6a5ad82b",
+            "symbol": "seq_read"
+          },
+          {
+            "candidate_crc": "8374a689",
+            "reference_crc": "d34d4b7a",
+            "symbol": "single_open"
+          },
+          {
+            "candidate_crc": "27377fe1",
+            "reference_crc": "3486f0ff",
+            "symbol": "single_release"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 12,
+        "shared_symbol_count": 12,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zte_imem_info",
+      "reference": {
+        "bytes": 21336,
+        "path": "zte_imem_info.ko",
+        "sha256": "6a0fff182e40e9676a321e6c55796ed94d382faf3ec1e1999a53e5076ffd3e65",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 12,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 117776,
+        "path": "zte_ir/zte_ir.ko",
+        "sha256": "c407065234817f1f3269b9a70f5777b4be6461a3cd3d2531818a27e59d432966",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 28,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 28,
+        "crc_match_count": 15,
+        "crc_mismatch_count": 13,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "95cd1ec9",
+            "reference_crc": "2805073e",
+            "symbol": "__register_chrdev"
+          },
+          {
+            "candidate_crc": "21739f25",
+            "reference_crc": "cf9fd020",
+            "symbol": "__spi_register_driver"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_err"
+          },
+          {
+            "candidate_crc": "0211b945",
+            "reference_crc": "3e67dfb6",
+            "symbol": "_dev_printk"
+          },
+          {
+            "candidate_crc": "dc5f8372",
+            "reference_crc": "934914c3",
+            "symbol": "class_create"
+          },
+          {
+            "candidate_crc": "e66cdaff",
+            "reference_crc": "0eaa09a8",
+            "symbol": "class_destroy"
+          },
+          {
+            "candidate_crc": "bdd865ba",
+            "reference_crc": "ecc3b985",
+            "symbol": "device_create"
+          },
+          {
+            "candidate_crc": "8b487fa5",
+            "reference_crc": "1416903f",
+            "symbol": "device_destroy"
+          },
+          {
+            "candidate_crc": "fc2a1943",
+            "reference_crc": "7ec07b0d",
+            "symbol": "driver_unregister"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "e010ab8e",
+            "reference_crc": "59a03148",
+            "symbol": "nonseekable_open"
+          },
+          {
+            "candidate_crc": "f1cb1507",
+            "reference_crc": "242f0945",
+            "symbol": "noop_llseek"
+          },
+          {
+            "candidate_crc": "a4a268e5",
+            "reference_crc": "4ad5af94",
+            "symbol": "spi_sync"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 28,
+        "shared_symbol_count": 28,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zte_ir",
+      "reference": {
+        "bytes": 26736,
+        "path": "zte_ir.ko",
+        "sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 28,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 332440,
+        "path": "zte_led/zte_led.ko",
+        "sha256": "8902e95076a8c1571ccae2108a2fd10fc8de11f639b32826f6c8a0ee38d8151b",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 62,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 62,
+        "crc_match_count": 26,
+        "crc_mismatch_count": 36,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "266d672c",
+            "reference_crc": "6cc46e45",
+            "symbol": "__kmalloc_cache_noprof"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_err"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_info"
+          },
+          {
+            "candidate_crc": "963deaae",
+            "reference_crc": "a792bbd4",
+            "symbol": "devm_free_irq"
+          },
+          {
+            "candidate_crc": "e7fd1854",
+            "reference_crc": "ffa395f1",
+            "symbol": "devm_gpio_request_one"
+          },
+          {
+            "candidate_crc": "c0d1070f",
+            "reference_crc": "963fe25e",
+            "symbol": "devm_kfree"
+          },
+          {
+            "candidate_crc": "1445db3f",
+            "reference_crc": "d1263f9d",
+            "symbol": "devm_kmalloc"
+          },
+          {
+            "candidate_crc": "d10ee1a9",
+            "reference_crc": "b0d7647e",
+            "symbol": "devm_pinctrl_get"
+          },
+          {
+            "candidate_crc": "ccb621e1",
+            "reference_crc": "4a2e74aa",
+            "symbol": "devm_pinctrl_put"
+          },
+          {
+            "candidate_crc": "4425203c",
+            "reference_crc": "4683501f",
+            "symbol": "devm_request_threaded_irq"
+          },
+          {
+            "candidate_crc": "cd6e7616",
+            "reference_crc": "a49e2188",
+            "symbol": "gpio_to_desc"
+          },
+          {
+            "candidate_crc": "76ddeae0",
+            "reference_crc": "107cc0bb",
+            "symbol": "gpiod_direction_output_raw"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_get_raw_value"
+          },
+          {
+            "candidate_crc": "c1a43599",
+            "reference_crc": "ffbbe456",
+            "symbol": "gpiod_set_raw_value_cansleep"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_to_irq"
+          },
+          {
+            "candidate_crc": "cb788097",
+            "reference_crc": "ef821497",
+            "symbol": "i2c_del_driver"
+          },
+          {
+            "candidate_crc": "7230141c",
+            "reference_crc": "6f0760fb",
+            "symbol": "i2c_register_driver"
+          },
+          {
+            "candidate_crc": "c1dc028f",
+            "reference_crc": "3d552686",
+            "symbol": "i2c_transfer_buffer_flags"
+          },
+          {
+            "candidate_crc": "760296b1",
+            "reference_crc": "d6ce5659",
+            "symbol": "kmalloc_caches"
+          },
+          {
+            "candidate_crc": "27fd50b2",
+            "reference_crc": "7672ba8d",
+            "symbol": "kthread_create_on_node"
+          },
+          {
+            "candidate_crc": "87748dfe",
+            "reference_crc": "3a6fd135",
+            "symbol": "led_classdev_register_ext"
+          },
+          {
+            "candidate_crc": "cbcc00dd",
+            "reference_crc": "25b665b6",
+            "symbol": "led_classdev_unregister"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "2c6cfe34",
+            "reference_crc": "08f8b82c",
+            "symbol": "of_get_named_gpio"
+          },
+          {
+            "candidate_crc": "9c1b9f02",
+            "reference_crc": "f2308994",
+            "symbol": "of_get_next_child"
+          },
+          {
+            "candidate_crc": "45ed543a",
+            "reference_crc": "fc9f25c0",
+            "symbol": "of_property_read_string"
+          },
+          {
+            "candidate_crc": "4ebccdb7",
+            "reference_crc": "5de0294f",
+            "symbol": "of_property_read_variable_u32_array"
+          },
+          {
+            "candidate_crc": "d2b70215",
+            "reference_crc": "4a59b739",
+            "symbol": "pinctrl_lookup_state"
+          },
+          {
+            "candidate_crc": "7c2f5040",
+            "reference_crc": "5be6d775",
+            "symbol": "pinctrl_select_state"
+          },
+          {
+            "candidate_crc": "b7151959",
+            "reference_crc": "bcb84f5d",
+            "symbol": "proc_create"
+          },
+          {
+            "candidate_crc": "3da00d6c",
+            "reference_crc": "1b68847f",
+            "symbol": "remove_proc_entry"
+          },
+          {
+            "candidate_crc": "1a09ef8f",
+            "reference_crc": "69d48229",
+            "symbol": "request_firmware"
+          },
+          {
+            "candidate_crc": "2933e3d1",
+            "reference_crc": "19cf6b96",
+            "symbol": "request_firmware_nowait"
+          },
+          {
+            "candidate_crc": "21475af2",
+            "reference_crc": "3ee3b24e",
+            "symbol": "sysfs_create_group"
+          },
+          {
+            "candidate_crc": "0339dbfa",
+            "reference_crc": "e6c16e7a",
+            "symbol": "sysfs_remove_group"
+          },
+          {
+            "candidate_crc": "cd297f27",
+            "reference_crc": "b40d9875",
+            "symbol": "wake_up_process"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 62,
+        "shared_symbol_count": 62,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zte_led",
+      "reference": {
+        "bytes": 99424,
+        "path": "zte_led.ko",
+        "sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 62,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 265040,
+        "path": "zte_misc/zte_misc.ko",
+        "sha256": "4397e8fcd4880b10e2af32a32d361708f2c227c2c135840750061730f4ea8f8c",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 37,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 10,
+        "candidate_only_symbols": [
+          "__kmalloc_cache_noprof",
+          "__srcu_read_lock",
+          "__srcu_read_unlock",
+          "delayed_work_timer_fn",
+          "kfree",
+          "kmalloc_caches",
+          "mem_alloc_profiling_key",
+          "mutex_lock",
+          "mutex_unlock",
+          "synchronize_srcu"
+        ],
+        "candidate_version_entries": 37,
+        "crc_match_count": 13,
+        "crc_mismatch_count": 14,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "58997344",
+            "reference_crc": "26d0cf2d",
+            "symbol": "__platform_driver_register"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_warn"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "111ba76e",
+            "reference_crc": "bcf52949",
+            "symbol": "of_find_node_opts_by_path"
+          },
+          {
+            "candidate_crc": "75abbb63",
+            "reference_crc": "9a0c7532",
+            "symbol": "of_find_property"
+          },
+          {
+            "candidate_crc": "2c6cfe34",
+            "reference_crc": "08f8b82c",
+            "symbol": "of_get_named_gpio"
+          },
+          {
+            "candidate_crc": "9c1b9f02",
+            "reference_crc": "f2308994",
+            "symbol": "of_get_next_child"
+          },
+          {
+            "candidate_crc": "fe63d2cc",
+            "reference_crc": "25eb83ce",
+            "symbol": "of_get_property"
+          },
+          {
+            "candidate_crc": "45ed543a",
+            "reference_crc": "fc9f25c0",
+            "symbol": "of_property_read_string"
+          },
+          {
+            "candidate_crc": "1c5c0483",
+            "reference_crc": "fc32a8b7",
+            "symbol": "param_ops_int"
+          },
+          {
+            "candidate_crc": "bd0cdbf7",
+            "reference_crc": "8af50346",
+            "symbol": "platform_driver_unregister"
+          },
+          {
+            "candidate_crc": "00601e9b",
+            "reference_crc": "4c5ea0f6",
+            "symbol": "power_supply_get_by_name"
+          },
+          {
+            "candidate_crc": "a3a25682",
+            "reference_crc": "b7cfc328",
+            "symbol": "power_supply_get_property"
+          },
+          {
+            "candidate_crc": "f15b050c",
+            "reference_crc": "c5d0024b",
+            "symbol": "power_supply_put"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 27,
+        "shared_symbol_count": 27,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zte_misc",
+      "reference": {
+        "bytes": 37816,
+        "path": "zte_misc.ko",
+        "sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 27,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 282728,
+        "path": "zte_power_supply/zte_power_supply.ko",
+        "sha256": "8262839ec50992385ccab55fb815dc5aa84d4acbd1845719c7883b41450810c0",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 66,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 66,
+        "crc_match_count": 31,
+        "crc_mismatch_count": 35,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "d97dbfc4",
+            "reference_crc": "6ac151d5",
+            "symbol": "__devres_alloc_node"
+          },
+          {
+            "candidate_crc": "266d672c",
+            "reference_crc": "6cc46e45",
+            "symbol": "__kmalloc_cache_noprof"
+          },
+          {
+            "candidate_crc": "ec931d28",
+            "reference_crc": "e99699d5",
+            "symbol": "__of_parse_phandle_with_args"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_err"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_info"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_warn"
+          },
+          {
+            "candidate_crc": "ba6d2f6c",
+            "reference_crc": "22a4e35b",
+            "symbol": "cancel_delayed_work_sync"
+          },
+          {
+            "candidate_crc": "dc5f8372",
+            "reference_crc": "934914c3",
+            "symbol": "class_create"
+          },
+          {
+            "candidate_crc": "e66cdaff",
+            "reference_crc": "0eaa09a8",
+            "symbol": "class_destroy"
+          },
+          {
+            "candidate_crc": "6ea4a91b",
+            "reference_crc": "1dd811f7",
+            "symbol": "class_find_device"
+          },
+          {
+            "candidate_crc": "bac50d1e",
+            "reference_crc": "5d1a6a97",
+            "symbol": "class_for_each_device"
+          },
+          {
+            "candidate_crc": "0ac9412a",
+            "reference_crc": "d18d4c79",
+            "symbol": "dev_set_name"
+          },
+          {
+            "candidate_crc": "58db2c7e",
+            "reference_crc": "11d13a8c",
+            "symbol": "device_add"
+          },
+          {
+            "candidate_crc": "498bbc2e",
+            "reference_crc": "2aa807c4",
+            "symbol": "device_initialize"
+          },
+          {
+            "candidate_crc": "a71696c5",
+            "reference_crc": "07ce4252",
+            "symbol": "device_set_wakeup_capable"
+          },
+          {
+            "candidate_crc": "498bbc2e",
+            "reference_crc": "2aa807c4",
+            "symbol": "device_unregister"
+          },
+          {
+            "candidate_crc": "0ce73b9f",
+            "reference_crc": "27603da2",
+            "symbol": "device_wakeup_disable"
+          },
+          {
+            "candidate_crc": "b626596a",
+            "reference_crc": "036fbc53",
+            "symbol": "device_wakeup_enable"
+          },
+          {
+            "candidate_crc": "c0d1070f",
+            "reference_crc": "963fe25e",
+            "symbol": "devm_kfree"
+          },
+          {
+            "candidate_crc": "1445db3f",
+            "reference_crc": "d1263f9d",
+            "symbol": "devm_kmalloc"
+          },
+          {
+            "candidate_crc": "daee0cf8",
+            "reference_crc": "38248392",
+            "symbol": "devres_add"
+          },
+          {
+            "candidate_crc": "760296b1",
+            "reference_crc": "d6ce5659",
+            "symbol": "kmalloc_caches"
+          },
+          {
+            "candidate_crc": "81bb3f68",
+            "reference_crc": "4c68a99a",
+            "symbol": "kobject_uevent"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "b5a8a2f9",
+            "reference_crc": "a0e974c0",
+            "symbol": "of_fwnode_ops"
+          },
+          {
+            "candidate_crc": "fe63d2cc",
+            "reference_crc": "25eb83ce",
+            "symbol": "of_get_property"
+          },
+          {
+            "candidate_crc": "fd0e7d8e",
+            "reference_crc": "a657ffb0",
+            "symbol": "of_property_count_elems_of_size"
+          },
+          {
+            "candidate_crc": "45ed543a",
+            "reference_crc": "fc9f25c0",
+            "symbol": "of_property_read_string"
+          },
+          {
+            "candidate_crc": "4ebccdb7",
+            "reference_crc": "5de0294f",
+            "symbol": "of_property_read_variable_u32_array"
+          },
+          {
+            "candidate_crc": "0ce73b9f",
+            "reference_crc": "27603da2",
+            "symbol": "pm_relax"
+          },
+          {
+            "candidate_crc": "0ce73b9f",
+            "reference_crc": "27603da2",
+            "symbol": "pm_stay_awake"
+          },
+          {
+            "candidate_crc": "498bbc2e",
+            "reference_crc": "2aa807c4",
+            "symbol": "put_device"
+          },
+          {
+            "candidate_crc": "92339a9b",
+            "reference_crc": "bb4f284a",
+            "symbol": "queue_delayed_work_on"
+          },
+          {
+            "candidate_crc": "424f0879",
+            "reference_crc": "ecdc1112",
+            "symbol": "sysfs_create_link"
+          },
+          {
+            "candidate_crc": "4b7d46ff",
+            "reference_crc": "17778c56",
+            "symbol": "sysfs_remove_link"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 66,
+        "shared_symbol_count": 66,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zte_power_supply",
+      "reference": {
+        "bytes": 63352,
+        "path": "zte_power_supply.ko",
+        "sha256": "2ae6f7615c9a4fea48a84fb2595d2f52dd049c11749b7cd2a3d9037dfcd813e8",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 66,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 221584,
+        "path": "zte_ramdisk_reboot/zte_ramdisk_reboot.ko",
+        "sha256": "1f027cf0fab9269141d722b225b04bfea688add1d28577ba1cbd03543e388892",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 30,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 30,
+        "crc_match_count": 14,
+        "crc_mismatch_count": 16,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "ec931d28",
+            "reference_crc": "e99699d5",
+            "symbol": "__of_parse_phandle_with_args"
+          },
+          {
+            "candidate_crc": "58997344",
+            "reference_crc": "26d0cf2d",
+            "symbol": "__platform_driver_register"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_err"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_info"
+          },
+          {
+            "candidate_crc": "cafe561b",
+            "reference_crc": "6d7dac4a",
+            "symbol": "devm_ioremap_wc"
+          },
+          {
+            "candidate_crc": "0721c3e3",
+            "reference_crc": "5fdac2f7",
+            "symbol": "devm_iounmap"
+          },
+          {
+            "candidate_crc": "1445db3f",
+            "reference_crc": "d1263f9d",
+            "symbol": "devm_kmalloc"
+          },
+          {
+            "candidate_crc": "b4f2cf3c",
+            "reference_crc": "45e1f39a",
+            "symbol": "kernel_kobj"
+          },
+          {
+            "candidate_crc": "f8f94d15",
+            "reference_crc": "1291a453",
+            "symbol": "kobject_del"
+          },
+          {
+            "candidate_crc": "055848b2",
+            "reference_crc": "dcf6bcc3",
+            "symbol": "kobject_init_and_add"
+          },
+          {
+            "candidate_crc": "f8f94d15",
+            "reference_crc": "1291a453",
+            "symbol": "kobject_put"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "5770cdb3",
+            "reference_crc": "8ac07a09",
+            "symbol": "nvmem_cell_get"
+          },
+          {
+            "candidate_crc": "7ee73bd7",
+            "reference_crc": "1dec9274",
+            "symbol": "of_reserved_mem_lookup"
+          },
+          {
+            "candidate_crc": "bd0cdbf7",
+            "reference_crc": "8af50346",
+            "symbol": "platform_driver_unregister"
+          },
+          {
+            "candidate_crc": "21475af2",
+            "reference_crc": "3ee3b24e",
+            "symbol": "sysfs_create_group"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 30,
+        "shared_symbol_count": 30,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zte_ramdisk_reboot",
+      "reference": {
+        "bytes": 26464,
+        "path": "zte_ramdisk_reboot.ko",
+        "sha256": "598d5862b03a7f1fdc60318ca53fb6837716662c591991390e6f946aafb2d740",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 30,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 243160,
+        "path": "zte_reboot_ext/zte_reboot_ext.ko",
+        "sha256": "42ef53dce4e2b7decf091877ef395b35250045aae0dd159f21a526d6002672e0",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 32,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 32,
+        "crc_match_count": 20,
+        "crc_mismatch_count": 12,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "58997344",
+            "reference_crc": "26d0cf2d",
+            "symbol": "__platform_driver_register"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_err"
+          },
+          {
+            "candidate_crc": "4a35b4cb",
+            "reference_crc": "6b10178d",
+            "symbol": "_dev_info"
+          },
+          {
+            "candidate_crc": "1445db3f",
+            "reference_crc": "d1263f9d",
+            "symbol": "devm_kmalloc"
+          },
+          {
+            "candidate_crc": "b4f2cf3c",
+            "reference_crc": "45e1f39a",
+            "symbol": "kernel_kobj"
+          },
+          {
+            "candidate_crc": "f8f94d15",
+            "reference_crc": "1291a453",
+            "symbol": "kobject_del"
+          },
+          {
+            "candidate_crc": "055848b2",
+            "reference_crc": "dcf6bcc3",
+            "symbol": "kobject_init_and_add"
+          },
+          {
+            "candidate_crc": "f8f94d15",
+            "reference_crc": "1291a453",
+            "symbol": "kobject_put"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "5770cdb3",
+            "reference_crc": "8ac07a09",
+            "symbol": "nvmem_cell_get"
+          },
+          {
+            "candidate_crc": "bd0cdbf7",
+            "reference_crc": "8af50346",
+            "symbol": "platform_driver_unregister"
+          },
+          {
+            "candidate_crc": "21475af2",
+            "reference_crc": "3ee3b24e",
+            "symbol": "sysfs_create_group"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 32,
+        "shared_symbol_count": 32,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zte_reboot_ext",
+      "reference": {
+        "bytes": 29648,
+        "path": "zte_reboot_ext.ko",
+        "sha256": "1e5b8e9e91f304236802d52a316570f6649b8f504b58558b28909d48c62d910f",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 32,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 245368,
+        "path": "zte_sensor_sensitivity/zte_sensor_sensitivity.ko",
+        "sha256": "0a026041dc5dbff0d0ef21881398cdb2bd943b51b683d797a7c8b6eb80566d45",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 19,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 19,
+        "crc_match_count": 10,
+        "crc_mismatch_count": 9,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "266d672c",
+            "reference_crc": "6cc46e45",
+            "symbol": "__kmalloc_cache_noprof"
+          },
+          {
+            "candidate_crc": "dc5f8372",
+            "reference_crc": "934914c3",
+            "symbol": "class_create"
+          },
+          {
+            "candidate_crc": "e66cdaff",
+            "reference_crc": "0eaa09a8",
+            "symbol": "class_destroy"
+          },
+          {
+            "candidate_crc": "bdd865ba",
+            "reference_crc": "ecc3b985",
+            "symbol": "device_create"
+          },
+          {
+            "candidate_crc": "5bb232f5",
+            "reference_crc": "4aef3c59",
+            "symbol": "device_create_file"
+          },
+          {
+            "candidate_crc": "8b487fa5",
+            "reference_crc": "1416903f",
+            "symbol": "device_destroy"
+          },
+          {
+            "candidate_crc": "713049b8",
+            "reference_crc": "7d5c30f5",
+            "symbol": "device_remove_file"
+          },
+          {
+            "candidate_crc": "760296b1",
+            "reference_crc": "d6ce5659",
+            "symbol": "kmalloc_caches"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 19,
+        "shared_symbol_count": 19,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zte_sensor_sensitivity",
+      "reference": {
+        "bytes": 33976,
+        "path": "zte_sensor_sensitivity.ko",
+        "sha256": "1f1340bea19dddf3aa5d5b48028c47611f8a222f025b43dde883950573c64032",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 19,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 328352,
+        "path": "zte_stats_info/zte_stats_info.ko",
+        "sha256": "62e8d2607d53dd8079bff1340aac4381450599ddc7ed46ab9e2a12794f4f22c1",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 45,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 0,
+        "candidate_only_symbols": [],
+        "candidate_version_entries": 45,
+        "crc_match_count": 27,
+        "crc_mismatch_count": 18,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "120906f6",
+            "reference_crc": "f9414958",
+            "symbol": "__alloc_skb"
+          },
+          {
+            "candidate_crc": "8c3dc1df",
+            "reference_crc": "dfe44c00",
+            "symbol": "__kmalloc_cache_node_noprof"
+          },
+          {
+            "candidate_crc": "364ff06a",
+            "reference_crc": "e7ef3ab0",
+            "symbol": "__put_task_struct"
+          },
+          {
+            "candidate_crc": "c228a75f",
+            "reference_crc": "41b47910",
+            "symbol": "__task_pid_nr_ns"
+          },
+          {
+            "candidate_crc": "40065586",
+            "reference_crc": "2c7840a3",
+            "symbol": "find_task_by_vpid"
+          },
+          {
+            "candidate_crc": "d1e5ee3b",
+            "reference_crc": "576db919",
+            "symbol": "genl_register_family"
+          },
+          {
+            "candidate_crc": "96fd93e6",
+            "reference_crc": "a1bf231c",
+            "symbol": "genlmsg_put"
+          },
+          {
+            "candidate_crc": "730b4a23",
+            "reference_crc": "10eaf655",
+            "symbol": "get_task_mm"
+          },
+          {
+            "candidate_crc": "70046973",
+            "reference_crc": "d8aa61dc",
+            "symbol": "init_pid_ns"
+          },
+          {
+            "candidate_crc": "760296b1",
+            "reference_crc": "d6ce5659",
+            "symbol": "kmalloc_caches"
+          },
+          {
+            "candidate_crc": "663ebea2",
+            "reference_crc": "cae20767",
+            "symbol": "mmput"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "881cfb14",
+            "reference_crc": "89ebab58",
+            "symbol": "netlink_unicast"
+          },
+          {
+            "candidate_crc": "d92ea852",
+            "reference_crc": "d7e32719",
+            "symbol": "nla_put"
+          },
+          {
+            "candidate_crc": "d1c38163",
+            "reference_crc": "310e773d",
+            "symbol": "nla_reserve_64bit"
+          },
+          {
+            "candidate_crc": "14e15a63",
+            "reference_crc": "3334991b",
+            "symbol": "sk_skb_reason_drop"
+          },
+          {
+            "candidate_crc": "969b0359",
+            "reference_crc": "ea528e68",
+            "symbol": "skb_trim"
+          },
+          {
+            "candidate_crc": "01262f7f",
+            "reference_crc": "7f885795",
+            "symbol": "task_active_pid_ns"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 0,
+        "reference_only_symbols": [],
+        "reference_version_entries": 45,
+        "shared_symbol_count": 45,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zte_stats_info",
+      "reference": {
+        "bytes": 27008,
+        "path": "zte_stats_info.ko",
+        "sha256": "20f5f60ddbdc5412de08a5ec0a62d34bfe3dd8cebba0cb54cda6ffc7bdb64d96",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 45,
+        "version_format": "extended"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 7276320,
+        "path": "zte_tpd/zte_tpd.ko",
+        "sha256": "05169eb97da2317d87b6921c946bd3970d3d111c4ba708a04378668a99d1e251",
+        "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 161,
+        "version_format": "extended"
+      },
+      "comparison": {
+        "candidate_only_symbol_count": 9,
+        "candidate_only_symbols": [
+          "_raw_spin_lock_irqsave",
+          "_raw_spin_unlock_irqrestore",
+          "misc_deregister",
+          "of_device_is_compatible",
+          "platform_device_put",
+          "power_supply_put",
+          "power_supply_unreg_notifier",
+          "proc_remove",
+          "refcount_warn_saturate"
+        ],
+        "candidate_version_entries": 161,
+        "crc_match_count": 77,
+        "crc_mismatch_count": 75,
+        "crc_mismatches": [
+          {
+            "candidate_crc": "266d672c",
+            "reference_crc": "6cc46e45",
+            "symbol": "__kmalloc_cache_noprof"
+          },
+          {
+            "candidate_crc": "ec931d28",
+            "reference_crc": "e99699d5",
+            "symbol": "__of_parse_phandle_with_args"
+          },
+          {
+            "candidate_crc": "58997344",
+            "reference_crc": "26d0cf2d",
+            "symbol": "__platform_driver_register"
+          },
+          {
+            "candidate_crc": "21739f25",
+            "reference_crc": "cf9fd020",
+            "symbol": "__spi_register_driver"
+          },
+          {
+            "candidate_crc": "ba6d2f6c",
+            "reference_crc": "22a4e35b",
+            "symbol": "cancel_delayed_work_sync"
+          },
+          {
+            "candidate_crc": "fa855fab",
+            "reference_crc": "67805d93",
+            "symbol": "cdev_add"
+          },
+          {
+            "candidate_crc": "f97173b5",
+            "reference_crc": "0d26250f",
+            "symbol": "cdev_del"
+          },
+          {
+            "candidate_crc": "44f7075e",
+            "reference_crc": "c6764f2d",
+            "symbol": "cdev_init"
+          },
+          {
+            "candidate_crc": "dc5f8372",
+            "reference_crc": "934914c3",
+            "symbol": "class_create"
+          },
+          {
+            "candidate_crc": "e66cdaff",
+            "reference_crc": "0eaa09a8",
+            "symbol": "class_destroy"
+          },
+          {
+            "candidate_crc": "bdd865ba",
+            "reference_crc": "ecc3b985",
+            "symbol": "device_create"
+          },
+          {
+            "candidate_crc": "8b487fa5",
+            "reference_crc": "1416903f",
+            "symbol": "device_destroy"
+          },
+          {
+            "candidate_crc": "a71696c5",
+            "reference_crc": "07ce4252",
+            "symbol": "device_set_wakeup_capable"
+          },
+          {
+            "candidate_crc": "b626596a",
+            "reference_crc": "036fbc53",
+            "symbol": "device_wakeup_enable"
+          },
+          {
+            "candidate_crc": "963deaae",
+            "reference_crc": "a792bbd4",
+            "symbol": "devm_free_irq"
+          },
+          {
+            "candidate_crc": "41b81ae5",
+            "reference_crc": "837323f0",
+            "symbol": "devm_input_allocate_device"
+          },
+          {
+            "candidate_crc": "c0d1070f",
+            "reference_crc": "963fe25e",
+            "symbol": "devm_kfree"
+          },
+          {
+            "candidate_crc": "1445db3f",
+            "reference_crc": "d1263f9d",
+            "symbol": "devm_kmalloc"
+          },
+          {
+            "candidate_crc": "cae628c3",
+            "reference_crc": "98863b61",
+            "symbol": "devm_regulator_get"
+          },
+          {
+            "candidate_crc": "51a622eb",
+            "reference_crc": "41d4be7f",
+            "symbol": "devm_regulator_put"
+          },
+          {
+            "candidate_crc": "4425203c",
+            "reference_crc": "4683501f",
+            "symbol": "devm_request_threaded_irq"
+          },
+          {
+            "candidate_crc": "fc2a1943",
+            "reference_crc": "7ec07b0d",
+            "symbol": "driver_unregister"
+          },
+          {
+            "candidate_crc": "cd6e7616",
+            "reference_crc": "a49e2188",
+            "symbol": "gpio_to_desc"
+          },
+          {
+            "candidate_crc": "cf0a82f0",
+            "reference_crc": "ee449b83",
+            "symbol": "gpiod_direction_input"
+          },
+          {
+            "candidate_crc": "76ddeae0",
+            "reference_crc": "107cc0bb",
+            "symbol": "gpiod_direction_output_raw"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_get_raw_value"
+          },
+          {
+            "candidate_crc": "c1a43599",
+            "reference_crc": "ffbbe456",
+            "symbol": "gpiod_set_raw_value"
+          },
+          {
+            "candidate_crc": "736db730",
+            "reference_crc": "8fdfd4d8",
+            "symbol": "gpiod_to_irq"
+          },
+          {
+            "candidate_crc": "8afeee90",
+            "reference_crc": "9c6be304",
+            "symbol": "input_event"
+          },
+          {
+            "candidate_crc": "fa0959b5",
+            "reference_crc": "0b61283a",
+            "symbol": "input_free_device"
+          },
+          {
+            "candidate_crc": "da22d89a",
+            "reference_crc": "85a5242d",
+            "symbol": "input_mt_init_slots"
+          },
+          {
+            "candidate_crc": "b38499e5",
+            "reference_crc": "61e6a0fd",
+            "symbol": "input_mt_report_slot_state"
+          },
+          {
+            "candidate_crc": "83b2ff0b",
+            "reference_crc": "ce068b64",
+            "symbol": "input_register_device"
+          },
+          {
+            "candidate_crc": "dce386f1",
+            "reference_crc": "7c3a820b",
+            "symbol": "input_set_abs_params"
+          },
+          {
+            "candidate_crc": "f447e7b4",
+            "reference_crc": "5696d1d0",
+            "symbol": "input_set_capability"
+          },
+          {
+            "candidate_crc": "fa0959b5",
+            "reference_crc": "0b61283a",
+            "symbol": "input_unregister_device"
+          },
+          {
+            "candidate_crc": "760296b1",
+            "reference_crc": "d6ce5659",
+            "symbol": "kmalloc_caches"
+          },
+          {
+            "candidate_crc": "c6e98b8a",
+            "reference_crc": "3e531720",
+            "symbol": "kobject_create_and_add"
+          },
+          {
+            "candidate_crc": "f8f94d15",
+            "reference_crc": "1291a453",
+            "symbol": "kobject_put"
+          },
+          {
+            "candidate_crc": "58d1587d",
+            "reference_crc": "37679765",
+            "symbol": "kobject_uevent_env"
+          },
+          {
+            "candidate_crc": "49d10c61",
+            "reference_crc": "d9a13df1",
+            "symbol": "misc_register"
+          },
+          {
+            "candidate_crc": "92339a9b",
+            "reference_crc": "bb4f284a",
+            "symbol": "mod_delayed_work_on"
+          },
+          {
+            "candidate_crc": "de6485ed",
+            "reference_crc": "e976b219",
+            "symbol": "module_layout"
+          },
+          {
+            "candidate_crc": "1c6fbb68",
+            "reference_crc": "8144ad5b",
+            "symbol": "of_count_phandle_with_args"
+          },
+          {
+            "candidate_crc": "8c83d153",
+            "reference_crc": "daefb31f",
+            "symbol": "of_drm_find_panel"
+          },
+          {
+            "candidate_crc": "75abbb63",
+            "reference_crc": "9a0c7532",
+            "symbol": "of_find_property"
+          },
+          {
+            "candidate_crc": "2c6cfe34",
+            "reference_crc": "08f8b82c",
+            "symbol": "of_get_named_gpio"
+          },
+          {
+            "candidate_crc": "45ed543a",
+            "reference_crc": "fc9f25c0",
+            "symbol": "of_property_read_string"
+          },
+          {
+            "candidate_crc": "4ebccdb7",
+            "reference_crc": "5de0294f",
+            "symbol": "of_property_read_variable_u32_array"
+          },
+          {
+            "candidate_crc": "1988207d",
+            "reference_crc": "055dab23",
+            "symbol": "panel_event_notifier_register"
+          },
+          {
+            "candidate_crc": "57bbc774",
+            "reference_crc": "dc3bddd1",
+            "symbol": "panel_event_notifier_unregister"
+          },
+          {
+            "candidate_crc": "1a1478f3",
+            "reference_crc": "f64980e1",
+            "symbol": "platform_device_add"
+          },
+          {
+            "candidate_crc": "af4da3a2",
+            "reference_crc": "93062418",
+            "symbol": "platform_device_alloc"
+          },
+          {
+            "candidate_crc": "1a1478f3",
+            "reference_crc": "f64980e1",
+            "symbol": "platform_device_register"
+          },
+          {
+            "candidate_crc": "cf7ab190",
+            "reference_crc": "34abe26a",
+            "symbol": "platform_device_unregister"
+          },
+          {
+            "candidate_crc": "bd0cdbf7",
+            "reference_crc": "8af50346",
+            "symbol": "platform_driver_unregister"
+          },
+          {
+            "candidate_crc": "0ce73b9f",
+            "reference_crc": "27603da2",
+            "symbol": "pm_relax"
+          },
+          {
+            "candidate_crc": "0ce73b9f",
+            "reference_crc": "27603da2",
+            "symbol": "pm_stay_awake"
+          },
+          {
+            "candidate_crc": "073dd9d9",
+            "reference_crc": "fc8c6e4e",
+            "symbol": "pm_wakeup_ws_event"
+          },
+          {
+            "candidate_crc": "00601e9b",
+            "reference_crc": "4c5ea0f6",
+            "symbol": "power_supply_get_by_name"
+          },
+          {
+            "candidate_crc": "b7151959",
+            "reference_crc": "bcb84f5d",
+            "symbol": "proc_create"
+          },
+          {
+            "candidate_crc": "b4d26434",
+            "reference_crc": "17dad4e0",
+            "symbol": "proc_mkdir"
+          },
+          {
+            "candidate_crc": "92339a9b",
+            "reference_crc": "bb4f284a",
+            "symbol": "queue_delayed_work_on"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_disable"
+          },
+          {
+            "candidate_crc": "8a189605",
+            "reference_crc": "3d3e5d40",
+            "symbol": "regulator_enable"
+          },
+          {
+            "candidate_crc": "40fda619",
+            "reference_crc": "04a0a438",
+            "symbol": "remap_pfn_range"
+          },
+          {
+            "candidate_crc": "1a09ef8f",
+            "reference_crc": "69d48229",
+            "symbol": "request_firmware"
+          },
+          {
+            "candidate_crc": "375bc02f",
+            "reference_crc": "b14dbc0e",
+            "symbol": "spi_setup"
+          },
+          {
+            "candidate_crc": "a4a268e5",
+            "reference_crc": "4ad5af94",
+            "symbol": "spi_sync"
+          },
+          {
+            "candidate_crc": "21ff4a19",
+            "reference_crc": "b23e52fc",
+            "symbol": "sysfs_create_bin_file"
+          },
+          {
+            "candidate_crc": "21475af2",
+            "reference_crc": "3ee3b24e",
+            "symbol": "sysfs_create_group"
+          },
+          {
+            "candidate_crc": "5a41dd94",
+            "reference_crc": "77350175",
+            "symbol": "sysfs_remove_bin_file"
+          },
+          {
+            "candidate_crc": "0339dbfa",
+            "reference_crc": "e6c16e7a",
+            "symbol": "sysfs_remove_group"
+          },
+          {
+            "candidate_crc": "788be0c4",
+            "reference_crc": "a2abfdcd",
+            "symbol": "wakeup_source_add"
+          },
+          {
+            "candidate_crc": "788be0c4",
+            "reference_crc": "a2abfdcd",
+            "symbol": "wakeup_source_remove"
+          }
+        ],
+        "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+        "identity_matches": true,
+        "module_layout": {
+          "candidate_crc": "de6485ed",
+          "matches": false,
+          "reference_crc": "e976b219"
+        },
+        "reference_only_symbol_count": 1,
+        "reference_only_symbols": [
+          "remove_proc_entry"
+        ],
+        "reference_version_entries": 153,
+        "shared_symbol_count": 152,
+        "vermagic_matches": false
+      },
+      "decision": "INCOMPATIBLE_WITH_REFERENCE_ABI",
+      "module_name": "zte_tpd",
+      "reference": {
+        "bytes": 633536,
+        "path": "zte_tpd.ko",
+        "sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+        "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+        "version_entry_count": 153,
+        "version_format": "extended"
+      }
+    }
+  ],
+  "reference_root_label": "legacy reference_modules/full_vendor_boot",
+  "schema": "nx809j.curated-module-kmi-triage.v1",
+  "scope": "Read-only comparison of each curated module's ELF identity and modversion CRCs against the same-named full_vendor_boot stock .ko. A match is only agreement with that supplied stock artifact; it does not prove compatibility with an independently identified running kernel or semantic equivalence.",
+  "summary": {
+    "candidate_count": 24,
+    "incompatible_with_reference_abi": 24,
+    "matches_reference_abi": 0,
+    "paired_count": 24,
+    "unknown": 0
+  },
+  "tools": {
+    "name": "audit_curated_module_kmi_corpus.py",
+    "single_module_auditor": {
+      "path": "tools/migration/audit_module_kmi_compatibility.py",
+      "source_sha256": "37d6f76c7ca2dfb7d4fd355808f647154a08ee5d0c7b0aff34535ebac5f7854c"
+    },
+    "source_sha256": "e056b12b35607d9c56132eaec5d30bf1e3cc8db702de4d16fed6631e0cf40f11",
+    "version": "1.0.0"
+  }
+}

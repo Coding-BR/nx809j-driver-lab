@@ -1,0 +1,222 @@
+{
+  "schema": "nx809j.device-stock-module-hash-audit.v1",
+  "generated_utc": "2026-11-29T11:30:47.7626086+00:00",
+  "device": {
+    "Model": "NX809J",
+    "BuildType": "userdebug",
+    "AndroidRelease": "16",
+    "KernelRelease": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k"
+  },
+  "tool": {
+    "repository": "nx809j-driver-lab-mcp",
+    "commit": "debac0694dc223b43c2a0688e43bcd2209f6fa22",
+    "api": "Nx809jDevice.RunRootCommandAsync",
+    "command": "sha256sum \u003Cpath\u003E"
+  },
+  "source_comparison": {
+    "report": "docs/migration/reviews/docker-curated-module-kmi-triage-2026-11-29.json",
+    "all_candidate_and_stock_map_hashes_match": true
+  },
+  "checked_path": "/vendor_dlkm/lib/modules/{module}.ko",
+  "summary": {
+    "reference_module_count": 24,
+    "matching_device_files": 23,
+    "mismatching_device_files": 0,
+    "missing_at_checked_path": 1
+  },
+  "scope": "Read-only file identity checks. No module loads, unloads, sysfs writes, key actions, or builds were performed.",
+  "observations": [
+    {
+      "module_name": "aw86320",
+      "path": "/vendor_dlkm/lib/modules/aw86320.ko",
+      "stock_reference_sha256": "0ea02c77294f3cc5eeafb1ae1c47cd4e6e1d9f3491662f17ed26d3da2224fddc",
+      "device_sha256": "0ea02c77294f3cc5eeafb1ae1c47cd4e6e1d9f3491662f17ed26d3da2224fddc",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:37.0536617+00:00"
+    },
+    {
+      "module_name": "aw9620x",
+      "path": "/vendor_dlkm/lib/modules/aw9620x.ko",
+      "stock_reference_sha256": "3211fdc4b97aabe3c0db8f06f3ec07da8c3c382a6273412adb089940e9d4b532",
+      "device_sha256": "3211fdc4b97aabe3c0db8f06f3ec07da8c3c382a6273412adb089940e9d4b532",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:37.5112856+00:00"
+    },
+    {
+      "module_name": "fp_goodix",
+      "path": "/vendor_dlkm/lib/modules/fp_goodix.ko",
+      "stock_reference_sha256": "534bdb87c4612ef6b7fe5663a10203179181cf3da1ce407b602b5e4fa8e67562",
+      "device_sha256": "534bdb87c4612ef6b7fe5663a10203179181cf3da1ce407b602b5e4fa8e67562",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:37.9680479+00:00"
+    },
+    {
+      "module_name": "ftmmod",
+      "path": "/vendor_dlkm/lib/modules/ftmmod.ko",
+      "stock_reference_sha256": "fe598a656ef1dbbcc48c78b0f9eb94ee1e6fe05c07f4e073f3e1c6470abbc4eb",
+      "device_sha256": "fe598a656ef1dbbcc48c78b0f9eb94ee1e6fe05c07f4e073f3e1c6470abbc4eb",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:38.4360111+00:00"
+    },
+    {
+      "module_name": "gpio_keys_nubia",
+      "path": "/vendor_dlkm/lib/modules/gpio_keys_nubia.ko",
+      "stock_reference_sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+      "device_sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:38.9025027+00:00"
+    },
+    {
+      "module_name": "haptic_86938",
+      "path": "/vendor_dlkm/lib/modules/haptic_86938.ko",
+      "stock_reference_sha256": "05e946134e27ef741fcbb67cdb2dcc93bf9a75f439fa341178459c3e8825187e",
+      "device_sha256": "05e946134e27ef741fcbb67cdb2dcc93bf9a75f439fa341178459c3e8825187e",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:39.3518505+00:00"
+    },
+    {
+      "module_name": "nubia_hw_version",
+      "path": "/vendor_dlkm/lib/modules/nubia_hw_version.ko",
+      "stock_reference_sha256": "b24e66e189267f240d637d826169d1bcb28abda390260a88cf52124dbbabfc6c",
+      "device_sha256": "b24e66e189267f240d637d826169d1bcb28abda390260a88cf52124dbbabfc6c",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:39.7983807+00:00"
+    },
+    {
+      "module_name": "rdbg",
+      "path": "/vendor_dlkm/lib/modules/rdbg.ko",
+      "stock_reference_sha256": "05aaaf7e0da03cbf25343e32d9a0a7a965de6907eef342a1d9d4b0b55cd11a12",
+      "device_sha256": "05aaaf7e0da03cbf25343e32d9a0a7a965de6907eef342a1d9d4b0b55cd11a12",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:40.2531554+00:00"
+    },
+    {
+      "module_name": "soc_fan",
+      "path": "/vendor_dlkm/lib/modules/soc_fan.ko",
+      "stock_reference_sha256": "4da6fb10051f99abf84552f6f0dd7ef2dc21f331871ec9988ce2e922e0012793",
+      "device_sha256": "4da6fb10051f99abf84552f6f0dd7ef2dc21f331871ec9988ce2e922e0012793",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:40.7525057+00:00"
+    },
+    {
+      "module_name": "zlog_common",
+      "path": "/vendor_dlkm/lib/modules/zlog_common.ko",
+      "stock_reference_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "device_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:41.2269072+00:00"
+    },
+    {
+      "module_name": "zlog_exception",
+      "path": "/vendor_dlkm/lib/modules/zlog_exception.ko",
+      "stock_reference_sha256": "30948fd9026aa0a33d5602c0a395f8bf89c9aaa717317c4c2866e29ab7cad372",
+      "device_sha256": "30948fd9026aa0a33d5602c0a395f8bf89c9aaa717317c4c2866e29ab7cad372",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:41.707684+00:00"
+    },
+    {
+      "module_name": "zlog_test",
+      "path": "/vendor_dlkm/lib/modules/zlog_test.ko",
+      "stock_reference_sha256": "e595c91cb5ef517c620d362c82eb05bca98cd5726757b9a6cb7cb96a788747e1",
+      "device_sha256": "e595c91cb5ef517c620d362c82eb05bca98cd5726757b9a6cb7cb96a788747e1",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:42.1831013+00:00"
+    },
+    {
+      "module_name": "zte_charger_policy",
+      "path": "/vendor_dlkm/lib/modules/zte_charger_policy.ko",
+      "stock_reference_sha256": "0513da230bbc9b82efacdac8309bbc24f94c9ae40f7faefc617ca7e86bf8316c",
+      "device_sha256": "0513da230bbc9b82efacdac8309bbc24f94c9ae40f7faefc617ca7e86bf8316c",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:42.7245189+00:00"
+    },
+    {
+      "module_name": "zte_fingerprint",
+      "path": "/vendor_dlkm/lib/modules/zte_fingerprint.ko",
+      "stock_reference_sha256": "4ad15396f5c4fa1f6153dbb6e469476a9ec437daee186498dce94bc28f7d8675",
+      "device_sha256": "4ad15396f5c4fa1f6153dbb6e469476a9ec437daee186498dce94bc28f7d8675",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:43.1832111+00:00"
+    },
+    {
+      "module_name": "zte_imem_info",
+      "path": "/vendor_dlkm/lib/modules/zte_imem_info.ko",
+      "stock_reference_sha256": "6a0fff182e40e9676a321e6c55796ed94d382faf3ec1e1999a53e5076ffd3e65",
+      "device_sha256": "6a0fff182e40e9676a321e6c55796ed94d382faf3ec1e1999a53e5076ffd3e65",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:43.6639431+00:00"
+    },
+    {
+      "module_name": "zte_ir",
+      "path": "/vendor_dlkm/lib/modules/zte_ir.ko",
+      "stock_reference_sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1",
+      "device_sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:44.1106014+00:00"
+    },
+    {
+      "module_name": "zte_led",
+      "path": "/vendor_dlkm/lib/modules/zte_led.ko",
+      "stock_reference_sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
+      "device_sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:44.5743434+00:00"
+    },
+    {
+      "module_name": "zte_misc",
+      "path": "/vendor_dlkm/lib/modules/zte_misc.ko",
+      "stock_reference_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+      "device_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:45.0465725+00:00"
+    },
+    {
+      "module_name": "zte_power_supply",
+      "path": "/vendor_dlkm/lib/modules/zte_power_supply.ko",
+      "stock_reference_sha256": "2ae6f7615c9a4fea48a84fb2595d2f52dd049c11749b7cd2a3d9037dfcd813e8",
+      "device_sha256": "2ae6f7615c9a4fea48a84fb2595d2f52dd049c11749b7cd2a3d9037dfcd813e8",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:45.489231+00:00"
+    },
+    {
+      "module_name": "zte_ramdisk_reboot",
+      "path": "/vendor_dlkm/lib/modules/zte_ramdisk_reboot.ko",
+      "stock_reference_sha256": "598d5862b03a7f1fdc60318ca53fb6837716662c591991390e6f946aafb2d740",
+      "device_sha256": null,
+      "result": "NOT_FOUND_AT_CHECKED_PATH",
+      "error_type": "InvalidOperationException"
+    },
+    {
+      "module_name": "zte_reboot_ext",
+      "path": "/vendor_dlkm/lib/modules/zte_reboot_ext.ko",
+      "stock_reference_sha256": "1e5b8e9e91f304236802d52a316570f6649b8f504b58558b28909d48c62d910f",
+      "device_sha256": "1e5b8e9e91f304236802d52a316570f6649b8f504b58558b28909d48c62d910f",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:46.3989041+00:00"
+    },
+    {
+      "module_name": "zte_sensor_sensitivity",
+      "path": "/vendor_dlkm/lib/modules/zte_sensor_sensitivity.ko",
+      "stock_reference_sha256": "1f1340bea19dddf3aa5d5b48028c47611f8a222f025b43dde883950573c64032",
+      "device_sha256": "1f1340bea19dddf3aa5d5b48028c47611f8a222f025b43dde883950573c64032",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:46.8556474+00:00"
+    },
+    {
+      "module_name": "zte_stats_info",
+      "path": "/vendor_dlkm/lib/modules/zte_stats_info.ko",
+      "stock_reference_sha256": "20f5f60ddbdc5412de08a5ec0a62d34bfe3dd8cebba0cb54cda6ffc7bdb64d96",
+      "device_sha256": "20f5f60ddbdc5412de08a5ec0a62d34bfe3dd8cebba0cb54cda6ffc7bdb64d96",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:47.3185138+00:00"
+    },
+    {
+      "module_name": "zte_tpd",
+      "path": "/vendor_dlkm/lib/modules/zte_tpd.ko",
+      "stock_reference_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+      "device_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+      "result": "MATCH",
+      "observed_at_utc": "2026-11-29T11:30:47.7626017+00:00"
+    }
+  ]
+}

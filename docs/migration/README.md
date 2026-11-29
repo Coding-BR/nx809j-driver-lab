@@ -250,3 +250,17 @@ python tools/migration/audit_module_kmi_compatibility.py --candidate <candidate.
 Exit code 2 means CRC or ELF identity incompatibility with the supplied reference; 3 means the evidence is incomplete or unknown; 0 means the candidate matches the supplied reference entries. A match is not proof of compatibility with an independently identified running kernel. Keep the result fail-closed and preserve every report.
 
 Migration stays **HOLD**. The official extracted tree has no Module.symvers and its source provenance remains partial; the Docker STATUS.md still describes an older candidate hash. Obtain the authenticated build configuration and Module.symvers for the exact running kernel, then rebuild and compare before another device load attempt. Do not rewrite CRCs or force-load. No source, build rule, or module was copied into the official tree.
+
+## Batch KMI triage of the Docker candidate corpus (2026-11-29)
+
+The batch report [docker-curated-module-kmi-triage-2026-11-29.json](reviews/docker-curated-module-kmi-triage-2026-11-29.json) compares all 24 curated Docker modules with same-named stock modules. The bound hash check in [docker-curated-map-hash-binding-2026-11-29.json](reviews/docker-curated-map-hash-binding-2026-11-29.json) confirms that all 24 candidate and stock hashes match their reconstruction maps. The KMI comparison found 24 incompatible references, zero matches, and zero unknown results. Every candidate reports module_layout CRC de6485ed; every stock reference reports e976b219. Only gpio_keys_nubia has been attempted on the phone; the other candidates were not loaded.
+
+The read-only device inventory [device-stock-module-hash-audit-2026-11-29.json](reviews/device-stock-module-hash-audit-2026-11-29.json) confirms that 23 of the 24 local stock references have exactly matching files under /vendor_dlkm/lib/modules. The remaining zte_ramdisk_reboot module is loaded according to /proc/modules, but its .ko was not found at the checked vendor_dlkm path, so its installed-file hash remains unknown.
+
+Run the corpus comparison before any device staging:
+
+~~~powershell
+python tools/migration/audit_curated_module_kmi_corpus.py --candidate-root <docker-curated-root> --reference-root <full-vendor-boot-stock-root> --output <new-report.json>
+~~~
+
+These results put all 24 candidates on **HOLD** for target loading. The repeated module_layout mismatch identifies a shared build-ABI problem in the Docker candidate set. The direct gpio_keys_nubia load rejection supports that diagnosis; it does not substitute for per-driver runtime evidence. Rebuild only after the exact running-kernel build configuration and matching KMI source are identified. No candidate source or build rule has been copied into the official kernel tree.
