@@ -275,4 +275,28 @@ Those two files sit in old `ftmmod_target_release` cycles. Their `.config`, comp
 
 The follow-up [Docker volume source identity audit](reviews/docker-volume-kmi-source-identity-audit-2026-11-29.json) identifies the hidden build inputs. The source and output volumes point to reconstructed repository commits `e1ea0289` and `3356b353`; the latter changes the kernel module loader and ZTE build integration. The device release suffix instead aligns with the public GKI commit `f1bdb13583da…`. All 18 `gpio_keys_nubia` build volumes reuse the same `Module.symvers` SHA-256 and the same incompatible `module_layout` CRC. A similarly named release header is not sufficient to establish the source revision or KMI.
 
-The [prebuilt kheaders screen](reviews/kernel-prebuilt-kheaders-kmi-screen-2026-11-29.json) found only Android 16 `6.12.18` and Android 15 `6.6.66` `kheaders.ko` artifacts in the scanned folders. Their `module_layout` CRCs do not match stock, and no `6.12.23` artifact was found by filename. The next useful device-side check is whether the running kernel exposes `/sys/kernel/kheaders.tar.xz` or has an exact-release `kheaders.ko`; these local prebuilts are not substitutes.
+The [prebuilt kheaders screen](reviews/kernel-prebuilt-kheaders-kmi-screen-2026-11-29.json) found only Android 16 `6.12.18` and Android 15 `6.6.66` `kheaders.ko` artifacts in the scanned folders. Their `module_layout` CRCs do not match stock, and no `6.12.23` artifact was found by filename. The device-side follow-up found `/system_dlkm/lib/modules/kheaders.ko`, matched its vermagic to the running release, extracted its embedded headers locally, and confirmed `module_layout` CRC `e976b219`; see [device kheaders analysis](reviews/device-kheaders-kmi-artifact-analysis-2026-11-29.json). The archive does not include `Module.symvers`, and its header comparison found 11 differences from the requested tree.
+
+## Device-verified imported CRC corpus (2026-11-29)
+
+[The audit report](reviews/device-verified-kmi-corpus-2026-11-29.json) compares the current Hub candidate `zte_tpd.ko` with symbol CRCs from stock modules whose local SHA-256 matches a hash collected from `/vendor/lib/modules` on the NX809J through the local MCP. Of 305 device module hashes, 224 match files in the local `full_vendor_boot` corpus exactly. Those files expose 2,559 unique imported symbol CRCs with no conflicts.
+
+The candidate hash `05169eb97da2317d87b6921c946bd3970d3d111c4ba708a04378668a99d1e251` has the expected kernel release in `vermagic`, but only 81 of 160 covered CRCs match; 79 differ and `proc_remove` remains unknown. Its `module_layout` CRC is `de6485ed`, against the device-observed `e976b219`. Keep it on **HOLD**. Matching `vermagic` alone is insufficient.
+
+This device-hash-filtered corpus is a verified subset of target KMI evidence, not a complete `Module.symvers`; it does not establish CRCs for symbols absent from the captured modules, prove semantic equivalence, or authorize loading. The audit script does not generate or rewrite `Module.symvers`.
+
+Reproduce the comparison by saving the output of the local MCP root command `sha256sum /vendor/lib/modules/*.ko` to a local text file, then running:
+
+~~~powershell
+python tools/migration/audit_device_verified_kmi_corpus.py `
+  --device-hashes <local-mcp-output.txt> `
+  --reference-root <full-vendor-boot-stock-root> `
+  --candidate <docker-curated-zte_tpd.ko> `
+  --expected-candidate-sha256 05169eb97da2317d87b6921c946bd3970d3d111c4ba708a04378668a99d1e251 `
+  --target-release 6.12.23-android16-5-gf1bdb13583da-ab13761046-4k `
+  --output <new-report.json>
+~~~
+
+## Live touchscreen binding (2026-11-29)
+
+[The device binding report](reviews/device-touch-driver-binding-2026-11-29.json) records the live path `synaptics_tcm_touch` → `synaptics_tcm_spi` → module owner `zte_tpd`, with the on-device `zte_tpd.ko` hash matching the stock reference. The requested source tree contains `synaptics_tcm_spi.c`, but its checked Kbuild/Bazel rule omits the SPI object and the expected `zte_tpd` source subtree is absent. The report is a passive binding observation; no physical touch trace or candidate load has been performed. The next dynamic step is a short SPI trace around a controlled screen touch, followed by reconciliation of the module's actual source/build composition before any official-tree migration.
