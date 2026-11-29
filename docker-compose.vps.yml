@@ -6,7 +6,15 @@ services:
     environment:
       POSTGRES_DB: nx809jlab
       POSTGRES_USER: labapp
-      POSTGRES_PASSWORD: ${LAB_DB_PASSWORD:?Create a server-only .env with LAB_DB_PASSWORD}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - >-
+        password="$$(sed -n 's/^LAB_DB_PASSWORD=//p' /run/secrets/server-env)";
+        test -n "$$password";
+        export POSTGRES_PASSWORD="$$password";
+        exec /usr/local/bin/docker-entrypoint.sh postgres
+    secrets:
+      - server-env
     volumes:
       - nx809j-redmagic-postgres:/var/lib/postgresql/data
     healthcheck:
@@ -26,11 +34,15 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:8080
       LAB_ENABLE_MCP: "false"
-      ConnectionStrings__Lab: Host=db;Port=5432;Database=nx809jlab;Username=labapp;Password=${LAB_DB_PASSWORD:?Create a server-only .env with LAB_DB_PASSWORD}
+      LAB_DB_PASSWORD_FILE: /run/secrets/server-env
       LAB_IMPORT_FILE: /app/data/legacy-import.json
       LAB_EVIDENCE_ROOT: /var/lib/nx809j/evidence
+    group_add:
+      - "1001"
+    secrets:
+      - server-env
     volumes:
-      - ./data:/app/data:ro
+      - /home/ubuntu/nx809j-driver-lab-redmagic/data:/app/data:ro
       - nx809j-redmagic-evidence:/var/lib/nx809j/evidence
     depends_on:
       db:
@@ -59,6 +71,10 @@ volumes:
     name: nx809j-redmagic-postgres
   nx809j-redmagic-evidence:
     name: nx809j-redmagic-evidence
+
+secrets:
+  server-env:
+    file: /home/ubuntu/nx809j-driver-lab-redmagic/.env
 
 networks:
   data:

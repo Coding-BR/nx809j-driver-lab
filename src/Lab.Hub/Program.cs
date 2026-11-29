@@ -9,6 +9,25 @@ var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 32 * 1024 * 1024);
 
 var connectionString = builder.Configuration.GetConnectionString("Lab");
+if (string.IsNullOrWhiteSpace(connectionString) &&
+    builder.Configuration["LAB_DB_PASSWORD_FILE"] is { Length: > 0 } passwordFile)
+{
+    const string passwordPrefix = "LAB_DB_PASSWORD=";
+    var passwordLine = File.ReadLines(passwordFile)
+        .FirstOrDefault(line => line.StartsWith(passwordPrefix, StringComparison.Ordinal));
+    var password = passwordLine?[passwordPrefix.Length..].Trim();
+    if (string.IsNullOrWhiteSpace(password))
+        throw new InvalidOperationException("LAB_DB_PASSWORD_FILE não contém LAB_DB_PASSWORD.");
+
+    connectionString = new NpgsqlConnectionStringBuilder
+    {
+        Host = "db",
+        Port = 5432,
+        Database = "nx809jlab",
+        Username = "labapp",
+        Password = password
+    }.ConnectionString;
+}
 if (string.IsNullOrWhiteSpace(connectionString))
     throw new InvalidOperationException("ConnectionStrings:Lab precisa apontar para PostgreSQL.");
 
