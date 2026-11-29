@@ -26,6 +26,13 @@ All matches are exact identifier text occurrences; they can be calls,
 declarations, comments, or unrelated functions. They do not establish function
 identity, source equivalence, module membership, or NX809J behavior.
 
+The follow-up review
+[`reviews/gpio_keys_nubia-path-review-2026-11-29.json`](reviews/gpio_keys_nubia-path-review-2026-11-29.json)
+keeps `gpio_keys.c` as a partial generic-base candidate only. Two mapped names,
+`gpio_keys_show_GamekeyStatus` and `gpio_keys_store_GamekeyStatus`, are absent.
+The source tree builds `gpio_keys.o` under `CONFIG_KEYBOARD_GPIO` and has no
+`gpio_keys_nubia` build reference. No destination mapping is approved.
+
 The official tree currently has no `.git` metadata. Marker and matched-file
 hashes help review individual observations but do not authenticate the full
 tree. Migration therefore remains **HOLD** until the full source snapshot is

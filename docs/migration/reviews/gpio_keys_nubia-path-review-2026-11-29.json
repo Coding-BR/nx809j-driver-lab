@@ -1,0 +1,131 @@
+{
+  "schema": "nx809j.official-driver-path-review.v1",
+  "generated_utc": "2026-11-29T05:09:53+00:00",
+  "driver": "gpio_keys_nubia",
+  "decision": "HOLD_NO_APPROVED_DESTINATION_MAPPING",
+  "review_scope": "Agent screening of the highest exact-name candidate; this is not independent review or code-equivalence approval.",
+  "policy": {
+    "legacy_tree_writes": false,
+    "official_tree_writes": false,
+    "stock_binary_included": false,
+    "path_mapping_approved": false,
+    "driver_promoted": false
+  },
+  "source": {
+    "repository": "https://github.com/Coding-BR/zte-kernel-nx809j-drivers.git",
+    "commit": "52d5f8deea2abed326e90fb27bd3d67700f29b4a",
+    "working_tree_clean": true,
+    "reconstruction_map": {
+      "path": "kernel_development/drivers/reconstructed/gpio_keys_nubia/reconstruction_map.json",
+      "sha256": "492d65bf2dfbf1dd99310248130d675e559cbbd245221bedf0876794749ed337",
+      "review_status": "PASS",
+      "semantic_equivalence": "UNPROVEN",
+      "independent_review": "NOT_PERFORMED"
+    },
+    "stock_module": {
+      "path": "reference_modules/full_vendor_boot/gpio_keys_nubia.ko",
+      "size": 42728,
+      "sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+      "matches_map_stock_sha256": true
+    }
+  },
+  "official_tree": {
+    "label": "NX809J_Android16_kernel(6.12.23)",
+    "git_metadata_present": false,
+    "full_source_identity": "UNPROVEN"
+  },
+  "candidate_overlap": {
+    "scan_report": {
+      "path": "docs/migration/official-tree-symbol-candidates-2026-11-29.json",
+      "sha256": "41ce6072df760427eb35101c317f77c2835c38fdfaa30cdb4d80c7ff8703c766"
+    },
+    "candidate_path": "kernel_platform/common/drivers/input/keyboard/gpio_keys.c",
+    "candidate_file_sha256": "f1ea24cd552a65bbeac6cf4d548dfdf793c0655ce9080bf6fbea8f259b78ede3",
+    "mapped_function_count": 24,
+    "mapped_names_with_exact_text_occurrences": 22,
+    "mapped_names_without_exact_text_occurrences": [
+      "gpio_keys_show_GamekeyStatus",
+      "gpio_keys_store_GamekeyStatus"
+    ],
+    "match_kind": "EXACT_IDENTIFIER_TEXT_OCCURRENCE_NOT_FUNCTION_DEFINITION"
+  },
+  "build_integration_evidence": [
+    {
+      "path": "kernel_platform/common/drivers/input/keyboard/Makefile",
+      "sha256": "890a0eb796106500ad856f757593db6d68414e5858ce6334de96dd249b65ab85",
+      "line": 24,
+      "observation": "obj-$(CONFIG_KEYBOARD_GPIO) += gpio_keys.o"
+    },
+    {
+      "path": "kernel_platform/common/drivers/input/keyboard/Kconfig",
+      "sha256": "9c778dfed06e75913d156f64035459675740b3edd7daaa24c4af1899dfc832f3",
+      "line": 234,
+      "observation": "KEYBOARD_GPIO is tristate"
+    },
+    {
+      "path": "kernel_platform/common/drivers/input/keyboard/Kconfig",
+      "sha256": "9c778dfed06e75913d156f64035459675740b3edd7daaa24c4af1899dfc832f3",
+      "line": 247,
+      "observation": "Kconfig help names the module gpio_keys when built as a module"
+    },
+    {
+      "path": "kernel_platform/common/arch/arm64/configs/defconfig",
+      "sha256": "b28d8dc3f8944340e51ecf36e9120c5825dd9d9489d66e82cc0682843c8485b0",
+      "line": 440,
+      "observation": "CONFIG_KEYBOARD_GPIO=y in this defconfig; final merged product config was not inspected"
+    },
+    {
+      "search": "official source build metadata: Makefile, Kbuild, Kconfig, Android.mk, *.mk, *.bzl",
+      "literal": "gpio_keys_nubia",
+      "matches": 0
+    }
+  ],
+  "interpretation": {
+    "candidate_role": "PARTIAL_GENERIC_BASE_ONLY",
+    "reasons": [
+      "The common gpio_keys.c file contains exact text occurrences for 22/24 mapped names.",
+      "The two mapped names absent from the official source scan are gpio_keys_show_GamekeyStatus and gpio_keys_store_GamekeyStatus.",
+      "The official Kbuild target is gpio_keys.o; its Kconfig help names gpio_keys. No build metadata reference for gpio_keys_nubia was found.",
+      "The selected arm64 defconfig sets CONFIG_KEYBOARD_GPIO=y, but this is not proof of the final product configuration.",
+      "Name overlap does not identify the stock .ko implementation or prove behavioral equivalence."
+    ],
+    "path_mapping": null,
+    "migration_state": "HOLD_FOR_TARGET_SPECIFIC_SOURCE_AND_BUILD_REVIEW"
+  },
+  "artifact_hashes": {
+    "candidate_source": {
+      "path": "kernel_platform/common/drivers/input/keyboard/gpio_keys.c",
+      "sha256": "f1ea24cd552a65bbeac6cf4d548dfdf793c0655ce9080bf6fbea8f259b78ede3"
+    },
+    "makefile": {
+      "path": "kernel_platform/common/drivers/input/keyboard/Makefile",
+      "sha256": "890a0eb796106500ad856f757593db6d68414e5858ce6334de96dd249b65ab85"
+    },
+    "kconfig": {
+      "path": "kernel_platform/common/drivers/input/keyboard/Kconfig",
+      "sha256": "9c778dfed06e75913d156f64035459675740b3edd7daaa24c4af1899dfc832f3"
+    },
+    "arm64_defconfig": {
+      "path": "kernel_platform/common/arch/arm64/configs/defconfig",
+      "sha256": "b28d8dc3f8944340e51ecf36e9120c5825dd9d9489d66e82cc0682843c8485b0"
+    },
+    "manual_text": {
+      "filename": "NX809J_Driver_Lab_Manual_v3_com_Migracao.txt",
+      "sha256": "e9289dee00117c8d1dffbf493efa051fbb749e1c360dbfd5eaf3012c75501b6e"
+    }
+  },
+  "required_before_migration": [
+    "Locate or reconstruct the two GamekeyStatus functions and determine their sysfs/device-tree contract from the stock artifact.",
+    "Map each stock function by artifact SHA-256 plus ELF section, address, and extent; do not rely on names alone.",
+    "Resolve how the stock gpio_keys_nubia.ko name and target build configuration are produced.",
+    "Pin the complete official source snapshot and obtain independent review before assigning a destination mapping."
+  ],
+  "tools": {
+    "ripgrep": {
+      "version": "ripgrep 15.2.0",
+      "sha256": "4467192ffc472e413fb895e3e781b6c20d016a5ba61a130571d87ba380cfcaff"
+    },
+    "python": "3.12.10",
+    "git": "git version 2.47.1.windows.1"
+  }
+}
