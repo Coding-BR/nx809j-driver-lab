@@ -28,9 +28,75 @@ That code does not implement kernel analysis, ELF/function evidence, Kbuild inte
 - `NX809J_Android16_kernel(6.12.23)`: target source snapshot; remain read-only until its identity and each destination/build mapping are reviewed.
 - `tools/rea` and `tools/reagent`: separate, version-pinned analysis and candidate-generation lanes; keep their outputs linked by artifact hash and evidence ID.
 
-## Follow-up check
+## Follow-up audit: evidence freshness and invalidation
 
-Before adding code, inspect the existing reconstruction scripts for dependency-aware invalidation by artifact hash, tool version, and function dependencies. Add only a missing index or rule; do not duplicate the existing function maps, evidence store, or gate history.
+The read-only audit used the clean legacy snapshot at commit
+`52d5f8deea2abed326e90fb27bd3d67700f29b4a`. It inspected the attestation,
+microtask verification, inventory, Joern gate, and canonical build paths. No
+tests or builds were run, and neither the legacy source nor the official kernel
+tree was changed.
+
+### Controls already present
+
+- Microtask evidence records SHA-256 references to build, KCFI, direct-test,
+  and optional Joern reports. `verify_driver_microtasks.py` checks that each
+  referenced evidence file still matches its recorded hash. Its Git-index mode
+  validates staged blobs.
+- Direct-test eligibility is bound to the current source-file SHA-256.
+- Strict Joern reports carry the locked release, source commit, archive hash,
+  Java major version, lock/query/profile/Ghidra input hashes, and a normalized
+  C/header source-tree hash. The consumer requires the current source-tree
+  hash to match.
+- The canonical build report records the target-manifest hash, observed Docker
+  image ID, toolchain revision, source-tree hashes, and candidate-module hash.
+- Re-attestation can clear old task evidence and report demoted passes; the
+  scoped `--function` plus `--preserve-unselected` mode supports function-level
+  checkpoints.
+
+### Gaps that affect efficiency or freshness
+
+- The microtask verifier checks that recorded evidence bytes have not changed;
+  it does not compare every report's tool, query, source-map, stock-module, and
+  dependency identities with the currently selected inputs. A historical
+  `PASS` therefore needs a separate freshness decision when those inputs
+  change; the evidence itself must remain preserved as history.
+- Joern freshness is conservatively bound to the complete C/header tree. A
+  change to an unrelated translation unit can make an otherwise relevant
+  function report ineligible, even when the changed file is outside that
+  function's dependency closure.
+- Scoped re-attestation is an operator choice, not an automatic dependency
+  invalidator. Preserving unselected functions is safe only after determining
+  that the changed input cannot affect them.
+- Existing reports provide function maps and call information, but this audit
+  did not find one canonical freshness index that joins function identity,
+  source/header dependencies, stock identity, tool/query locks, and gate
+  history into a single current/stale/unknown result.
+
+### Recommended next implementation
+
+Add a read-only freshness auditor, without modifying legacy or official source
+trees. For each `driver/function@stock_entry`, it should emit:
+
+1. Exact stock artifact SHA-256 and stable function identity.
+2. Candidate source path/hash plus relevant transitive helper, header, macro,
+   and build-rule dependencies.
+3. Tool and query identities, including pinned release/commit/archive hashes.
+4. Evidence path/hash and the input identity recorded by each gate.
+5. `CURRENT`, `STALE`, or `UNKNOWN`, with explicit reasons and the smallest
+   gates that need rerunning.
+
+The auditor must be append-only with respect to prior attestations, fail closed
+on missing dependency information, and distinguish a technically stale result
+from a failed historical result. Until function-level dependency closure is
+proven, retain the current whole-tree Joern check as the safe fallback. Do not
+mark existing tasks stale from this static audit alone: it inspected control
+flow and schemas but did not execute the verifier across the corpus or inspect
+all current gate records.
+
+This confirms that DAS's scoped-invalidation idea is useful as a freshness
+index and scheduler policy, not as a replacement for the project's evidence
+store, function map, or deterministic gates. The implementation should be
+small and read-only first, then integrated only after its output is reviewed.
 
 No DAS package, dataset, prompt, model, or evaluator is added by this decision.
 
