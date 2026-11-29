@@ -383,4 +383,18 @@ The release string produced by this pilot differs from the NX809J's running rele
 
 The [device verification](reviews/zte-ir-device-stock-verification-2026-11-29.json) records a direct USB ADB test on the NX809J userdebug build. The installed file SHA-256 and the loaded GNU build ID note match the stock reference. The original driver owns `spi15.0`. Opening `/dev/zte_ir` in read-only mode raised the module reference count from 0 to 2. Closing it restored the count to 0. The Android infrared service reported an emitter and carrier frequencies of 30, 33, 36, 38, 40, and 56 kHz. Optical transmission still needs a separate measurement.
 
-The pilot and stock binaries each carry 28 matching entries in both basic and extended module version sections. The eight checked ARM64 function entry type words also match. Their `vermagic` release prefixes differ, and the pinned GKI loader skips that prefix when the ELF has a basic `__versions` section. The next device milestone is a controlled load of the exact pilot followed by restoration of the original. [GKI module version comparison](https://android.googlesource.com/kernel/common/+/f1bdb13583da85a47fcf1632a78ef52d6e6da651/kernel/module/version.c#96).
+The pilot and stock binaries each carry 28 matching entries in both basic and extended module version sections. The eight checked ARM64 function entry type words also match. Their `vermagic` release prefixes differ, and the pinned GKI loader skips that prefix when the ELF has a basic `__versions` section. The controlled load and the recovery are recorded below. [GKI module version comparison](https://android.googlesource.com/kernel/common/+/f1bdb13583da85a47fcf1632a78ef52d6e6da651/kernel/module/version.c#96).
+
+### zte_ir pilot load incident
+
+During the controlled test, `rmmod` completed and the NX809J entered ZTE Memory Dump after `insmod` was invoked for the pilot. The reboot reason confirms a kernel panic. After boot, the stock SHA-256 and loaded build ID note matched the reference again. The original driver reclaimed `spi15.0`, `/dev/zte_ir` passed the open and close check with reference counts of 0, 2, and 0, and Android recognized the emitter. [Incident and recovery report](reviews/zte-ir-device-pilot-incident-2026-11-29.json).
+
+The pilot ELF references empty `.data`, `.bss`, and `.codetag.alloc_tags` sections. Its file operations table also lacks the stock callback relocations. The partially corrupted kernel console preserves paging faults in the insertion window. The instruction that triggered the first fault remains unconfirmed. The tested pilot hash is on **HOLD**.
+
+Run the [ARM64 storage relocation audit](../../tools/migration/audit_module_storage_relocations.py) before staging a rebuilt module. It uses `pyelftools==0.33` and exits with 2 for out-of-bounds references or 3 for unreadable or unsupported input.
+
+~~~powershell
+python tools/migration/audit_module_storage_relocations.py <rebuilt-module.ko>
+~~~
+
+The audit flags 34 invalid references in this pilot. It passed all 24 hash-verified stock modules from the reference inventory. Keep the CRC comparison and review initialized driver structs and file operations tables before another device test.

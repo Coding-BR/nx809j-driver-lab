@@ -1,0 +1,168 @@
+{
+  "schema": "nx809j-zte-ir-device-pilot-incident/v1",
+  "decision": "HOLD_PILOT_AFTER_KERNEL_PANIC",
+  "target": {
+    "model": "NX809J",
+    "android_release": "16",
+    "build_type": "userdebug",
+    "kernel_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k"
+  },
+  "pilot": {
+    "sha256": "93ac1e150d12b1c950ab93ed307c6adedb030cac40045c2efe9a8332b875d493",
+    "bytes": 117800,
+    "build_report": "zte-ir-gki-13761046-offline-build-2026-11-29.json"
+  },
+  "trial": {
+    "started_utc": "2026-11-29T17:05:06+00:00",
+    "transport_lost_by_utc": "2026-11-29T17:05:39+00:00",
+    "staging_method": "adb push",
+    "staged_pilot_sha256_verified": true,
+    "staged_stock_sha256_verified": true,
+    "stock_removed": true,
+    "pilot_insert_requested": true,
+    "pilot_insert_completion": "UNCONFIRMED",
+    "adb_exit_code": 255,
+    "owner_reported_screen": "ZTE Memory Dump",
+    "enforced_selinux": "Enforcing",
+    "optical_transmission": "NOT_TESTED"
+  },
+  "kernel_incident": {
+    "reboot_after_trial": true,
+    "boot_reason": "kernel_panic,bugrpmh-rsc.c:1090!",
+    "kernel_record": "console-ramoops-0",
+    "record_bytes": 174102,
+    "record_sha256": "c44f4be6180b1bdc66f5dd55b06f98e6238ea07a15d9861804bb5292c82f7c0e",
+    "observed": [
+      "kernel paging fault during the insertion window",
+      "Oops during the insertion window"
+    ],
+    "faulting_instruction": "UNCONFIRMED_FROM_PARTIALLY_CORRUPTED_CONSOLE"
+  },
+  "stock_recovery": {
+    "verified_at_utc": "2026-11-29T17:09:35+00:00",
+    "baseline": "zte-ir-device-stock-verification-2026-11-29.json",
+    "module_state": "live",
+    "loaded_build_id_note_sha256": "4e9c0ff731daf7874d593e600f39953754b3faa554000fb83a01d22ee770b30e",
+    "vendor_module_sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1",
+    "spi_device": "spi15.0",
+    "driver": "/sys/bus/spi/drivers/zte_ir",
+    "character_device": "/dev/zte_ir",
+    "device_number": "494:0",
+    "open_close_refcounts": [
+      0,
+      2,
+      0
+    ],
+    "android_reports_ir_emitter": true
+  },
+  "offline_defect": {
+    "sections": {
+      ".data": {
+        "stock_bytes": 280,
+        "pilot_bytes": 0,
+        "stock_relocations": 8,
+        "pilot_relocations": 0
+      },
+      ".bss": {
+        "stock_bytes": 32,
+        "pilot_bytes": 0
+      },
+      ".rodata": {
+        "stock_bytes": 664,
+        "pilot_bytes": 808,
+        "stock_relocations": 7,
+        "pilot_relocations": 1,
+        "file_operations_offset": 400,
+        "stock_file_operations_bytes": 264,
+        "stock_callback_address_relocations": 6,
+        "pilot_callback_address_relocations": 0
+      },
+      ".codetag.alloc_tags": {
+        "stock_bytes": 40,
+        "pilot_bytes": 0,
+        "stock_relocations": 4,
+        "pilot_relocations": 0
+      }
+    },
+    "description": "The pilot forms pointers and issues loads or stores into empty module storage. Its file operations table also lacks the stock callback relocations.",
+    "audit": "tools/migration/audit_module_storage_relocations.py",
+    "tool_dependency": "pyelftools 0.33",
+    "guard_decision": "OUT_OF_SECTION_STORAGE_REFERENCE",
+    "checked_pilot_relocations": 64,
+    "pilot_violations": 34,
+    "by_target_section": {
+      ".bss": 17,
+      ".codetag.alloc_tags": 1,
+      ".data": 16
+    },
+    "representative_init_relocations": [
+      {
+        "relocation": "R_AARCH64_LDST32_ABS_LO12_NC",
+        "source_section": ".init.text",
+        "source_offset": 76,
+        "target_symbol": "spidev_major",
+        "target_section": ".bss",
+        "target_size": 0,
+        "target_offset": 0,
+        "access_bytes": 4
+      },
+      {
+        "relocation": "R_AARCH64_LDST64_ABS_LO12_NC",
+        "source_section": ".init.text",
+        "source_offset": 112,
+        "target_symbol": null,
+        "target_section": ".bss",
+        "target_size": 0,
+        "target_offset": 8,
+        "access_bytes": 8
+      },
+      {
+        "relocation": "R_AARCH64_LDST32_ABS_LO12_NC",
+        "source_section": ".init.text",
+        "source_offset": 124,
+        "target_symbol": "spidev_major",
+        "target_section": ".bss",
+        "target_size": 0,
+        "target_offset": 0,
+        "access_bytes": 4
+      },
+      {
+        "relocation": "R_AARCH64_LDST64_ABS_LO12_NC",
+        "source_section": ".init.text",
+        "source_offset": 132,
+        "target_symbol": null,
+        "target_section": ".data",
+        "target_size": 0,
+        "target_offset": 96,
+        "access_bytes": 8
+      },
+      {
+        "relocation": "R_AARCH64_LDST32_ABS_LO12_NC",
+        "source_section": ".init.text",
+        "source_offset": 144,
+        "target_symbol": null,
+        "target_section": ".bss",
+        "target_size": 0,
+        "target_offset": 8,
+        "access_bytes": 4
+      },
+      {
+        "relocation": "R_AARCH64_ADD_ABS_LO12_NC",
+        "source_section": ".init.text",
+        "source_offset": 184,
+        "target_symbol": "zte_ir_spi_driver",
+        "target_section": ".data",
+        "target_size": 0,
+        "target_offset": 64,
+        "access_bytes": 0
+      }
+    ],
+    "reference_corpus": {
+      "inventory": "docker-curated-module-kmi-triage-2026-11-29.json",
+      "hash_verified_modules": 24,
+      "checked_relocations": 10626,
+      "violations": 0
+    }
+  },
+  "promotion": "BLOCKED"
+}
