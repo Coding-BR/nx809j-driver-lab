@@ -6,7 +6,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:8080
-      LAB_ENABLE_MCP: "false"
+      LAB_ENABLE_MCP: "true"
       LAB_DB_PASSWORD_FILE: /run/secrets/server-env
       LAB_IMPORT_FILE: /app/data/legacy-import.json
       LAB_EVIDENCE_ROOT: /var/lib/nx809j/evidence

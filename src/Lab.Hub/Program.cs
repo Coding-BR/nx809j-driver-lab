@@ -2,11 +2,33 @@ using Lab.Core;
 using Lab.Hub;
 using Lab.Persistence;
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.AspNetCore.RateLimiting;
 using ModelContextProtocol.AspNetCore;
 using Npgsql;
+using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 32 * 1024 * 1024);
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("public-mcp", context =>
+    {
+        var forwardedChain = context.Request.Headers["X-Forwarded-For"].ToString()
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var partition = forwardedChain.LastOrDefault()
+            ?? context.Connection.RemoteIpAddress?.ToString()
+            ?? "unknown";
+        return RateLimitPartition.GetSlidingWindowLimiter(partition, _ => new SlidingWindowRateLimiterOptions
+        {
+            PermitLimit = 120,
+            Window = TimeSpan.FromMinutes(1),
+            SegmentsPerWindow = 6,
+            QueueLimit = 0,
+            AutoReplenishment = true
+        });
+    });
+});
 
 var connectionString = builder.Configuration.GetConnectionString("Lab");
 if (string.IsNullOrWhiteSpace(connectionString) &&
@@ -43,6 +65,7 @@ builder.Services
     .WithTools<DriverTools>();
 
 var app = builder.Build();
+var enableMcp = app.Configuration.GetValue<bool?>("LAB_ENABLE_MCP") ?? app.Environment.IsDevelopment();
 
 app.Use(async (context, next) =>
 {
@@ -54,6 +77,7 @@ app.Use(async (context, next) =>
 
     await next();
 });
+app.UseRateLimiter();
 
 app.UseDefaultFiles();
 app.UseStaticFiles(new StaticFileOptions
@@ -69,7 +93,25 @@ await database.ImportLegacyAsync(builder.Configuration["LAB_IMPORT_FILE"]);
 app.MapGet("/healthz", async (LabDatabase db, CancellationToken ct) =>
 {
     var overview = await db.GetOverviewAsync(ct);
-    return Results.Ok(new { status = "ok", snapshot = overview.SnapshotId, imported = overview.InventoryModuleCount > 0 });
+    return Results.Ok(new { status = "ok", snapshot = overview.SnapshotId,
+        imported = overview.InventoryModuleCount > 0, remote_mcp_enabled = enableMcp });
+});
+
+app.MapGet("/v1/agent-status", async (LabDatabase db, CancellationToken ct) =>
+{
+    var overview = await db.GetOverviewAsync(ct);
+    return Results.Ok(new
+    {
+        project = "nx809j",
+        endpoint = "/mcp",
+        remote_mcp_enabled = enableMcp,
+        signed_writes_enabled = enableMcp,
+        max_requests_per_minute_per_client = 120,
+        signed_write_tools = new[] { "register_evidence", "submit_discovery" },
+        evidence_limit_bytes = AgentSignatureProtocol.MaximumEvidenceBytes,
+        latest_snapshot = overview.SnapshotId,
+        pending_or_recorded_contributions = overview.ContributionCount
+    });
 });
 
 app.MapGet("/v1/overview", async (LabDatabase db, CancellationToken ct) => Results.Ok(await db.GetOverviewAsync(ct)))
@@ -135,10 +177,9 @@ app.MapGet("/v1/changes", async (
     .WithName("GetChanges");
 
 app.MapHub<KnowledgeHub>("/hubs/knowledge");
-var enableMcp = app.Configuration.GetValue<bool?>("LAB_ENABLE_MCP") ?? app.Environment.IsDevelopment();
 if (enableMcp)
 {
-    app.MapMcp("/mcp");
+    app.MapMcp("/mcp").RequireRateLimiting("public-mcp");
 }
 else
 {

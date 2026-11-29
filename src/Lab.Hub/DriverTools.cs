@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Security.Cryptography;
 using Lab.Core;
 using Lab.Persistence;
 using Microsoft.AspNetCore.SignalR;
@@ -17,23 +18,19 @@ public sealed class DriverTools(
     public Task<DashboardOverview> GetProjectStatus(CancellationToken cancellationToken = default) =>
         database.GetOverviewAsync(cancellationToken);
 
-    [McpServerTool(Name = "get_android_install_guide", UseStructuredContent = true),
-     Description("Retorna os repositórios públicos e os passos para compilar o NX809J Driver Lab e o MCP local a partir do código-fonte. Não oferece APK pronto; este Hub remoto não acessa ADB nem altera o telefone.")]
-    public object GetAndroidInstallGuide() => new
+    [McpServerTool(Name = "get_local_mcp_setup_guide", UseStructuredContent = true),
+     Description("Retorna o repositório e a sequência para compilar o MCP local de computador. O MCP local usa ADB/su no aparelho conectado; este Hub remoto recebe somente evidências assinadas e nunca executa comandos no telefone.")]
+    public object GetLocalMcpSetupGuide() => new
     {
-        app_version = "0.1.0",
-        package_name = "br.com.codingbr.nx809jdriverlab",
-        app_source_repository = "https://github.com/Coding-BR/nx809j-driver-lab-android",
-        local_mcp_source = "https://github.com/Coding-BR/nx809j-driver-lab-android/tree/main/mcp/Nx809jDeviceInstaller",
-        build_guide = "https://github.com/Coding-BR/nx809j-driver-lab-android/blob/main/BUILD_FROM_SOURCE.md",
-        ai_install_guide = "https://github.com/Coding-BR/nx809j-driver-lab-android/blob/main/INSTALL_AI.md",
+        local_mcp_source = "https://github.com/Coding-BR/nx809j-driver-lab-mcp",
+        build_guide = "https://github.com/Coding-BR/nx809j-driver-lab-mcp/blob/main/BUILD_FROM_SOURCE.md",
+        ai_install_guide = "https://github.com/Coding-BR/nx809j-driver-lab-mcp/blob/main/INSTALL_AI.md",
         userdebug_rom_repository = "https://github.com/Coding-BR/nx809j-userdebug-rom",
         binary_downloads = false,
-        android_build_command = ".\\gradlew.bat --no-daemon :app:assembleDebug",
-        mcp_build_command = "dotnet build .\\mcp\\Nx809jDeviceInstaller\\Nx809jDeviceInstaller.csproj -c Release",
-        adb_setting = "Settings.System adb_install_enabled=1",
-        adb_setting_persists = true,
-        instruction = "Clone o repositório e compile o APK e o MCP local conforme BUILD_FROM_SOURCE.md. O MCP local clona main e compila novamente antes de instalar via USB. Este Hub remoto não acessa o telefone."
+        mcp_build_command = "dotnet build .\\Nx809jDriverLabMcp.csproj -c Release",
+        endpoint = "https://redmagic.idealcreative.com.br/mcp",
+        tools = new[] { "get_nx809j_device_status", "collect_nx809j_kernel_diagnostics", "run_nx809j_root_command", "stage_nx809j_candidate_module", "publish_nx809j_driver_evidence" },
+        instruction = "Instale o MCP de computador ao lado da conexão USB. Ele executa ações root locais e publica evidências assinadas via MCP. Este Hub remoto não consegue alcançar o ADB local e não executa comandos no telefone."
     };
 
     [McpServerTool(Name = "get_snapshot", UseStructuredContent = true),
@@ -119,6 +116,13 @@ public sealed class DriverTools(
         var metadata = AgentSignatureProtocol.ParsePayload<EvidenceUploadMetadata>(request.PayloadJson);
         EvidenceRules.Validate(metadata);
         var content = AgentSignatureProtocol.DecodeEvidence(request.ContentBase64);
+        var contentSha256 = Convert.ToHexStringLower(SHA256.HashData(content));
+        if (!string.Equals(contentSha256, metadata.Sha256, StringComparison.Ordinal))
+            throw new DomainValidationException("sha256 do payload assinado não corresponde aos bytes recebidos.");
+        if (!await database.HasKnownArtifactAsync(metadata.ArtifactSha256, cancellationToken))
+            throw new DomainNotFoundException("artifact_sha256 não corresponde a um artefato do inventário ativo.");
+        await database.ReserveAgentWriteAsync(agent, "register_evidence", metadata.EvidenceId,
+            agent.Proof.SignedPayloadSha256, content.Length, cancellationToken);
         var objectKey = await evidenceStore.StoreVerifiedAsync(
             LabDatabase.ProjectId, metadata.Sha256, content, cancellationToken);
         var evidence = new EvidenceInput
@@ -131,7 +135,7 @@ public sealed class DriverTools(
             RunId = metadata.RunId,
             ObservedAt = metadata.ObservedAt
         };
-        var result = await database.RegisterEvidenceAsync(evidence, agent, cancellationToken);
+        var result = await database.RegisterEvidenceAsync(evidence, agent, content.Length, cancellationToken);
         if (!result.Duplicate)
         {
             await hub.Clients.Group(KnowledgeHub.ProjectGroup).SendAsync(

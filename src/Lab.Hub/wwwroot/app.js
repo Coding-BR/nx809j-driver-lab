@@ -287,6 +287,21 @@ async function refreshCommunity() {
   renderActivity(activity);
 }
 
+async function refreshAgentStatus() {
+  const element = document.querySelector("#mcp-runtime-status");
+  if (!element) return;
+  try {
+    const status = await request("/v1/agent-status");
+    const enabled = status.remote_mcp_enabled === true && status.signed_writes_enabled === true;
+    const key = enabled ? "mcp_status_online" : "mcp_status_offline";
+    element.textContent = t(key).replace("{requests}", String(status.max_requests_per_minute_per_client ?? "?"));
+    element.dataset.state = enabled ? "online" : "offline";
+  } catch {
+    element.textContent = t("mcp_status_offline");
+    element.dataset.state = "offline";
+  }
+}
+
 function initializeScrollMotion() {
   const targets = [...document.querySelectorAll(".motion-reveal")];
   if (!targets.length) return;
@@ -309,6 +324,7 @@ function initializeScrollMotion() {
 async function start() {
   initializeScrollMotion();
   wireInteractions();
+  refreshAgentStatus();
   try {
     const [overview] = await Promise.all([request("/v1/overview"), loadCatalog()]);
     renderOverview(overview);
@@ -321,4 +337,7 @@ async function start() {
 }
 
 start();
-window.setInterval(() => refreshCommunity().catch(() => {}), 20000);
+window.setInterval(() => {
+  refreshCommunity().catch(() => {});
+  refreshAgentStatus();
+}, 20000);

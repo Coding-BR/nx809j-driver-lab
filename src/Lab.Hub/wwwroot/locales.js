@@ -144,90 +144,135 @@
 
   const toolchainMessages = {
     "pt-BR": {
-      nav_toolchain:"Ferramentas",toolchain_eyebrow:"AMBIENTE CONTROLADO",toolchain_title1:"MESMAS FERRAMENTAS.",toolchain_title2:"MESMAS ENTRADAS.",toolchain_intro:"Cada análise usa versões fixadas, artefatos identificados por hash e a árvore oficial montada somente para leitura.",toolchain_required:"OBRIGATÓRIO",toolchain_rea_title:"REA para análise estática",toolchain_rea_body:"A análise de .ko ARM64 roda no container Linux. A dependência Frida opcional fica fora do fluxo estático.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"A árvore oficial e as evidências legadas são montadas como somente leitura; as saídas ficam em tools/rea/runs.",toolchain_android_title:"NX809J Driver Lab",toolchain_android_body:"compileSdk 37.2 atende às bibliotecas atuais. O app continua direcionado ao Android 16/API 36 do NX809J.",toolchain_hub_title:"Hub MCP e proveniência",toolchain_hub_body:"Eventos e evidências permanecem verificáveis; a árvore oficial é o destino e os mapas antigos mantêm sua proveniência.",toolchain_command_label:"VERIFICAR O AMBIENTE REA",toolchain_lock_label:"Abrir manifesto de versões",toolchain_warning:"Limite conhecido: Ghidra 12.2 pode perder fluxo de tabela de salto em certos switches AArch64. Confira cada ramo na listagem e em evidência independente antes de aceitar a pseudocodificação."
+      nav_toolchain:"Ferramentas",toolchain_eyebrow:"AMBIENTE CONTROLADO",toolchain_title1:"MESMAS FERRAMENTAS.",toolchain_title2:"MESMAS ENTRADAS.",toolchain_intro:"Cada análise usa versões fixadas, artefatos identificados por hash e a árvore oficial montada somente para leitura.",toolchain_required:"OBRIGATÓRIO",toolchain_rea_title:"REA para análise estática",toolchain_rea_body:"A análise de .ko ARM64 roda no container Linux. A dependência Frida opcional fica fora do fluxo estático.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"A árvore oficial e as evidências legadas são montadas como somente leitura; as saídas ficam em tools/rea/runs.",toolchain_hub_title:"Hub MCP e proveniência",toolchain_hub_body:"Eventos e evidências permanecem verificáveis; a árvore oficial é o destino e os mapas antigos mantêm sua proveniência.",toolchain_command_label:"VERIFICAR O AMBIENTE REA",toolchain_lock_label:"Abrir manifesto de versões",toolchain_warning:"Limite conhecido: Ghidra 12.2 pode perder fluxo de tabela de salto em certos switches AArch64. Confira cada ramo na listagem e em evidência independente antes de aceitar a pseudocodificação."
     },
     en: {
-      nav_toolchain:"Toolchain",toolchain_eyebrow:"REPRODUCIBLE ENVIRONMENT",toolchain_title1:"SAME TOOLS.",toolchain_title2:"SAME INPUTS.",toolchain_intro:"Each analysis uses pinned versions, hashed artifacts, and a read-only mount of the official source tree.",toolchain_required:"REQUIRED",toolchain_rea_title:"REA static analysis",toolchain_rea_body:"ARM64 .ko analysis runs in the Linux container. Optional Frida is excluded from the static workflow.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"The official tree and legacy evidence are mounted read-only; outputs go to tools/rea/runs.",toolchain_android_title:"NX809J Driver Lab",toolchain_android_body:"compileSdk 37.2 supports current libraries. The app remains targeted to the NX809J Android 16/API 36.",toolchain_hub_title:"MCP Hub and provenance",toolchain_hub_body:"Events and evidence remain verifiable; the official tree is the target and legacy maps keep their provenance.",toolchain_command_label:"CHECK THE REA ENVIRONMENT",toolchain_lock_label:"Open version manifest",toolchain_warning:"Known limit: Ghidra 12.2 can lose jump-table control flow in some AArch64 switches. Check each branch in disassembly and independent evidence before accepting pseudocode."
+      nav_toolchain:"Toolchain",toolchain_eyebrow:"REPRODUCIBLE ENVIRONMENT",toolchain_title1:"SAME TOOLS.",toolchain_title2:"SAME INPUTS.",toolchain_intro:"Each analysis uses pinned versions, hashed artifacts, and a read-only mount of the official source tree.",toolchain_required:"REQUIRED",toolchain_rea_title:"REA static analysis",toolchain_rea_body:"ARM64 .ko analysis runs in the Linux container. Optional Frida is excluded from the static workflow.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"The official tree and legacy evidence are mounted read-only; outputs go to tools/rea/runs.",toolchain_hub_title:"MCP Hub and provenance",toolchain_hub_body:"Events and evidence remain verifiable; the official tree is the target and legacy maps keep their provenance.",toolchain_command_label:"CHECK THE REA ENVIRONMENT",toolchain_lock_label:"Open version manifest",toolchain_warning:"Known limit: Ghidra 12.2 can lose jump-table control flow in some AArch64 switches. Check each branch in disassembly and independent evidence before accepting pseudocode."
     },
     es: {
-      nav_toolchain:"Herramientas",toolchain_eyebrow:"ENTORNO REPRODUCIBLE",toolchain_title1:"MISMAS HERRAMIENTAS.",toolchain_title2:"MISMOS DATOS.",toolchain_intro:"Cada análisis usa versiones fijadas, artefactos identificados por hash y el árbol oficial montado en solo lectura.",toolchain_required:"OBLIGATORIO",toolchain_rea_title:"Análisis estático con REA",toolchain_rea_body:"El análisis de .ko ARM64 se ejecuta en el contenedor Linux. Frida opcional queda fuera del flujo estático.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"El árbol oficial y las evidencias anteriores se montan en solo lectura; las salidas van a tools/rea/runs.",toolchain_android_title:"NX809J Driver Lab",toolchain_android_body:"compileSdk 37.2 sirve a las bibliotecas actuales. La app sigue dirigida a Android 16/API 36 del NX809J.",toolchain_hub_title:"Hub MCP y procedencia",toolchain_hub_body:"Los eventos y las evidencias se pueden verificar; el árbol oficial es el destino y los mapas antiguos conservan su procedencia.",toolchain_command_label:"COMPROBAR EL ENTORNO REA",toolchain_lock_label:"Abrir manifiesto de versiones",toolchain_warning:"Límite conocido: Ghidra 12.2 puede perder el flujo de tablas de salto en algunos switches AArch64. Comprueba cada rama en el desensamblado y con evidencia independiente."
+      nav_toolchain:"Herramientas",toolchain_eyebrow:"ENTORNO REPRODUCIBLE",toolchain_title1:"MISMAS HERRAMIENTAS.",toolchain_title2:"MISMOS DATOS.",toolchain_intro:"Cada análisis usa versiones fijadas, artefactos identificados por hash y el árbol oficial montado en solo lectura.",toolchain_required:"OBLIGATORIO",toolchain_rea_title:"Análisis estático con REA",toolchain_rea_body:"El análisis de .ko ARM64 se ejecuta en el contenedor Linux. Frida opcional queda fuera del flujo estático.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"El árbol oficial y las evidencias anteriores se montan en solo lectura; las salidas van a tools/rea/runs.",toolchain_hub_title:"Hub MCP y procedencia",toolchain_hub_body:"Los eventos y las evidencias se pueden verificar; el árbol oficial es el destino y los mapas antiguos conservan su procedencia.",toolchain_command_label:"COMPROBAR EL ENTORNO REA",toolchain_lock_label:"Abrir manifiesto de versiones",toolchain_warning:"Límite conocido: Ghidra 12.2 puede perder el flujo de tablas de salto en algunos switches AArch64. Comprueba cada rama en el desensamblado y con evidencia independiente."
     },
     ru: {
-      nav_toolchain:"Инструменты",toolchain_eyebrow:"ВОСПРОИЗВОДИМАЯ СРЕДА",toolchain_title1:"ОДНИ ИНСТРУМЕНТЫ.",toolchain_title2:"ОДНИ ИСХОДНЫЕ ДАННЫЕ.",toolchain_intro:"Каждый анализ использует закреплённые версии, хешированные артефакты и официальное дерево исходников только для чтения.",toolchain_required:"ОБЯЗАТЕЛЬНО",toolchain_rea_title:"Статический анализ REA",toolchain_rea_body:"Анализ ARM64 .ko выполняется в Linux-контейнере. Необязательный Frida исключён из статического процесса.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"Официальное дерево и старые доказательства подключаются только для чтения; результаты сохраняются в tools/rea/runs.",toolchain_android_title:"NX809J Driver Lab",toolchain_android_body:"compileSdk 37.2 нужен текущим библиотекам. Приложение рассчитано на Android 16/API 36 NX809J.",toolchain_hub_title:"MCP Hub и происхождение",toolchain_hub_body:"События и доказательства можно проверить; официальное дерево — целевое, старые карты сохраняют происхождение.",toolchain_command_label:"ПРОВЕРИТЬ СРЕДУ REA",toolchain_lock_label:"Открыть манифест версий",toolchain_warning:"Известное ограничение: Ghidra 12.2 может потерять переходы таблицы для некоторых AArch64 switch. Сверяйте ветви с дизассемблированием и независимыми доказательствами."
+      nav_toolchain:"Инструменты",toolchain_eyebrow:"ВОСПРОИЗВОДИМАЯ СРЕДА",toolchain_title1:"ОДНИ ИНСТРУМЕНТЫ.",toolchain_title2:"ОДНИ ИСХОДНЫЕ ДАННЫЕ.",toolchain_intro:"Каждый анализ использует закреплённые версии, хешированные артефакты и официальное дерево исходников только для чтения.",toolchain_required:"ОБЯЗАТЕЛЬНО",toolchain_rea_title:"Статический анализ REA",toolchain_rea_body:"Анализ ARM64 .ko выполняется в Linux-контейнере. Необязательный Frida исключён из статического процесса.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"Официальное дерево и старые доказательства подключаются только для чтения; результаты сохраняются в tools/rea/runs.",toolchain_hub_title:"MCP Hub и происхождение",toolchain_hub_body:"События и доказательства можно проверить; официальное дерево — целевое, старые карты сохраняют происхождение.",toolchain_command_label:"ПРОВЕРИТЬ СРЕДУ REA",toolchain_lock_label:"Открыть манифест версий",toolchain_warning:"Известное ограничение: Ghidra 12.2 может потерять переходы таблицы для некоторых AArch64 switch. Сверяйте ветви с дизассемблированием и независимыми доказательствами."
     },
     "zh-CN": {
-      nav_toolchain:"工具链",toolchain_eyebrow:"可复现环境",toolchain_title1:"统一工具。",toolchain_title2:"统一输入。",toolchain_intro:"每次分析都使用固定版本、哈希标识的工件，并以只读方式挂载官方源码树。",toolchain_required:"必需",toolchain_rea_title:"REA 静态分析",toolchain_rea_body:"ARM64 .ko 在 Linux 容器中分析。静态流程不安装可选 Frida。",toolchain_ghidra_title:"Ghidra Linux 无界面模式",toolchain_ghidra_body:"官方源码树和旧证据以只读方式挂载；输出写入 tools/rea/runs。",toolchain_android_title:"NX809J Driver Lab",toolchain_android_body:"当前库要求 compileSdk 37.2。应用仍以 NX809J 的 Android 16/API 36 为目标。",toolchain_hub_title:"MCP Hub 与来源记录",toolchain_hub_body:"事件和证据可供验证；官方源码树是目标，旧映射保留来源信息。",toolchain_command_label:"检查 REA 环境",toolchain_lock_label:"打开版本清单",toolchain_warning:"已知限制：Ghidra 12.2 在某些 AArch64 switch 中可能丢失跳转表控制流。接受伪代码前，请对照反汇编和独立证据检查每个分支。"
+      nav_toolchain:"工具链",toolchain_eyebrow:"可复现环境",toolchain_title1:"统一工具。",toolchain_title2:"统一输入。",toolchain_intro:"每次分析都使用固定版本、哈希标识的工件，并以只读方式挂载官方源码树。",toolchain_required:"必需",toolchain_rea_title:"REA 静态分析",toolchain_rea_body:"ARM64 .ko 在 Linux 容器中分析。静态流程不安装可选 Frida。",toolchain_ghidra_title:"Ghidra Linux 无界面模式",toolchain_ghidra_body:"官方源码树和旧证据以只读方式挂载；输出写入 tools/rea/runs。",toolchain_hub_title:"MCP Hub 与来源记录",toolchain_hub_body:"事件和证据可供验证；官方源码树是目标，旧映射保留来源信息。",toolchain_command_label:"检查 REA 环境",toolchain_lock_label:"打开版本清单",toolchain_warning:"已知限制：Ghidra 12.2 在某些 AArch64 switch 中可能丢失跳转表控制流。接受伪代码前，请对照反汇编和独立证据检查每个分支。"
     },
     ja: {
-      nav_toolchain:"ツールチェーン",toolchain_eyebrow:"再現可能な環境",toolchain_title1:"同じツール。",toolchain_title2:"同じ入力。",toolchain_intro:"固定したバージョン、ハッシュで識別した成果物、読み取り専用の公式ソースツリーを使用します。",toolchain_required:"必須",toolchain_rea_title:"REA 静的解析",toolchain_rea_body:"ARM64 の .ko は Linux コンテナで解析します。静的解析では任意依存の Frida を除外します。",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"公式ツリーと旧エビデンスは読み取り専用でマウントし、出力は tools/rea/runs に保存します。",toolchain_android_title:"NX809J Driver Lab",toolchain_android_body:"現在のライブラリに compileSdk 37.2 が必要です。アプリの対象は NX809J の Android 16/API 36 です。",toolchain_hub_title:"MCP Hub と来歴",toolchain_hub_body:"イベントとエビデンスを検証可能に保ちます。公式ツリーを対象とし、旧マップの来歴も保持します。",toolchain_command_label:"REA 環境を確認",toolchain_lock_label:"バージョンマニフェストを開く",toolchain_warning:"既知の制限: Ghidra 12.2 は一部の AArch64 switch でジャンプテーブルの制御フローを失う場合があります。逆アセンブルと独立した証拠で分岐を確認してください。"
+      nav_toolchain:"ツールチェーン",toolchain_eyebrow:"再現可能な環境",toolchain_title1:"同じツール。",toolchain_title2:"同じ入力。",toolchain_intro:"固定したバージョン、ハッシュで識別した成果物、読み取り専用の公式ソースツリーを使用します。",toolchain_required:"必須",toolchain_rea_title:"REA 静的解析",toolchain_rea_body:"ARM64 の .ko は Linux コンテナで解析します。静的解析では任意依存の Frida を除外します。",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"公式ツリーと旧エビデンスは読み取り専用でマウントし、出力は tools/rea/runs に保存します。",toolchain_hub_title:"MCP Hub と来歴",toolchain_hub_body:"イベントとエビデンスを検証可能に保ちます。公式ツリーを対象とし、旧マップの来歴も保持します。",toolchain_command_label:"REA 環境を確認",toolchain_lock_label:"バージョンマニフェストを開く",toolchain_warning:"既知の制限: Ghidra 12.2 は一部の AArch64 switch でジャンプテーブルの制御フローを失う場合があります。逆アセンブルと独立した証拠で分岐を確認してください。"
     },
     de: {
-      nav_toolchain:"Werkzeuge",toolchain_eyebrow:"REPRODUZIERBARE UMGEBUNG",toolchain_title1:"GLEICHE WERKZEUGE.",toolchain_title2:"GLEICHE EINGABEN.",toolchain_intro:"Jede Analyse verwendet festgelegte Versionen, gehashte Artefakte und einen schreibgeschützten Mount des offiziellen Quellbaums.",toolchain_required:"ERFORDERLICH",toolchain_rea_title:"Statische Analyse mit REA",toolchain_rea_body:"ARM64-.ko-Analysen laufen im Linux-Container. Die optionale Frida-Abhängigkeit bleibt im statischen Ablauf außen vor.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"Offizieller Baum und ältere Belege werden schreibgeschützt eingebunden; Ausgaben liegen in tools/rea/runs.",toolchain_android_title:"NX809J Driver Lab",toolchain_android_body:"Aktuelle Bibliotheken benötigen compileSdk 37.2. Die App bleibt auf Android 16/API 36 des NX809J ausgerichtet.",toolchain_hub_title:"MCP Hub und Herkunft",toolchain_hub_body:"Ereignisse und Belege bleiben überprüfbar; Ziel ist der offizielle Baum, ältere Maps behalten ihre Herkunft.",toolchain_command_label:"REA-UMGEBUNG PRÜFEN",toolchain_lock_label:"Versionsmanifest öffnen",toolchain_warning:"Bekannte Grenze: Ghidra 12.2 kann bei bestimmten AArch64-Switches den Kontrollfluss einer Sprungtabelle verlieren. Prüfen Sie jeden Zweig anhand des Disassemblats und unabhängiger Belege."
+      nav_toolchain:"Werkzeuge",toolchain_eyebrow:"REPRODUZIERBARE UMGEBUNG",toolchain_title1:"GLEICHE WERKZEUGE.",toolchain_title2:"GLEICHE EINGABEN.",toolchain_intro:"Jede Analyse verwendet festgelegte Versionen, gehashte Artefakte und einen schreibgeschützten Mount des offiziellen Quellbaums.",toolchain_required:"ERFORDERLICH",toolchain_rea_title:"Statische Analyse mit REA",toolchain_rea_body:"ARM64-.ko-Analysen laufen im Linux-Container. Die optionale Frida-Abhängigkeit bleibt im statischen Ablauf außen vor.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"Offizieller Baum und ältere Belege werden schreibgeschützt eingebunden; Ausgaben liegen in tools/rea/runs.",toolchain_hub_title:"MCP Hub und Herkunft",toolchain_hub_body:"Ereignisse und Belege bleiben überprüfbar; Ziel ist der offizielle Baum, ältere Maps behalten ihre Herkunft.",toolchain_command_label:"REA-UMGEBUNG PRÜFEN",toolchain_lock_label:"Versionsmanifest öffnen",toolchain_warning:"Bekannte Grenze: Ghidra 12.2 kann bei bestimmten AArch64-Switches den Kontrollfluss einer Sprungtabelle verlieren. Prüfen Sie jeden Zweig anhand des Disassemblats und unabhängiger Belege."
     },
     fr: {
-      nav_toolchain:"Outils",toolchain_eyebrow:"ENVIRONNEMENT REPRODUCTIBLE",toolchain_title1:"MÊMES OUTILS.",toolchain_title2:"MÊMES ENTRÉES.",toolchain_intro:"Chaque analyse utilise des versions fixées, des artefacts hachés et un montage en lecture seule de l’arbre officiel.",toolchain_required:"OBLIGATOIRE",toolchain_rea_title:"Analyse statique REA",toolchain_rea_body:"L’analyse ARM64 des .ko s’exécute dans le conteneur Linux. Frida, dépendance facultative, est exclue du flux statique.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"L’arbre officiel et les anciennes preuves sont montés en lecture seule ; les sorties vont dans tools/rea/runs.",toolchain_android_title:"NX809J Driver Lab",toolchain_android_body:"Les bibliothèques actuelles demandent compileSdk 37.2. L’application cible toujours Android 16/API 36 du NX809J.",toolchain_hub_title:"Hub MCP et provenance",toolchain_hub_body:"Les événements et les preuves restent vérifiables ; l’arbre officiel est la cible et les anciennes cartes gardent leur provenance.",toolchain_command_label:"VÉRIFIER L’ENVIRONNEMENT REA",toolchain_lock_label:"Ouvrir le manifeste des versions",toolchain_warning:"Limite connue : Ghidra 12.2 peut perdre le flux d’une table de saut dans certains switches AArch64. Vérifiez chaque branche dans le désassemblage et avec des preuves indépendantes."
+      nav_toolchain:"Outils",toolchain_eyebrow:"ENVIRONNEMENT REPRODUCTIBLE",toolchain_title1:"MÊMES OUTILS.",toolchain_title2:"MÊMES ENTRÉES.",toolchain_intro:"Chaque analyse utilise des versions fixées, des artefacts hachés et un montage en lecture seule de l’arbre officiel.",toolchain_required:"OBLIGATOIRE",toolchain_rea_title:"Analyse statique REA",toolchain_rea_body:"L’analyse ARM64 des .ko s’exécute dans le conteneur Linux. Frida, dépendance facultative, est exclue du flux statique.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"L’arbre officiel et les anciennes preuves sont montés en lecture seule ; les sorties vont dans tools/rea/runs.",toolchain_hub_title:"Hub MCP et provenance",toolchain_hub_body:"Les événements et les preuves restent vérifiables ; l’arbre officiel est la cible et les anciennes cartes gardent leur provenance.",toolchain_command_label:"VÉRIFIER L’ENVIRONNEMENT REA",toolchain_lock_label:"Ouvrir le manifeste des versions",toolchain_warning:"Limite connue : Ghidra 12.2 peut perdre le flux d’une table de saut dans certains switches AArch64. Vérifiez chaque branche dans le désassemblage et avec des preuves indépendantes."
     },
     ko: {
-      nav_toolchain:"도구 체인",toolchain_eyebrow:"재현 가능한 환경",toolchain_title1:"같은 도구.",toolchain_title2:"같은 입력.",toolchain_intro:"고정된 버전과 해시가 기록된 아티팩트, 읽기 전용 공식 소스 트리를 사용합니다.",toolchain_required:"필수",toolchain_rea_title:"REA 정적 분석",toolchain_rea_body:"ARM64 .ko 분석은 Linux 컨테이너에서 수행합니다. 정적 절차에서는 선택적 Frida를 제외합니다.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"공식 트리와 기존 증거는 읽기 전용으로 마운트하고 결과는 tools/rea/runs에 저장합니다.",toolchain_android_title:"NX809J Driver Lab",toolchain_android_body:"최신 라이브러리는 compileSdk 37.2가 필요합니다. 앱 대상은 NX809J의 Android 16/API 36입니다.",toolchain_hub_title:"MCP Hub 및 출처",toolchain_hub_body:"이벤트와 증거를 검증 가능하게 유지합니다. 공식 트리를 대상으로 하고 이전 맵의 출처도 보존합니다.",toolchain_command_label:"REA 환경 확인",toolchain_lock_label:"버전 매니페스트 열기",toolchain_warning:"알려진 제한: Ghidra 12.2는 일부 AArch64 switch에서 점프 테이블 흐름을 놓칠 수 있습니다. 디스어셈블리와 독립 증거로 각 분기를 확인하세요."
+      nav_toolchain:"도구 체인",toolchain_eyebrow:"재현 가능한 환경",toolchain_title1:"같은 도구.",toolchain_title2:"같은 입력.",toolchain_intro:"고정된 버전과 해시가 기록된 아티팩트, 읽기 전용 공식 소스 트리를 사용합니다.",toolchain_required:"필수",toolchain_rea_title:"REA 정적 분석",toolchain_rea_body:"ARM64 .ko 분석은 Linux 컨테이너에서 수행합니다. 정적 절차에서는 선택적 Frida를 제외합니다.",toolchain_ghidra_title:"Ghidra Linux headless",toolchain_ghidra_body:"공식 트리와 기존 증거는 읽기 전용으로 마운트하고 결과는 tools/rea/runs에 저장합니다.",toolchain_hub_title:"MCP Hub 및 출처",toolchain_hub_body:"이벤트와 증거를 검증 가능하게 유지합니다. 공식 트리를 대상으로 하고 이전 맵의 출처도 보존합니다.",toolchain_command_label:"REA 환경 확인",toolchain_lock_label:"버전 매니페스트 열기",toolchain_warning:"알려진 제한: Ghidra 12.2는 일부 AArch64 switch에서 점프 테이블 흐름을 놓칠 수 있습니다. 디스어셈블리와 독립 증거로 각 분기를 확인하세요."
     }
   };
 
   Object.assign(messages["pt-BR"], {
-    mcp_title2:"ENVIOS REMOTOS PAUSADOS.",
-    mcp_data_flow:"O MCP USB local só compila/instala o app. Evidências assinadas no Android ficam locais; não há envio ao Hub.",
-    mcp_remote_status:"Hub /mcp: HTTP 503 · envios remotos desativados."
+    mcp_title2:"REGISTRE PELO MCP.",
+    mcp_data_flow:"O MCP local coleta via ADB/root, assina no computador e envia evidências ao Hub; o site exibe os eventos gravados.",
+    mcp_remote_status:"Hub /mcp: consultas e envios assinados de agentes.",
+    mcp_status_checking:"Hub /mcp: verificando…",
+    mcp_status_online:"Hub /mcp: online · {requests} req/min · envio assinado ativo",
+    mcp_status_offline:"Hub /mcp: offline · MCP remoto desativado",
+    toolchain_mcp_title:"MCP local NX809J",
+    toolchain_mcp_body:"O agente executa comandos root via ADB autorizado, assina a evidência no computador e publica no Hub."
   });
   Object.assign(messages.en, {
-    mcp_title2:"REMOTE SUBMISSIONS PAUSED.",
-    mcp_data_flow:"The local USB MCP only builds/installs the app. Android-signed evidence stays local; nothing is uploaded to the Hub.",
-    mcp_remote_status:"Hub /mcp: HTTP 503 · remote submissions disabled."
+    mcp_title2:"RECORD THROUGH MCP.",
+    mcp_data_flow:"The local MCP collects through ADB/root, signs on the computer, and sends evidence to the Hub; the site displays stored events.",
+    mcp_remote_status:"Hub /mcp: agent queries and signed submissions.",
+    mcp_status_checking:"Hub /mcp: checking…",
+    mcp_status_online:"Hub /mcp: online · {requests} req/min · signed submissions enabled",
+    mcp_status_offline:"Hub /mcp: offline · remote MCP disabled",
+    toolchain_mcp_title:"Local NX809J MCP",
+    toolchain_mcp_body:"The agent runs root commands through authorized ADB, signs evidence on the computer, and publishes it to the Hub."
   });
   Object.assign(messages.es, {
-    mcp_title2:"ENVÍOS REMOTOS EN PAUSA.",
-    mcp_data_flow:"El MCP USB local solo compila/instala la app. La evidencia firmada en Android queda local; no se envía al Hub.",
-    mcp_remote_status:"Hub /mcp: HTTP 503 · envíos remotos desactivados."
+    mcp_title2:"REGISTRA POR MCP.",
+    mcp_data_flow:"El MCP local recopila por ADB/root, firma en el ordenador y envía evidencia al Hub; el sitio muestra los eventos registrados.",
+    mcp_remote_status:"Hub /mcp: consultas y envíos firmados de agentes.",
+    mcp_status_checking:"Hub /mcp: verificando…",
+    mcp_status_online:"Hub /mcp: en línea · {requests} req/min · envíos firmados activos",
+    mcp_status_offline:"Hub /mcp: sin conexión · MCP remoto desactivado",
+    toolchain_mcp_title:"MCP local NX809J",
+    toolchain_mcp_body:"El agente ejecuta comandos root mediante ADB autorizado, firma la evidencia en el ordenador y la publica en el Hub."
   });
   Object.assign(messages.ru, {
-    mcp_title2:"УДАЛЁННАЯ ОТПРАВКА ПРИОСТАНОВЛЕНА.",
-    mcp_data_flow:"Локальный USB MCP только собирает/устанавливает приложение. Подписанные на Android данные остаются локально и не отправляются в Hub.",
-    mcp_remote_status:"Hub /mcp: HTTP 503 · удалённая отправка отключена."
+    mcp_title2:"РЕГИСТРАЦИЯ ЧЕРЕЗ MCP.",
+    mcp_data_flow:"Локальный MCP собирает данные через ADB/root, подписывает их на компьютере и отправляет доказательства в Hub; сайт показывает сохранённые события.",
+    mcp_remote_status:"Hub /mcp: запросы агентов и подписанные отправки.",
+    mcp_status_checking:"Hub /mcp: проверка…",
+    mcp_status_online:"Hub /mcp: онлайн · {requests} запросов/мин · подписанная отправка включена",
+    mcp_status_offline:"Hub /mcp: офлайн · удалённый MCP отключён",
+    toolchain_mcp_title:"Локальный MCP NX809J",
+    toolchain_mcp_body:"Агент выполняет root-команды через авторизованный ADB, подписывает данные на компьютере и публикует их в Hub."
   });
   Object.assign(messages["zh-CN"], {
-    mcp_title2:"远程提交已暂停。",
-    mcp_data_flow:"本地 USB MCP 仅构建/安装应用。Android 签名的证据保留在本地，不会上传到 Hub。",
-    mcp_remote_status:"Hub /mcp：HTTP 503 · 已禁用远程提交。"
+    mcp_title2:"通过 MCP 记录。",
+    mcp_data_flow:"本地 MCP 通过 ADB/root 采集，在电脑上签名并将证据发送到 Hub；网站显示已保存的事件。",
+    mcp_remote_status:"Hub /mcp：代理查询和签名提交。",
+    mcp_status_checking:"Hub /mcp：正在检查…",
+    mcp_status_online:"Hub /mcp：在线 · 每分钟 {requests} 次 · 已启用签名提交",
+    mcp_status_offline:"Hub /mcp：离线 · 远程 MCP 已禁用",
+    toolchain_mcp_title:"本地 NX809J MCP",
+    toolchain_mcp_body:"代理通过授权 ADB 执行 root 命令，在电脑上签名证据并发布到 Hub。"
   });
   Object.assign(messages.ja, {
-    mcp_title2:"リモート送信は停止中。",
-    mcp_data_flow:"ローカル USB MCP はアプリのビルドとインストールのみを行います。Android で署名された証拠は端末内に残り、Hub には送信されません。",
-    mcp_remote_status:"Hub /mcp：HTTP 503 · リモート送信は無効です。"
+    mcp_title2:"MCPで記録。",
+    mcp_data_flow:"ローカルMCPがADB/rootで収集し、PCで署名してHubへ送信します。サイトは保存済みイベントを表示します。",
+    mcp_remote_status:"Hub /mcp：エージェント照会と署名付き送信。",
+    mcp_status_checking:"Hub /mcp：確認中…",
+    mcp_status_online:"Hub /mcp：オンライン · {requests}件/分 · 署名送信有効",
+    mcp_status_offline:"Hub /mcp：オフライン · リモートMCP無効",
+    toolchain_mcp_title:"ローカル NX809J MCP",
+    toolchain_mcp_body:"エージェントは承認済みADB経由でrootコマンドを実行し、PCで証拠に署名してHubへ公開します。"
   });
   Object.assign(messages.de, {
-    mcp_title2:"REMOTE-EINREICHUNGEN PAUSIERT.",
-    mcp_data_flow:"Das lokale USB-MCP erstellt/installiert nur die App. Auf Android signierte Nachweise bleiben lokal und werden nicht an den Hub übertragen.",
-    mcp_remote_status:"Hub /mcp: HTTP 503 · Remote-Einreichungen deaktiviert."
+    mcp_title2:"ÜBER MCP ERFASSEN.",
+    mcp_data_flow:"Das lokale MCP sammelt per ADB/root, signiert am Computer und sendet Belege an den Hub; die Website zeigt gespeicherte Ereignisse.",
+    mcp_remote_status:"Hub /mcp: Agentenabfragen und signierte Einreichungen.",
+    mcp_status_checking:"Hub /mcp: wird geprüft…",
+    mcp_status_online:"Hub /mcp: online · {requests} Anfragen/Min. · signierte Einreichungen aktiv",
+    mcp_status_offline:"Hub /mcp: offline · Remote-MCP deaktiviert",
+    toolchain_mcp_title:"Lokales NX809J MCP",
+    toolchain_mcp_body:"Der Agent führt Root-Befehle über autorisiertes ADB aus, signiert Belege am Computer und veröffentlicht sie im Hub."
   });
   Object.assign(messages.fr, {
-    mcp_title2:"ENVOIS DISTANTS EN PAUSE.",
-    mcp_data_flow:"Le MCP USB local compile/installe uniquement l’application. Les preuves signées sur Android restent locales et ne sont pas envoyées au Hub.",
-    mcp_remote_status:"Hub /mcp : HTTP 503 · envois distants désactivés."
+    mcp_title2:"ENREGISTRER PAR MCP.",
+    mcp_data_flow:"Le MCP local collecte via ADB/root, signe sur l’ordinateur et envoie les preuves au Hub ; le site affiche les événements enregistrés.",
+    mcp_remote_status:"Hub /mcp : requêtes d’agents et envois signés.",
+    mcp_status_checking:"Hub /mcp : vérification…",
+    mcp_status_online:"Hub /mcp : en ligne · {requests} req/min · envoi signé actif",
+    mcp_status_offline:"Hub /mcp : hors ligne · MCP distant désactivé",
+    toolchain_mcp_title:"MCP local NX809J",
+    toolchain_mcp_body:"L’agent exécute des commandes root via ADB autorisé, signe les preuves sur l’ordinateur et les publie dans le Hub."
   });
   Object.assign(messages.ko, {
-    mcp_title2:"원격 제출은 일시 중지되었습니다.",
-    mcp_data_flow:"로컬 USB MCP는 앱 빌드/설치만 합니다. Android에서 서명된 증거는 로컬에 남으며 Hub로 전송되지 않습니다.",
-    mcp_remote_status:"Hub /mcp: HTTP 503 · 원격 제출이 비활성화되었습니다."
+    mcp_title2:"MCP로 기록하세요.",
+    mcp_data_flow:"로컬 MCP가 ADB/root로 수집하고 컴퓨터에서 서명해 Hub로 보냅니다. 사이트는 저장된 이벤트를 표시합니다.",
+    mcp_remote_status:"Hub /mcp: 에이전트 조회와 서명 제출.",
+    mcp_status_checking:"Hub /mcp: 확인 중…",
+    mcp_status_online:"Hub /mcp: 온라인 · 분당 {requests}회 · 서명 제출 사용 가능",
+    mcp_status_offline:"Hub /mcp: 오프라인 · 원격 MCP 비활성화",
+    toolchain_mcp_title:"로컬 NX809J MCP",
+    toolchain_mcp_body:"에이전트가 승인된 ADB로 root 명령을 실행하고 컴퓨터에서 증거에 서명해 Hub에 게시합니다."
   });
 
   const sourceLinkMessages = {
-    "pt-BR": { app_source:"CÓDIGO APP", mcp_source:"CÓDIGO MCP", build_source:"GUIA BUILD", rom_source:"ROM USERDEBUG" },
-    en: { app_source:"APP SOURCE", mcp_source:"MCP SOURCE", build_source:"BUILD GUIDE", rom_source:"USERDEBUG ROM" },
-    es: { app_source:"CÓDIGO APP", mcp_source:"CÓDIGO MCP", build_source:"GUÍA DE BUILD", rom_source:"ROM USERDEBUG" },
-    ru: { app_source:"ИСХОДНИКИ APP", mcp_source:"ИСХОДНИКИ MCP", build_source:"СБОРКА", rom_source:"ROM USERDEBUG" },
-    "zh-CN": { app_source:"APP 源码", mcp_source:"MCP 源码", build_source:"构建指南", rom_source:"USERDEBUG ROM" },
-    ja: { app_source:"APP ソース", mcp_source:"MCP ソース", build_source:"ビルド手順", rom_source:"USERDEBUG ROM" },
-    de: { app_source:"APP-QUELLCODE", mcp_source:"MCP-QUELLCODE", build_source:"BUILD-ANLEITUNG", rom_source:"USERDEBUG-ROM" },
-    fr: { app_source:"SOURCE APP", mcp_source:"SOURCE MCP", build_source:"GUIDE DE BUILD", rom_source:"ROM USERDEBUG" },
-    ko: { app_source:"앱 소스", mcp_source:"MCP 소스", build_source:"빌드 안내", rom_source:"USERDEBUG ROM" }
+    "pt-BR": { mcp_source:"CÓDIGO MCP", build_source:"GUIA DE INSTALAÇÃO", rom_source:"ROM USERDEBUG" },
+    en: { mcp_source:"MCP SOURCE", build_source:"SETUP GUIDE", rom_source:"USERDEBUG ROM" },
+    es: { mcp_source:"CÓDIGO MCP", build_source:"GUÍA DE INSTALACIÓN", rom_source:"ROM USERDEBUG" },
+    ru: { mcp_source:"ИСХОДНЫЙ КОД MCP", build_source:"РУКОВОДСТВО ПО УСТАНОВКЕ", rom_source:"ROM USERDEBUG" },
+    "zh-CN": { mcp_source:"MCP 源码", build_source:"安装指南", rom_source:"USERDEBUG ROM" },
+    ja: { mcp_source:"MCP ソース", build_source:"セットアップ手順", rom_source:"USERDEBUG ROM" },
+    de: { mcp_source:"MCP-QUELLCODE", build_source:"EINRICHTUNGSANLEITUNG", rom_source:"USERDEBUG-ROM" },
+    fr: { mcp_source:"SOURCE MCP", build_source:"GUIDE D’INSTALLATION", rom_source:"ROM USERDEBUG" },
+    ko: { mcp_source:"MCP 소스", build_source:"설치 안내", rom_source:"USERDEBUG ROM" }
   };
 
   const sourceLabels = {

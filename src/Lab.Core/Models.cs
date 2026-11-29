@@ -379,6 +379,7 @@ public sealed record LegacyFunctionRecord(
 public sealed class DomainValidationException(string message) : Exception(message);
 public sealed class IdempotencyConflictException(string message) : Exception(message);
 public sealed class DomainNotFoundException(string message) : Exception(message);
+public sealed class AgentRateLimitExceededException(string message) : Exception(message);
 
 public static class DiscoveryRules
 {

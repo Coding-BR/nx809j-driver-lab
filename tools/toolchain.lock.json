@@ -37,22 +37,6 @@
     },
     "optional_frida": "omitted from the static workflow; npm audit reports moderate findings through this optional dependency"
   },
-  "android_app": {
-    "agp": "9.5.0",
-    "gradle": "9.6.0",
-    "jdk_runtime_verified": "Microsoft OpenJDK 21.0.12",
-    "gradle_distribution_sha256": "bbaeb2fef8710818cf0e261201dab964c572f92b942812df0c3620d62a529a01",
-    "kotlin_mode": "AGP built-in Kotlin",
-    "compose_plugin": "2.4.10",
-    "ksp": "2.3.14",
-    "compile_sdk": "37.2",
-    "target_sdk": 36,
-    "build_tools": "36.0.0",
-    "compose_bom": "2026.09.00",
-    "room": "2.8.5",
-    "work_manager": "2.12.0",
-    "min_sdk": 35
-  },
   "hub": {
     "dotnet_sdk": "10.0.404",
     "python": "3.12.10",
@@ -62,5 +46,14 @@
   "known_analysis_limits": [
     "REA Windows Ghidra provider is not the lane for Linux ARM64 ELF kernel modules; use the pinned Linux Docker image.",
     "Ghidra 12.2 has a documented AArch64 byte-switch jump-table issue; verify control flow against disassembly and independent evidence before accepting decompilation."
-  ]
+  ],
+  "local_mcp": {
+    "repository": "https://github.com/Coding-BR/nx809j-driver-lab-mcp",
+    "runtime": ".NET SDK 10",
+    "ai_transport": "MCP stdio",
+    "hub_transport": "MCP Streamable HTTP over HTTPS",
+    "device_transport": "ADB with su 0",
+    "signing": "ECDSA P-256; private key protected by Windows DPAPI",
+    "max_evidence_bytes": 20971520
+  }
 }

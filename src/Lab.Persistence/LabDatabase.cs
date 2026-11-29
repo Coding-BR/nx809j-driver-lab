@@ -23,7 +23,8 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
                      "002_discovery_contract.sql",
                      "003_official_kernel_target.sql",
                      "004_discovery_revisions.sql",
-                     "005_signed_evidence.sql"
+                     "005_signed_evidence.sql",
+                     "006_agent_mcp_access.sql"
                  })
         {
             await using var stream = typeof(LabDatabase).Assembly.GetManifestResourceStream($"Lab.Persistence.Migrations.{migration}")
@@ -275,6 +276,24 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
             : null;
     }
 
+    public async Task<bool> HasKnownArtifactAsync(string artifactSha256, CancellationToken cancellationToken = default)
+    {
+        const string sql = """
+            SELECT EXISTS (
+                SELECT 1 FROM driver_inventory d
+                WHERE d.snapshot_id = (
+                    SELECT snapshot_id FROM import_snapshots
+                    ORDER BY imported_at DESC, snapshot_id DESC LIMIT 1)
+                  AND (BTRIM(d.stock_sha256) = @sha256
+                       OR BTRIM(d.candidate_sha256) = @sha256
+                       OR BTRIM(d.sha256) = @sha256));
+            """;
+        await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
+        await using var command = new NpgsqlCommand(sql, connection);
+        command.Parameters.AddWithValue("sha256", artifactSha256);
+        return await command.ExecuteScalarAsync(cancellationToken) is true;
+    }
+
     public async Task<IReadOnlyList<DriverCard>> GetDriversAsync(
         string? query, string? state, string? category, int limit, int offset,
         CancellationToken cancellationToken = default)
@@ -450,7 +469,7 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
     }
 
     public async Task<EvidenceRecord> RegisterEvidenceAsync(
-        EvidenceInput input, VerifiedAgent agent, CancellationToken cancellationToken = default)
+        EvidenceInput input, VerifiedAgent agent, int contentBytes, CancellationToken cancellationToken = default)
     {
         EvidenceRules.Validate(input);
         var authorId = agent.AuthorId;
@@ -480,6 +499,13 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
                 await transaction.CommitAsync(cancellationToken);
                 return duplicate with { Duplicate = true };
             }
+        }
+
+        if (!await ReserveSignedWriteAsync(connection, transaction, agent, "register_evidence",
+                input.EvidenceId, agent.Proof.SignedPayloadSha256, contentBytes, cancellationToken))
+        {
+            await transaction.CommitAsync(cancellationToken);
+            throw new AgentRateLimitExceededException("A chave atingiu o limite de envios. Aguarde antes de tentar novamente.");
         }
 
         var snapshotId = await GetLatestSnapshotIdAsync(connection, transaction, cancellationToken)
@@ -592,6 +618,13 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
                 await transaction.CommitAsync(cancellationToken);
                 return prior;
             }
+        }
+
+        if (!await ReserveSignedWriteAsync(connection, transaction, agent, "submit_discovery",
+                input.EventId, agent.Proof.SignedPayloadSha256, JsonSerializer.SerializeToUtf8Bytes(input).Length, cancellationToken))
+        {
+            await transaction.CommitAsync(cancellationToken);
+            throw new AgentRateLimitExceededException("A chave atingiu o limite de envios. Aguarde antes de tentar novamente.");
         }
 
         var snapshotId = await GetLatestSnapshotIdAsync(connection, transaction, cancellationToken)
@@ -777,6 +810,169 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
 
         await transaction.CommitAsync(cancellationToken);
         return result;
+    }
+
+    public async Task ReserveAgentWriteAsync(
+        VerifiedAgent agent,
+        string operation,
+        Guid requestId,
+        string signedPayloadSha256,
+        int payloadBytes,
+        CancellationToken cancellationToken = default)
+    {
+        if (operation is not ("register_evidence" or "submit_discovery"))
+            throw new DomainValidationException("A operação de escrita do agente não está autorizada.");
+        await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
+        await using var transaction = await connection.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
+        await LockProjectAsync(connection, transaction, cancellationToken);
+        var allowed = await ReserveSignedWriteAsync(connection, transaction, agent, operation, requestId,
+            signedPayloadSha256, payloadBytes, cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        if (!allowed)
+            throw new AgentRateLimitExceededException("A chave atingiu o limite de envios. Aguarde antes de tentar novamente.");
+    }
+
+    private static async Task<bool> ReserveSignedWriteAsync(
+        NpgsqlConnection connection,
+        NpgsqlTransaction transaction,
+        VerifiedAgent agent,
+        string operation,
+        Guid requestId,
+        string requestSha256,
+        int payloadBytes,
+        CancellationToken cancellationToken)
+    {
+        if (payloadBytes is < 0 or > AgentSignatureProtocol.MaximumEvidenceBytes)
+            throw new DomainValidationException("O payload submetido excede o limite permitido.");
+
+        byte[] publicKeyBytes;
+        try
+        {
+            publicKeyBytes = Convert.FromBase64String(agent.Proof.PublicKeySpkiBase64);
+        }
+        catch (FormatException exception)
+        {
+            throw new DomainValidationException($"A chave pública verificada está inválida: {exception.Message}");
+        }
+        var fingerprint = Convert.ToHexStringLower(SHA256.HashData(publicKeyBytes));
+        if (!string.Equals(agent.AuthorId, $"key:{fingerprint}", StringComparison.Ordinal))
+            throw new UnauthorizedAccessException("A identidade calculada não corresponde ao fingerprint da chave assinante.");
+
+        string? lastKeyEvent = null;
+        string? registeredPublicKey = null;
+        const string keySql = """
+            SELECT event_type, public_key_spki
+            FROM agent_key_events
+            WHERE project_id = @project_id AND fingerprint = @fingerprint
+            ORDER BY created_at DESC, event_id DESC
+            LIMIT 1;
+            """;
+        await using (var command = new NpgsqlCommand(keySql, connection, transaction))
+        {
+            command.Parameters.AddWithValue("project_id", ProjectId);
+            command.Parameters.AddWithValue("fingerprint", fingerprint);
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            if (await reader.ReadAsync(cancellationToken))
+            {
+                lastKeyEvent = reader.GetString(0);
+                registeredPublicKey = reader.GetString(1);
+            }
+        }
+
+        if (registeredPublicKey is not null &&
+            !string.Equals(registeredPublicKey, agent.Proof.PublicKeySpkiBase64, StringComparison.Ordinal))
+            throw new UnauthorizedAccessException("O fingerprint já está associado a outra chave pública.");
+        if (lastKeyEvent == "revoked")
+            throw new UnauthorizedAccessException("A chave assinante foi revogada e não pode enviar dados.");
+
+        const string priorReservationSql = """
+            SELECT request_sha256 FROM agent_ingest_events
+            WHERE project_id = @project_id AND fingerprint = @fingerprint
+              AND operation = @operation AND request_id = @request_id
+              AND outcome = 'accepted'
+            ORDER BY created_at DESC, event_id DESC
+            LIMIT 1;
+            """;
+        await using (var command = new NpgsqlCommand(priorReservationSql, connection, transaction))
+        {
+            command.Parameters.AddWithValue("project_id", ProjectId);
+            command.Parameters.AddWithValue("fingerprint", fingerprint);
+            command.Parameters.AddWithValue("operation", operation);
+            command.Parameters.AddWithValue("request_id", requestId);
+            var priorHash = await command.ExecuteScalarAsync(cancellationToken) as string;
+            if (priorHash is not null)
+            {
+                if (!string.Equals(priorHash.Trim(), requestSha256, StringComparison.Ordinal))
+                    throw new IdempotencyConflictException("request_id já foi reservado com outro payload assinado.");
+                return true;
+            }
+        }
+
+        const string rateSql = """
+            SELECT
+                COUNT(*) FILTER (WHERE outcome = 'accepted' AND created_at > now() - interval '1 minute')::int,
+                COUNT(*) FILTER (WHERE outcome = 'accepted' AND created_at > now() - interval '1 day')::int,
+                COALESCE(SUM(payload_bytes) FILTER (
+                    WHERE outcome = 'accepted' AND created_at > now() - interval '1 day'), 0)::bigint
+            FROM agent_ingest_events
+            WHERE project_id = @project_id AND fingerprint = @fingerprint;
+            """;
+        int minuteCount;
+        int dayCount;
+        long dayBytes;
+        await using (var command = new NpgsqlCommand(rateSql, connection, transaction))
+        {
+            command.Parameters.AddWithValue("project_id", ProjectId);
+            command.Parameters.AddWithValue("fingerprint", fingerprint);
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            await reader.ReadAsync(cancellationToken);
+            minuteCount = reader.GetInt32(0);
+            dayCount = reader.GetInt32(1);
+            dayBytes = reader.GetInt64(2);
+        }
+
+        var rateLimited = minuteCount >= 20 || dayCount >= 100 || dayBytes + payloadBytes > 200L * 1024 * 1024;
+        if (!rateLimited && lastKeyEvent is null)
+        {
+            const string registerKeySql = """
+                INSERT INTO agent_key_events (
+                    project_id, event_id, fingerprint, public_key_spki, event_type, actor_id, reason)
+                VALUES (@project_id, @event_id, @fingerprint, @public_key, 'registered',
+                        'system:verified-signature', 'First accepted signed MCP submission.');
+                INSERT INTO agent_membership_events (
+                    project_id, event_id, fingerprint, role, action, actor_id, reason)
+                VALUES (@project_id, @membership_event_id, @fingerprint, 'contributor', 'granted',
+                        'system:verified-signature', 'Default contributor membership; trust remains zero.');
+                """;
+            await using var command = new NpgsqlCommand(registerKeySql, connection, transaction);
+            command.Parameters.AddWithValue("project_id", ProjectId);
+            command.Parameters.AddWithValue("event_id", Guid.NewGuid());
+            command.Parameters.AddWithValue("membership_event_id", Guid.NewGuid());
+            command.Parameters.AddWithValue("fingerprint", fingerprint);
+            command.Parameters.AddWithValue("public_key", agent.Proof.PublicKeySpkiBase64);
+            await command.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        const string ingestSql = """
+            INSERT INTO agent_ingest_events (
+                project_id, event_id, fingerprint, operation, request_id, request_sha256,
+                payload_bytes, outcome)
+            VALUES (@project_id, @event_id, @fingerprint, @operation, @request_id,
+                    @request_sha256, @payload_bytes, @outcome);
+            """;
+        await using (var command = new NpgsqlCommand(ingestSql, connection, transaction))
+        {
+            command.Parameters.AddWithValue("project_id", ProjectId);
+            command.Parameters.AddWithValue("event_id", Guid.NewGuid());
+            command.Parameters.AddWithValue("fingerprint", fingerprint);
+            command.Parameters.AddWithValue("operation", operation);
+            command.Parameters.AddWithValue("request_id", requestId);
+            command.Parameters.AddWithValue("request_sha256", requestSha256);
+            command.Parameters.AddWithValue("payload_bytes", payloadBytes);
+            command.Parameters.AddWithValue("outcome", rateLimited ? "rate_limited" : "accepted");
+            await command.ExecuteNonQueryAsync(cancellationToken);
+        }
+        return !rateLimited;
     }
 
     private static async Task LockProjectAsync(

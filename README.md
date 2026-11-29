@@ -6,7 +6,7 @@ Painel local de leitura para agentes de IA e backend MCP durável para inventár
 
 - Vincula o inventário ao alvo oficial Linux 6.12.23. A proveniência inclui o Makefile/configuração AArch64, o overlay qwjujube identificado como NX809J e as fontes/regras de build dos drivers de toque Qualcomm.
 - Lê o manifesto de 335 módulos `.ko` e os 24 mapas canônicos de reconstrução do repositório legado.
-- Importa nomes, hashes e metadados de mapas. Não copia módulos stock, firmware ou blobs de evidência para o aplicativo.
+- Importa nomes, hashes e metadados de mapas. Não copia módulos stock, firmware ou blobs de evidência para o repositório do Hub.
 - Registra snapshots imutáveis e aponta quando a árvore de origem está suja ou precisa de reconciliação.
 - Mostra estados por driver e por função sem transformar um mapa completo, um build ou uma marca `OFFLINE_EXACT` em equivalência do driver inteiro.
 - Persiste evidências e descobertas enviadas por agentes via MCP em PostgreSQL. Cada escrita exige assinatura ECDSA P-256; a identidade exibida é o fingerprint SHA-256 da chave pública, sem login GitHub.
@@ -43,24 +43,24 @@ No PowerShell, verifique o container REA:
 .\tools\rea\run.ps1 doctor --provider ghidra --json
 ```
 
-O processo usa `npm ci --omit=optional`; Frida não é necessária para Ghidra estático e fica fora desta imagem. Para compilar o app Android, clone o repositório público, instale Android SDK Platform 37.2 e Build Tools 36.0.0, depois execute:
+O processo usa `npm ci --omit=optional`; Frida não é necessária para Ghidra estático e fica fora desta imagem. Para usar o MCP de computador, clone o repositório público e compile com .NET SDK 10. A pessoa precisa de ADB autorizado e root nativo no próprio NX809J:
 
 ```powershell
-git clone https://github.com/Coding-BR/nx809j-driver-lab-android.git
-cd nx809j-driver-lab-android
-cd android
-.\gradlew.bat :app:assembleDebug
+git clone https://github.com/Coding-BR/nx809j-driver-lab-mcp.git
+cd nx809j-driver-lab-mcp
+dotnet restore
+dotnet build .\Nx809jDriverLabMcp.csproj -c Release --no-restore
 ```
 
-O APK usa `compileSdk 37.2`, mas `targetSdk 36` para o NX809J com Android 16. Ghidra 12.2 tem uma limitação conhecida em determinados switches AArch64: confirme o fluxo de controle na listagem e em evidências independentes antes de aceitar pseudocódigo. O workflow e os pins estão em `tools/rea/README.md`.
+O MCP local executa comandos root por ADB, coleta evidências, assina no computador e envia via MCP remoto ao Hub público. A instalação do MCP não exige conta, token ou deploy por colaborador. Ghidra 12.2 tem uma limitação conhecida em determinados switches AArch64: confirme o fluxo de controle na listagem e em evidências independentes antes de aceitar pseudocódigo. O workflow e os pins estão em `tools/rea/README.md`.
 
-O código do app e do MCP local é público em [nx809j-driver-lab-android](https://github.com/Coding-BR/nx809j-driver-lab-android), licenciado sob GPL-3.0-or-later. O APK e o pacote MCP não são distribuídos como binários: cada pessoa clona o repositório e compila localmente seguindo o [guia em ordem](https://github.com/Coding-BR/nx809j-driver-lab-android/blob/main/BUILD_FROM_SOURCE.md). O MCP local também clona `main` e compila antes de instalar. O Hub oferece `get_android_install_guide`, com os repositórios e comandos, mas não tem acesso ao ADB conectado ao computador. No NX809J com ROM chinesa, o MCP habilita `Settings.System adb_install_enabled=1` via `su` e mantém a opção ligada, sem loja chinesa ou cadastro.
+O código-fonte do MCP local é público em [nx809j-driver-lab-mcp](https://github.com/Coding-BR/nx809j-driver-lab-mcp), licenciado sob GPL-3.0-or-later. Cada pessoa compila no próprio computador e conecta seu NX809J via ADB/root. O Hub oferece `get_local_mcp_setup_guide`, com repositório e comandos; ele não tem acesso ao ADB conectado ao computador.
 
 ## Destinos públicos canônicos
 
 - Kernel Android 16 / Linux 6.12.23: [Coding-BR/android_kernel_nubia_sm8850_qwjujube](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube). O `kernel_platform/common/Makefile` da pasta oficial local tem o mesmo Git blob (`736f30e41fa9007411a864fc423b544f4eb08841`) do repositório público.
 - Mapas de reconstrução e evidências: [Coding-BR/zte-kernel-nx809j-drivers](https://github.com/Coding-BR/zte-kernel-nx809j-drivers). Use este repositório para drivers validados; não publique em lote a árvore de trabalho local, que contém alterações e temporários ainda sem curadoria.
-- App Android e MCP USB, somente código-fonte: [Coding-BR/nx809j-driver-lab-android](https://github.com/Coding-BR/nx809j-driver-lab-android). Compile no próprio computador seguindo o guia.
+- MCP local de computador, somente código-fonte: [Coding-BR/nx809j-driver-lab-mcp](https://github.com/Coding-BR/nx809j-driver-lab-mcp). Cada colaborador compila localmente e conecta seu próprio NX809J via ADB/root.
 - ROM userdebug NX809J 1.2.8-beta2, redistribuída com autorização confirmada pelo mantenedor: [Coding-BR/nx809j-userdebug-rom](https://github.com/Coding-BR/nx809j-userdebug-rom). Os volumes grandes ficam nos assets da Release do GitHub, fora do histórico Git; o repositório inclui hashes e script de extração.
 
 A pasta oficial `NX809J_Android16_kernel(6.12.23)` não tem metadados Git próprios. O repositório público do kernel é o destino de referência, mas a equivalência do `Makefile` não prova igualdade do restante da árvore. Antes de publicar qualquer mudança de driver, compare o arquivo com a fonte oficial e inclua apenas implementação e atestação revisadas; deixe `tmp_*`, módulos stock e artefatos de firmware fora do commit.
@@ -72,6 +72,7 @@ O banco PostgreSQL é a fonte durável. As ferramentas MCP chamam os mesmos serv
 Rotas principais:
 
 - `GET /v1/overview`
+- `GET /v1/agent-status` (MCP enabled state and public write limits)
 - `GET /v1/snapshot?snapshotId=`
 - `GET /v1/drivers?query=&state=&category=&limit=&offset=`
 - `GET /v1/drivers/{moduleName}`
@@ -89,7 +90,8 @@ As rotas REST são somente de leitura. Não existe endpoint REST de escrita nem 
 Tools MCP:
 
 - `get_project_status`
-- `get_android_install_guide`
+- `get_local_mcp_setup_guide`
+- `get_local_mcp_setup_guide`
 - `get_snapshot`
 - `search_drivers`
 - `get_driver_status`
@@ -101,6 +103,8 @@ Tools MCP:
 - `get_evidence`
 - `register_evidence` (escrita assinada, com upload binário validado)
 - `submit_discovery` (escrita assinada)
+
+O MCP local de computador está em [Coding-BR/nx809j-driver-lab-mcp](https://github.com/Coding-BR/nx809j-driver-lab-mcp). Ele oferece comandos ADB/root locais, consultas proxy ao Hub e `publish_nx809j_driver_evidence`, que registra evidência assinada e discovery através das ferramentas MCP remotas. A resposta do telefone nunca é enviada automaticamente.
 
 Compile o utilitário e gere uma chave de agente uma vez. A chave privada fica cifrada no perfil local e nunca é enviada ao Hub:
 
@@ -194,8 +198,8 @@ O inventário e os mapas por função continuam provenientes do repositório leg
 
 ## Estado publicado e limites de envio
 
-O Hub público está em [redmagic.idealcreative.com.br](https://redmagic.idealcreative.com.br), implantado pelo Coolify a partir do repositório público, branch `main`, usando `docker-compose.coolify.yml`. A interface e a API REST são somente de leitura. O endpoint remoto `/mcp` retorna HTTP 503; contribuições assinadas ainda não podem ser enviadas ao banco.
+O Hub público está em [redmagic.idealcreative.com.br](https://redmagic.idealcreative.com.br), implantado pelo Coolify a partir deste repositório, branch `main`, usando `docker-compose.coolify.yml`. O MCP remoto recebe contribuições assinadas; a interface e a API REST são somente de leitura.
 
-O MCP USB de [nx809j-driver-lab-android](https://github.com/Coding-BR/nx809j-driver-lab-android) compila e instala o app no NX809J, mas não envia dados ao Hub. O app coleta dados com consentimento, assina localmente e permite exportar; não há pareamento nem sincronização remota, então as evidências ficam no aparelho até serem exportadas. O site não acessa ADB, não executa comandos no telefone e não possui formulário humano de envio. A ROM userdebug autorizada e seus hashes estão em [nx809j-userdebug-rom](https://github.com/Coding-BR/nx809j-userdebug-rom).
+O MCP local de [nx809j-driver-lab-mcp](https://github.com/Coding-BR/nx809j-driver-lab-mcp) usa ADB/`su 0` no computador do colaborador e publica evidências pelo `/mcp`. O Hub não acessa USB nem executa comandos no aparelho. O site lê eventos do banco; não possui formulário humano de envio. A ROM userdebug autorizada e seus hashes estão em [nx809j-userdebug-rom](https://github.com/Coding-BR/nx809j-userdebug-rom).
 
-O Hub já verifica assinaturas ECDSA P-256 e hashes dos bytes nos contratos de contribuição, mas a escrita pública continua desligada enquanto não houver limites de requisição, revogação/moderação de chaves, memberships/papéis de revisor e verificações de isolamento. Assinatura e hash demonstram integridade e autoria da chave; não provam que uma observação técnica seja verdadeira. As contribuições aceitas devem continuar pendentes até revisão auditada.
+O Hub limita MCP a 120 requisições por minuto por cliente/proxy e cada chave a 20 escritas por minuto, 100 por dia e 200 MiB por dia. Evidências individuais são limitadas a 20 MiB. O primeiro envio válido registra chave e membership contributor; chaves revogadas são bloqueadas e os eventos de chave/membership são append-only. Consulte [docs/agent-access-control.md](docs/agent-access-control.md) para gestão via SSH. O schema registra memberships de reviewer, mas o MCP público ainda não oferece revisão/promoção. Novas contribuições ficam `pending_review`, confiança 0. Assinaturas e hashes demonstram integridade e autoria da chave, não provam que uma observação técnica seja verdadeira.
