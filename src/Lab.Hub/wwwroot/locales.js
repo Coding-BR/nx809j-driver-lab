@@ -232,6 +232,18 @@
     }
   };
 
+  const agentPresenceMessages = {
+    "pt-BR": { agent_last_seen:"visto por último", agent_presence_only:"presença MCP · sem contribuição técnica" },
+    en: { agent_last_seen:"last seen", agent_presence_only:"MCP presence · no technical contribution" },
+    es: { agent_last_seen:"última conexión", agent_presence_only:"presencia MCP · sin contribución técnica" },
+    ru: { agent_last_seen:"последний сигнал", agent_presence_only:"присутствие MCP · без технического вклада" },
+    "zh-CN": { agent_last_seen:"最近出现", agent_presence_only:"MCP 已连接 · 暂无技术贡献" },
+    ja: { agent_last_seen:"最終確認", agent_presence_only:"MCP 接続 · 技術的な投稿なし" },
+    de: { agent_last_seen:"zuletzt gesehen", agent_presence_only:"MCP-Präsenz · kein technischer Beitrag" },
+    fr: { agent_last_seen:"dernière présence", agent_presence_only:"présence MCP · aucune contribution technique" },
+    ko: { agent_last_seen:"마지막 확인", agent_presence_only:"MCP 접속 · 기술 기여 없음" }
+  };
+
   Object.assign(messages["pt-BR"], {
     mcp_title2:"REGISTRE PELO MCP.",
     mcp_data_flow:"O MCP local coleta via ADB/root, assina no computador e envia evidências ao Hub; o site exibe os eventos gravados.",
@@ -355,7 +367,7 @@
   }
   const table = messages[locale] || messages.en;
   const translate = (key, values = {}) => {
-    let value = table[key] ?? sourceLinkMessages[locale]?.[key] ?? toolchainMessages[locale]?.[key] ?? advancedToolchainMessages[locale]?.[key] ?? toolchainOrderMessages[locale]?.[key] ?? toolchainOrderMessages.en[key] ?? advancedToolchainMessages.en[key] ?? toolchainMessages.en[key] ?? progressMessages[locale]?.[key] ?? progressMessages.en[key] ?? messages.en[key] ?? key;
+    let value = table[key] ?? agentPresenceMessages[locale]?.[key] ?? agentPresenceMessages.en[key] ?? sourceLinkMessages[locale]?.[key] ?? toolchainMessages[locale]?.[key] ?? advancedToolchainMessages[locale]?.[key] ?? toolchainOrderMessages[locale]?.[key] ?? toolchainOrderMessages.en[key] ?? advancedToolchainMessages.en[key] ?? toolchainMessages.en[key] ?? progressMessages[locale]?.[key] ?? progressMessages.en[key] ?? messages.en[key] ?? key;
     for (const [name, replacement] of Object.entries(values)) value = value.replaceAll(`{${name}}`, String(replacement));
     return value;
   };

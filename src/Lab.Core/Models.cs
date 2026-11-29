@@ -177,6 +177,38 @@ public sealed record SignedEvidenceUploadRequest
     public string ContentBase64 { get; init; } = "";
 }
 
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record SignedAgentPresenceRequest
+{
+    [Required, StringLength(65_536, MinimumLength = 1)]
+    [System.Text.Json.Serialization.JsonPropertyName("payload_json")]
+    public string PayloadJson { get; init; } = "";
+
+    [Required, StringLength(1024, MinimumLength = 1)]
+    [System.Text.Json.Serialization.JsonPropertyName("public_key_spki_base64")]
+    public string PublicKeySpkiBase64 { get; init; } = "";
+
+    [Required, StringLength(256, MinimumLength = 1)]
+    [System.Text.Json.Serialization.JsonPropertyName("signature_base64")]
+    public string SignatureBase64 { get; init; } = "";
+}
+
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record AgentPresencePayload
+{
+    [System.Text.Json.Serialization.JsonPropertyName("schema_version")]
+    public int SchemaVersion { get; init; }
+
+    [System.Text.Json.Serialization.JsonPropertyName("session_id")]
+    public Guid SessionId { get; init; }
+
+    [System.Text.Json.Serialization.JsonPropertyName("client_name")]
+    public string ClientName { get; init; } = "";
+
+    [System.Text.Json.Serialization.JsonPropertyName("client_version")]
+    public string ClientVersion { get; init; } = "";
+}
+
 public sealed record AgentSignatureProof(
     string Algorithm,
     string PublicKeySpkiBase64,
@@ -235,6 +267,24 @@ public sealed record ContributorSummary(
     int PendingCount,
     int ReviewedCount,
     DateTimeOffset LastContributionAt);
+
+public sealed record AgentIdentitySummary(
+    string AuthorId,
+    string DisplayName,
+    string ClientName,
+    string ClientVersion,
+    DateTimeOffset LastSeenAt,
+    bool HasContribution,
+    int ContributionCount,
+    int PendingCount,
+    int ReviewedCount);
+
+public sealed record AgentPresenceReceipt(
+    string AuthorId,
+    string DisplayName,
+    DateTimeOffset LastSeenAt,
+    bool Recorded,
+    bool Duplicate);
 
 public sealed record ContributionActivity(
     Guid EventId,
@@ -470,6 +520,20 @@ public static class EvidenceRules
         if (tool is null || string.IsNullOrWhiteSpace(tool.Name) || tool.Name.Length > 80 ||
             string.IsNullOrWhiteSpace(tool.Version) || tool.Version.Length > 80)
             throw new DomainValidationException("tool.name e tool.version são obrigatórios e aceitam até 80 caracteres.");
+    }
+}
+
+public static class AgentPresenceRules
+{
+    public static void Validate(AgentPresencePayload input)
+    {
+        if (input.SchemaVersion != 1 || input.SessionId == Guid.Empty)
+            throw new DomainValidationException("agent-presence.v1 requer schema_version 1 e session_id não vazio.");
+        if (!string.Equals(input.ClientName, "nx809j-driver-lab-mcp", StringComparison.Ordinal))
+            throw new DomainValidationException("client_name não corresponde ao MCP local NX809J.");
+        if (string.IsNullOrWhiteSpace(input.ClientVersion) || input.ClientVersion.Length > 40 ||
+            input.ClientVersion.Any(character => !(char.IsAsciiLetterOrDigit(character) || character is '.' or '+' or '-')))
+            throw new DomainValidationException("client_version contém caracteres inválidos ou excede 40 caracteres.");
     }
 }
 

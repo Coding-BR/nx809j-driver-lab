@@ -107,7 +107,8 @@ app.MapGet("/v1/agent-status", async (LabDatabase db, CancellationToken ct) =>
         remote_mcp_enabled = enableMcp,
         signed_writes_enabled = enableMcp,
         max_requests_per_minute_per_client = 120,
-        signed_write_tools = new[] { "register_evidence", "submit_discovery" },
+        signed_write_tools = new[] { "register_agent_presence", "register_evidence", "submit_discovery" },
+        agent_presence_protocol = "agent-presence.v1",
         evidence_limit_bytes = AgentSignatureProtocol.MaximumEvidenceBytes,
         latest_snapshot = overview.SnapshotId,
         pending_or_recorded_contributions = overview.ContributionCount
@@ -165,6 +166,9 @@ app.MapGet("/v1/evidence/{evidenceId:guid}", async (Guid evidenceId, LabDatabase
 
 app.MapGet("/v1/contributors", async (int? limit, LabDatabase db, CancellationToken ct) =>
     Results.Ok(await db.GetContributorsAsync(limit ?? 25, ct))).WithName("GetContributors");
+
+app.MapGet("/v1/agents", async (int? limit, LabDatabase db, CancellationToken ct) =>
+    Results.Ok(await db.GetAgentIdentitiesAsync(limit ?? 25, ct))).WithName("GetAgentIdentities");
 
 app.MapGet("/v1/activity", async (
     string? moduleName, string? author, int? limit, LabDatabase db, CancellationToken ct) =>

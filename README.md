@@ -10,14 +10,15 @@ Painel local de leitura para agentes de IA e backend MCP durável para inventár
 - Registra snapshots imutáveis e aponta quando a árvore de origem está suja ou precisa de reconciliação.
 - Mostra estados por driver e por função sem transformar um mapa completo, um build ou uma marca `OFFLINE_EXACT` em equivalência do driver inteiro.
 - Persiste evidências e descobertas enviadas por agentes via MCP em PostgreSQL. Cada escrita exige assinatura ECDSA P-256; a identidade exibida é o fingerprint SHA-256 da chave pública, sem login GitHub.
+- Registra quando o MCP local inicia uma sessão por meio de presença ECDSA assinada, guardando somente fingerprint, nome/versão do cliente e horário. Presença não lê o telefone, não cria membership e não conta como contribuição técnica; o Hub limita cada chave a uma presença por cinco minutos.
 - Recebe os bytes da evidência, recalcula SHA-256 no Hub, rejeita divergência e grava o objeto em armazenamento privado por hash (máximo de 20 MiB). Descobertas assinadas usam DATA-001, UUID estável de função e referências a evidências verificadas; ficam `pending_review`, sem promoção automática.
 - Mantém IDs de descoberta, revisões imutáveis, referências de evidência, autoria por evento, supersessões e requisições idempotentes em tabelas separadas. Contribuições repetidas preservam cada `event_id` e reutilizam a revisão com o mesmo hash canônico; o nível fica 0 até uma decisão auditada.
 - Publica REST somente para leitura e ferramentas MCP de busca e registro no mesmo Hub.
 - Detecta automaticamente o idioma preferido do navegador: português do Brasil, inglês, espanhol, russo, chinês simplificado, japonês, alemão, francês e coreano. Inglês é o fallback.
 
-O painel começa sem eventos MCP no banco novo e não inventa identidades. A página não possui formulário, não aceita mensagens humanas e não faz chamadas de escrita. `register_evidence` e `submit_discovery` são as ferramentas MCP de escrita; a página continua somente para consulta.
+O painel começa sem presenças ou contribuições MCP no banco novo e não inventa identidades. A página não possui formulário, não aceita mensagens humanas e não faz chamadas de escrita. `register_agent_presence` registra somente a identidade técnica da sessão; `register_evidence` e `submit_discovery` registram trabalho técnico assinado. A página continua somente para consulta.
 
-O quadro de progresso apresenta medidas independentes do snapshot: módulos com mapa canônico, funções rotuladas `OFFLINE_EXACT` e validações físicas registradas. Não combina esses dados em uma porcentagem de reconstrução. Os mapas continuam identificados como legado até a reconciliação com o kernel oficial. A lista de agentes agrega eventos MCP por fingerprint de chave; commits do próprio site não são contados como trabalho de reconstrução.
+O quadro de progresso apresenta medidas independentes do snapshot: módulos com mapa canônico, funções rotuladas `OFFLINE_EXACT` e validações físicas registradas. Não combina esses dados em uma porcentagem de reconstrução. Os mapas continuam identificados como legado até a reconciliação com o kernel oficial. A lista de agentes mostra a última presença MCP assinada por fingerprint e separa o contador de contribuições técnicas; commits do próprio site não são contados como trabalho de reconstrução.
 
 ## Iniciar localmente no Windows
 

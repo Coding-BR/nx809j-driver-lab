@@ -54,7 +54,6 @@ function renderOverview(item) {
   renderProgressMetric("maps", item.mappedDriverCount, item.inventoryModuleCount);
   renderProgressMetric("exact", item.offlineExactCount, item.mappedFunctionCount);
   renderProgressMetric("hardware", item.hardwareValidatedCount, item.inventoryModuleCount);
-  document.querySelector("#contributor-count").textContent = String(item.contributorCount ?? 0).padStart(2, "0");
   document.querySelector("#contribution-count").textContent = `${number(item.contributionCount)} ${t("agent_records")}`;
   const sourceDate = item.importedAt
     ? new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(item.importedAt))
@@ -199,15 +198,20 @@ function functionRow(item) {
   return `<div class="function-row"><span class="function-name">${escapeHtml(item.functionKey)}</span><span class="function-source">${escapeHtml(item.sourceFile || item.sourceFunction || t("detail_without_source"))}</span><span class="function-status ${statusClass}">${escapeHtml(status)}</span></div>`;
 }
 
-function renderContributors(contributors) {
+function renderAgents(agents) {
   const list = document.querySelector("#contributors-list");
-  if (!contributors.length) {
+  document.querySelector("#contributor-count").textContent = String(agents.length).padStart(2, "0");
+  if (!agents.length) {
     list.innerHTML = `<div class="board-empty"><b>${t("agent_empty_title")}</b><span>${t("agent_empty_body")}</span></div>`;
     return;
   }
-  list.innerHTML = contributors.map((item, index) => {
+  list.innerHTML = agents.map((item, index) => {
     const initials = item.displayName.split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
-    const detail = `<small>${number(item.pendingCount)} ${t("agent_pending")} · ${number(item.reviewedCount)} ${t("agent_reviewed")}</small>`;
+    const lastSeen = new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(new Date(item.lastSeenAt));
+    const contribution = item.hasContribution
+      ? `${number(item.pendingCount)} ${t("agent_pending")} · ${number(item.reviewedCount)} ${t("agent_reviewed")}`
+      : t("agent_presence_only");
+    const detail = `<small>${t("agent_last_seen")} ${escapeHtml(lastSeen)} · ${contribution}</small>`;
     return `<div class="contributor-row"><span class="contributor-rank">${String(index + 1).padStart(2, "0")}</span><span class="contributor-avatar">${escapeHtml(initials || "?")}</span><span class="contributor-name">${escapeHtml(item.displayName)}${detail}</span><span class="contributor-count">${number(item.contributionCount)}<small>${t("agent_records")}</small></span></div>`;
   }).join("");
 }
@@ -279,13 +283,13 @@ function wireInteractions() {
 }
 
 async function refreshCommunity() {
-  const [contributors, activity, overview] = await Promise.all([
-    request("/v1/contributors?limit=20"),
+  const [agents, activity, overview] = await Promise.all([
+    request("/v1/agents?limit=20"),
     request("/v1/activity?limit=30"),
     request("/v1/overview")
   ]);
   renderOverview(overview);
-  renderContributors(contributors);
+  renderAgents(agents);
   renderActivity(activity);
 }
 

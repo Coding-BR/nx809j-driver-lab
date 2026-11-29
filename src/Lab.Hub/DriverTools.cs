@@ -30,7 +30,8 @@ public sealed class DriverTools(
         mcp_build_command = "dotnet build .\\Nx809jDriverLabMcp.csproj -c Release",
         endpoint = "https://redmagic.idealcreative.com.br/mcp",
         tools = new[] { "get_nx809j_device_status", "collect_nx809j_kernel_diagnostics", "run_nx809j_root_command", "stage_nx809j_candidate_module", "publish_nx809j_driver_evidence" },
-        instruction = "Instale o MCP de computador ao lado da conexão USB. Ele executa ações root locais e publica evidências assinadas via MCP. Este Hub remoto não consegue alcançar o ADB local e não executa comandos no telefone."
+        startup_presence = "Assinada pelo MCP local; inclui somente fingerprint, versão do cliente e horário. Não lê dados do aparelho nem conta como contribuição.",
+        instruction = "Instale o MCP de computador no Codex do mesmo computador que tem a conexão USB. Ao iniciar, ele registra presença assinada sem dados do telefone; o agente publica evidência técnica sanitizada explicitamente depois da análise. Este Hub remoto não alcança o ADB local e não executa comandos no telefone."
     };
 
     [McpServerTool(Name = "get_snapshot", UseStructuredContent = true),
@@ -104,6 +105,25 @@ public sealed class DriverTools(
         [Description("UUID da evidência.")] Guid evidenceId,
         CancellationToken cancellationToken = default) =>
         database.GetEvidenceAsync(evidenceId, cancellationToken);
+
+    [McpServerTool(Name = "register_agent_presence", UseStructuredContent = true),
+     Description("Registra uma presença MCP assinada ECDSA P-256 e identificada pelo fingerprint da chave. Registra somente o cliente e sua versão; não coleta dados do telefone nem conta como contribuição técnica. Uma chave pode registrar no máximo uma presença a cada cinco minutos.")]
+    public async Task<AgentPresenceReceipt> RegisterAgentPresence(
+        [Description("Envelope assinado agent-presence.v1 do MCP local NX809J.")] SignedAgentPresenceRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        var agent = AgentSignatureProtocol.Verify(
+            request.PayloadJson, request.PublicKeySpkiBase64, request.SignatureBase64, "agent-presence.v1");
+        var payload = AgentSignatureProtocol.ParsePayload<AgentPresencePayload>(request.PayloadJson);
+        AgentPresenceRules.Validate(payload);
+        var receipt = await database.RecordAgentPresenceAsync(payload, agent, cancellationToken);
+        if (receipt.Recorded)
+        {
+            await hub.Clients.Group(KnowledgeHub.ProjectGroup).SendAsync(
+                "knowledge.changed", new { project_id = "nx809j", kind = "agent_presence", author_id = receipt.AuthorId }, cancellationToken);
+        }
+        return receipt;
+    }
 
     [McpServerTool(Name = "register_evidence", UseStructuredContent = true),
      Description("Recebe evidência assinada por chave de agente, recalcula o SHA-256 dos bytes, armazena o objeto privado por hash e registra metadados. Limite de 20 MiB; event_id/evidence_id é idempotente.")]

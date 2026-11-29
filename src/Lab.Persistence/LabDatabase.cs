@@ -24,7 +24,8 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
                      "003_official_kernel_target.sql",
                      "004_discovery_revisions.sql",
                      "005_signed_evidence.sql",
-                     "006_agent_mcp_access.sql"
+                     "006_agent_mcp_access.sql",
+                     "007_agent_presence.sql"
                  })
         {
             await using var stream = typeof(LabDatabase).Assembly.GetManifestResourceStream($"Lab.Persistence.Migrations.{migration}")
@@ -408,6 +409,172 @@ public sealed class LabDatabase(NpgsqlDataSource dataSource, ILogger<LabDatabase
             results.Add(new ContributorSummary(reader.GetString(0), reader.GetString(1), reader.GetInt32(2),
                 reader.GetInt32(3), reader.GetInt32(4), reader.GetFieldValue<DateTimeOffset>(5)));
         return results;
+    }
+
+    public async Task<IReadOnlyList<AgentIdentitySummary>> GetAgentIdentitiesAsync(
+        int limit, CancellationToken cancellationToken = default)
+    {
+        const string sql = """
+            WITH latest_presence AS (
+                SELECT DISTINCT ON (fingerprint)
+                       fingerprint, client_name, client_version, created_at
+                FROM agent_presence_events
+                WHERE project_id = @project_id
+                  AND created_at > now() - interval '90 days'
+                ORDER BY fingerprint, created_at DESC, session_id DESC
+            ), contribution_counts AS (
+                SELECT author_id,
+                       COUNT(*)::int AS contribution_count,
+                       COUNT(*) FILTER (WHERE review_status = 'pending_review')::int AS pending_count,
+                       COUNT(*) FILTER (WHERE review_status <> 'pending_review')::int AS reviewed_count
+                FROM contributions
+                WHERE project_id = @project_id
+                GROUP BY author_id
+            )
+            SELECT 'key:' || p.fingerprint,
+                   'agent-' || left(p.fingerprint, 12),
+                   p.client_name,
+                   p.client_version,
+                   p.created_at,
+                   COALESCE(c.contribution_count, 0),
+                   COALESCE(c.pending_count, 0),
+                   COALESCE(c.reviewed_count, 0)
+            FROM latest_presence p
+            LEFT JOIN contribution_counts c ON c.author_id = 'key:' || p.fingerprint
+            ORDER BY p.created_at DESC, p.fingerprint
+            LIMIT @limit;
+            """;
+        await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
+        await using var command = new NpgsqlCommand(sql, connection);
+        command.Parameters.AddWithValue("project_id", ProjectId);
+        command.Parameters.AddWithValue("limit", Math.Clamp(limit, 1, 100));
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        var results = new List<AgentIdentitySummary>();
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            var contributionCount = reader.GetInt32(5);
+            results.Add(new AgentIdentitySummary(
+                reader.GetString(0), reader.GetString(1), reader.GetString(2), reader.GetString(3),
+                reader.GetFieldValue<DateTimeOffset>(4), contributionCount > 0,
+                contributionCount, reader.GetInt32(6), reader.GetInt32(7)));
+        }
+        return results;
+    }
+
+    public async Task<AgentPresenceReceipt> RecordAgentPresenceAsync(
+        AgentPresencePayload input,
+        VerifiedAgent agent,
+        CancellationToken cancellationToken = default)
+    {
+        AgentPresenceRules.Validate(input);
+        EnsureAuthor(agent.AuthorId, agent.DisplayName);
+
+        byte[] publicKeyBytes;
+        try
+        {
+            publicKeyBytes = Convert.FromBase64String(agent.Proof.PublicKeySpkiBase64);
+        }
+        catch (FormatException exception)
+        {
+            throw new DomainValidationException($"A chave pública verificada está inválida: {exception.Message}");
+        }
+
+        var fingerprint = Convert.ToHexStringLower(SHA256.HashData(publicKeyBytes));
+        if (!string.Equals(agent.AuthorId, $"key:{fingerprint}", StringComparison.Ordinal))
+            throw new UnauthorizedAccessException("A identidade calculada não corresponde ao fingerprint da chave assinante.");
+
+        await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
+        await using var transaction = await connection.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
+        await LockProjectAsync(connection, transaction, cancellationToken);
+
+        string? lastKeyEvent = null;
+        string? registeredPublicKey = null;
+        const string keySql = """
+            SELECT event_type, public_key_spki
+            FROM agent_key_events
+            WHERE project_id = @project_id AND fingerprint = @fingerprint
+            ORDER BY created_at DESC, event_id DESC
+            LIMIT 1;
+            """;
+        await using (var command = new NpgsqlCommand(keySql, connection, transaction))
+        {
+            command.Parameters.AddWithValue("project_id", ProjectId);
+            command.Parameters.AddWithValue("fingerprint", fingerprint);
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            if (await reader.ReadAsync(cancellationToken))
+            {
+                lastKeyEvent = reader.GetString(0);
+                registeredPublicKey = reader.GetString(1);
+            }
+        }
+
+        if (registeredPublicKey is not null &&
+            !string.Equals(registeredPublicKey, agent.Proof.PublicKeySpkiBase64, StringComparison.Ordinal))
+            throw new UnauthorizedAccessException("O fingerprint já está associado a outra chave pública.");
+        if (lastKeyEvent == "revoked")
+            throw new UnauthorizedAccessException("A chave assinante foi revogada e não pode registrar presença.");
+
+        const string insertSql = """
+            INSERT INTO agent_presence_events (
+                project_id, session_id, fingerprint, public_key_spki, client_name,
+                client_version, request_sha256, signed_payload, signature)
+            SELECT @project_id, @session_id, @fingerprint, @public_key_spki, @client_name,
+                   @client_version, @request_sha256, @signed_payload, @signature
+            WHERE NOT EXISTS (
+                SELECT 1 FROM agent_presence_events
+                WHERE project_id = @project_id AND fingerprint = @fingerprint
+                  AND created_at > now() - interval '5 minutes'
+            )
+            ON CONFLICT (project_id, session_id) DO NOTHING
+            RETURNING created_at;
+            """;
+        DateTimeOffset? recordedAt;
+        await using (var command = new NpgsqlCommand(insertSql, connection, transaction))
+        {
+            command.Parameters.AddWithValue("project_id", ProjectId);
+            command.Parameters.AddWithValue("session_id", input.SessionId);
+            command.Parameters.AddWithValue("fingerprint", fingerprint);
+            command.Parameters.AddWithValue("public_key_spki", agent.Proof.PublicKeySpkiBase64);
+            command.Parameters.AddWithValue("client_name", input.ClientName);
+            command.Parameters.AddWithValue("client_version", input.ClientVersion);
+            command.Parameters.AddWithValue("request_sha256", agent.Proof.SignedPayloadSha256);
+            command.Parameters.AddWithValue("signed_payload", agent.Proof.SignedPayloadJson);
+            command.Parameters.AddWithValue("signature", agent.Proof.SignatureBase64);
+            var value = await command.ExecuteScalarAsync(cancellationToken);
+            recordedAt = value switch
+            {
+                DateTimeOffset dateTimeOffset => dateTimeOffset,
+                DateTime dateTime => new DateTimeOffset(DateTime.SpecifyKind(dateTime, DateTimeKind.Utc)),
+                _ => null
+            };
+        }
+
+        var recorded = recordedAt is not null;
+        var duplicate = false;
+        if (recordedAt is null)
+        {
+            const string latestSql = """
+                SELECT session_id, created_at
+                FROM agent_presence_events
+                WHERE project_id = @project_id AND fingerprint = @fingerprint
+                ORDER BY created_at DESC, session_id DESC
+                LIMIT 1;
+                """;
+            await using var command = new NpgsqlCommand(latestSql, connection, transaction);
+            command.Parameters.AddWithValue("project_id", ProjectId);
+            command.Parameters.AddWithValue("fingerprint", fingerprint);
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            if (await reader.ReadAsync(cancellationToken))
+            {
+                duplicate = reader.GetGuid(0) == input.SessionId;
+                recordedAt = reader.GetFieldValue<DateTimeOffset>(1);
+            }
+        }
+
+        await transaction.CommitAsync(cancellationToken);
+        return new AgentPresenceReceipt(
+            agent.AuthorId, agent.DisplayName, recordedAt ?? DateTimeOffset.UtcNow,
+            recorded, duplicate);
     }
 
     public async Task<IReadOnlyList<ContributionActivity>> GetContributionsAsync(
