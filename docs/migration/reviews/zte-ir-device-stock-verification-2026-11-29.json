@@ -1,0 +1,121 @@
+{
+  "schema": "nx809j-zte-ir-device-stock-verification/v1",
+  "observed_utc": "2026-11-29T16:47:48Z",
+  "decision": "STOCK_OPEN_CLOSE_AND_ANDROID_IR_QUERY_CONFIRMED",
+  "target": {
+    "model": "NX809J",
+    "android_release": "16",
+    "build_type": "userdebug",
+    "kernel_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "selinux": "Enforcing"
+  },
+  "tooling": {
+    "adb_version": "Android Debug Bridge version 1.0.41",
+    "transport": "USB ADB",
+    "privileged_shell": "native su 0"
+  },
+  "stock": {
+    "module": "zte_ir",
+    "path": "/vendor_dlkm/lib/modules/zte_ir.ko",
+    "sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1",
+    "gnu_build_id": "a7071df44c0337ffba0500929318b79726b8a3c2",
+    "loaded_build_id_note_sha256": "4e9c0ff731daf7874d593e600f39953754b3faa554000fb83a01d22ee770b30e",
+    "loaded_build_id_note_matches_reference": true,
+    "module_initstate": "live",
+    "taint": "O",
+    "provenance": {
+      "repository": "Coding-BR/zte-kernel-nx809j-drivers",
+      "commit": "52d5f8deea2abed326e90fb27bd3d67700f29b4a",
+      "path": "reference_modules/full_vendor_boot/zte_ir.ko"
+    }
+  },
+  "spi": {
+    "device": "spi15.0",
+    "driver": "/sys/bus/spi/drivers/zte_ir",
+    "driver_module": "/sys/module/zte_ir",
+    "modalias": "spi:zte_ir",
+    "device_tree_compatible": [
+      "zte,zte_ir"
+    ]
+  },
+  "character_device": {
+    "path": "/dev/zte_ir",
+    "device_number": "481:0",
+    "mode": "660",
+    "access": "open_read_only_then_close",
+    "refcount": {
+      "before": 0,
+      "while_open": 2,
+      "after_close": 0
+    },
+    "device_number_matches_spi_sysfs": true,
+    "build_id_note_stable": true
+  },
+  "android_ir": {
+    "feature_detected": true,
+    "framework_service": "consumer_ir",
+    "hal_service": "android.hardware.ir.IConsumerIr/default",
+    "has_ir_emitter": true,
+    "carrier_frequency_ranges_hz": [
+      {
+        "min_hz": 30000,
+        "max_hz": 30000
+      },
+      {
+        "min_hz": 33000,
+        "max_hz": 33000
+      },
+      {
+        "min_hz": 36000,
+        "max_hz": 36000
+      },
+      {
+        "min_hz": 38000,
+        "max_hz": 38000
+      },
+      {
+        "min_hz": 40000,
+        "max_hz": 40000
+      },
+      {
+        "min_hz": 56000,
+        "max_hz": 56000
+      }
+    ],
+    "interface": "https://android.googlesource.com/platform/frameworks/base/+/android-16.0.0_r1/core/java/android/hardware/IConsumerIrService.aidl",
+    "optical_transmission": "NOT_TESTED"
+  },
+  "pilot": {
+    "sha256": "93ac1e150d12b1c950ab93ed307c6adedb030cac40045c2efe9a8332b875d493",
+    "gnu_build_id": "f02a41740a3ba2a7185c7544f93b8cbb2adaa639",
+    "gnu_build_id_note_sha256": "08287f669d3cd4d5efe1af738253ea16d5710744734691760e949cffe235acd3",
+    "build_report": "zte-ir-gki-13761046-offline-build-2026-11-29.json",
+    "stock_and_pilot_basic_and_extended_imports_match": 28,
+    "module_layout_crc32": "e976b219",
+    "version_section_bytes": {
+      "__versions": 1792,
+      "__version_ext_crcs": 112,
+      "__version_ext_names": 453
+    },
+    "vermagic": {
+      "stock": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+      "pilot": "6.12.23-4k-gf1bdb13583da SMP preempt mod_unload modversions aarch64",
+      "common_suffix": "SMP preempt mod_unload modversions aarch64",
+      "release_prefix_rule": "The pinned GKI loader skips the release prefix when the ELF includes __versions.",
+      "loader_gate_source": "https://android.googlesource.com/kernel/common/+/f1bdb13583da85a47fcf1632a78ef52d6e6da651/kernel/module/main.c#2516",
+      "comparison_source": "https://android.googlesource.com/kernel/common/+/f1bdb13583da85a47fcf1632a78ef52d6e6da651/kernel/module/version.c#96"
+    },
+    "matching_arm64_function_entry_type_words": {
+      "cleanup_module": "e5c47d60",
+      "init_module": "6fbb3035",
+      "zte_ir_ioctl": "2af6cdbb",
+      "zte_ir_open": "9829071d",
+      "zte_ir_probe": "ba1082a1",
+      "zte_ir_release": "9829071d",
+      "zte_ir_remove": "509a2353",
+      "zte_ir_write": "c3d43b4d"
+    },
+    "device_load": "NOT_TESTED",
+    "official_source_integration": "PENDING"
+  }
+}

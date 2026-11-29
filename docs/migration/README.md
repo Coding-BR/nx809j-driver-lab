@@ -378,3 +378,9 @@ The [offline build report](reviews/zte-ir-gki-13761046-offline-build-2026-11-29.
 The [tested pilot recipe](../../tools/migration/build_zte_ir_gki13761046.sh) expects the pinned source and staged module source under `/pilot`, the CI artifacts at `/ci`, the toolchains at `/tc` and `/official-tools`, and an empty `/export` directory for results. Its documented input hashes bind the assembly and C files to the result. The produced binary and the build logs remain in local storage.
 
 The release string produced by this pilot differs from the NX809J's running release. BTF generation was skipped because the container lacked `vmlinux`. Both the stock reference and pilot lack a BTF section and a module signature trailer. Validation on the device and integration into the official vendor source tree remain pending.
+
+### Stock zte_ir on the NX809J
+
+The [device verification](reviews/zte-ir-device-stock-verification-2026-11-29.json) records a direct USB ADB test on the NX809J userdebug build. The installed file SHA-256 and the loaded GNU build ID note match the stock reference. The original driver owns `spi15.0`. Opening `/dev/zte_ir` in read-only mode raised the module reference count from 0 to 2. Closing it restored the count to 0. The Android infrared service reported an emitter and carrier frequencies of 30, 33, 36, 38, 40, and 56 kHz. Optical transmission still needs a separate measurement.
+
+The pilot and stock binaries each carry 28 matching entries in both basic and extended module version sections. The eight checked ARM64 function entry type words also match. Their `vermagic` release prefixes differ, and the pinned GKI loader skips that prefix when the ELF has a basic `__versions` section. The next device milestone is a controlled load of the exact pilot followed by restoration of the original. [GKI module version comparison](https://android.googlesource.com/kernel/common/+/f1bdb13583da85a47fcf1632a78ef52d6e6da651/kernel/module/version.c#96).
