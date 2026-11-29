@@ -74,6 +74,15 @@ def git_output(repo: pathlib.Path, *args: str) -> str:
     return result.stdout.strip()
 
 
+def git_bytes(repo: pathlib.Path, *args: str) -> bytes:
+    result = subprocess.run(
+        ["git", "-C", str(repo), *args],
+        check=True,
+        capture_output=True,
+    )
+    return result.stdout
+
+
 def modinfo_name(entry: dict, fallback: str) -> str:
     values = (entry.get("modinfo") or {}).get("name") or []
     if isinstance(values, str):
@@ -184,17 +193,45 @@ def build_kernel_target(kernel_root: pathlib.Path) -> dict:
     }
 
 
-def build_import(repo: pathlib.Path, kernel_root: pathlib.Path) -> dict:
+def build_import(repo: pathlib.Path, kernel_root: pathlib.Path, source_ref: str | None = None) -> dict:
     repo = repo.resolve(strict=True)
-    manifest_file = repo / MANIFEST_PATH
-    if not manifest_file.is_file():
-        raise FileNotFoundError(f"Manifesto ausente: {manifest_file}")
-    manifest_bytes = manifest_file.read_bytes()
+    source_map_entries: list[tuple[str, bytes, datetime]] = []
+    if source_ref:
+        source_head = git_output(repo, "rev-parse", "--verify", f"{source_ref}^{{commit}}")
+        source_clean = True
+        dirty_count = 0
+        manifest_bytes = git_bytes(repo, "show", f"{source_head}:{MANIFEST_PATH.as_posix()}")
+        commit_time = datetime.fromisoformat(
+            git_output(repo, "show", "-s", "--format=%cI", source_head)
+        )
+        map_listing = git_bytes(
+            repo, "ls-tree", "-r", "-z", "--name-only", source_head, "--", MAP_ROOT.as_posix()
+        )
+        map_paths = sorted(
+            path.decode("utf-8")
+            for path in map_listing.split(b"\0")
+            if path and path.endswith(b"/reconstruction_map.json")
+        )
+        source_map_entries = [
+            (map_path, git_bytes(repo, "show", f"{source_head}:{map_path}"), commit_time)
+            for map_path in map_paths
+        ]
+    else:
+        manifest_file = repo / MANIFEST_PATH
+        if not manifest_file.is_file():
+            raise FileNotFoundError(f"Manifesto ausente: {manifest_file}")
+        manifest_bytes = manifest_file.read_bytes()
+        source_head = git_output(repo, "rev-parse", "HEAD")
+        git_status = git_output(repo, "status", "--porcelain=v1", "--untracked-files=normal")
+        dirty_count = len([line for line in git_status.splitlines() if line.strip()])
+        source_clean = dirty_count == 0
+        for map_file in sorted((repo / MAP_ROOT).glob("*/reconstruction_map.json")):
+            source_map_entries.append((
+                map_file.relative_to(repo).as_posix(),
+                map_file.read_bytes(),
+                datetime.fromtimestamp(map_file.stat().st_mtime, timezone.utc),
+            ))
     manifest = json.loads(manifest_bytes)
-    source_head = git_output(repo, "rev-parse", "HEAD")
-    git_status = git_output(repo, "status", "--porcelain=v1", "--untracked-files=normal")
-    dirty_count = len([line for line in git_status.splitlines() if line.strip()])
-    source_clean = dirty_count == 0
 
     stock_entries = []
     for entry in manifest.get("entries", []):
@@ -212,16 +249,14 @@ def build_import(repo: pathlib.Path, kernel_root: pathlib.Path) -> dict:
             raise ValueError(f"Nome de módulo duplicado no manifesto stock: {module_name}")
         stock_by_name[module_name] = entry
 
-    maps = sorted((repo / MAP_ROOT).glob("*/reconstruction_map.json"))
     mapped_by_name: dict[str, tuple[dict, str, datetime, list[dict]]] = {}
     map_hashes: list[str] = []
-    for map_file in maps:
-        raw = map_file.read_bytes()
+    for map_path, raw, fallback_updated_at in source_map_entries:
         map_document = json.loads(raw)
-        module_name = str(map_document.get("driver") or map_file.parent.name)
+        module_name = str(map_document.get("driver") or pathlib.PurePosixPath(map_path).parent.name)
         mappings = map_document.get("mappings") or []
         if not isinstance(mappings, list):
-            raise ValueError(f"Campo mappings não é lista em {map_file}")
+            raise ValueError(f"Campo mappings não é lista em {map_path}")
         parsed = [parse_mapping(module_name, index, item) for index, item in enumerate(mappings)]
         map_hash = sha256_bytes(raw)
         map_hashes.append(f"{module_name}:{map_hash}")
@@ -230,9 +265,9 @@ def build_import(repo: pathlib.Path, kernel_root: pathlib.Path) -> dict:
             try:
                 updated_at = datetime.fromisoformat(str(generated).replace("Z", "+00:00"))
             except ValueError:
-                updated_at = datetime.fromtimestamp(map_file.stat().st_mtime, timezone.utc)
+                updated_at = fallback_updated_at
         else:
-            updated_at = datetime.fromtimestamp(map_file.stat().st_mtime, timezone.utc)
+            updated_at = fallback_updated_at
         mapped_by_name[module_name] = (map_document, map_hash, updated_at, parsed)
 
     all_names = sorted(set(stock_by_name) | set(mapped_by_name))
@@ -320,9 +355,13 @@ def main() -> int:
     parser.add_argument("--repo-root", required=True, type=pathlib.Path)
     parser.add_argument("--kernel-root", required=True, type=pathlib.Path)
     parser.add_argument("--output", required=True, type=pathlib.Path)
+    parser.add_argument(
+        "--source-ref",
+        help="Read only the specified immutable Git commit instead of the checkout's working tree.",
+    )
     args = parser.parse_args()
     try:
-        document = build_import(args.repo_root, args.kernel_root)
+        document = build_import(args.repo_root, args.kernel_root, args.source_ref)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         temporary = args.output.with_suffix(args.output.suffix + ".tmp")
         temporary.write_text(json.dumps(document, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")

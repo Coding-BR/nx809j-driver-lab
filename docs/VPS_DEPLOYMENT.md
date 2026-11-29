@@ -9,7 +9,7 @@ The `docker-compose.vps.yml` profile deploys the Hub and PostgreSQL behind the e
 - The production Coolify profile (`docker-compose.coolify.yml`) sets `LAB_ENABLE_MCP=true`. Public REST endpoints remain read-only; MCP accepts signed `register_evidence` and `submit_discovery` calls with ECDSA P-256, HTTP and per-key limits, private evidence storage, and append-only records. New submissions stay pending at trust level 0. The Hub exposes no ADB, root, build, or deployment command; phone commands remain local to each contributor's desktop MCP. See [`agent-access-control.md`](agent-access-control.md).
 - The older standalone profile (`docker-compose.vps.yml`) keeps `LAB_ENABLE_MCP=false`. Do not infer the Coolify production setting from that separate profile.
 - The database password belongs only in the server-side `/home/ubuntu/nx809j-driver-lab-redmagic/.env` file with mode `0640` and group `ubuntu`. The Compose stack mounts that file read-only; the Hub reads it through a secret-file path, and the Postgres entrypoint extracts the password at startup. Never put it in Coolify variables, Git, or a deployment archive.
-- `data/legacy-import.json` is a metadata-only baseline snapshot stored outside Git at `/home/ubuntu/nx809j-driver-lab-redmagic/data/legacy-import.json`. The production bind mount keeps that source available when Coolify checks out the public repository into a separate directory. The imported source reports an unclean legacy worktree; that status remains visible in the Hub.
+- `data/legacy-import.json` is a metadata-only snapshot stored outside Git at `/home/ubuntu/nx809j-driver-lab-redmagic/data/legacy-import.json`. The production bind mount keeps it available when Coolify checks out the public Hub repository into a separate directory. `source_head` and `source_manifest_sha256` pin the exact source data; generate production snapshots from a full Git commit with `tools/import_legacy.py --source-ref <full-git-commit>` so an unrelated dirty checkout cannot enter the import.
 
 ## Deploy from the repository directory
 
@@ -48,9 +48,20 @@ that snapshot as immutable history. An older import timestamp alone does not
 mean the source changed. Compare the snapshot manifest hash with a newly
 generated local metadata import before deciding to publish another snapshot.
 
-The importer reads the legacy and official trees without changing them and
-copies metadata only. Keep dirty source status visible; do not substitute an
-older clean branch just to make the dashboard appear current.
+The importer reads the official tree without changing it and copies metadata
+only. Use an explicit, published source commit for the legacy maps; never mark
+uncommitted changes as a clean snapshot. Snapshot IDs are append-only, so new
+content creates a new row while old snapshots remain queryable.
+
+Generate the server metadata file from a pinned public commit:
+
+```sh
+python tools/import_legacy.py \
+  --repo-root <legacy-driver-git-checkout> \
+  --kernel-root <official-kernel-source-tree> \
+  --source-ref <full-git-commit> \
+  --output data/legacy-import.json
+```
 
 ## Verify after deployment
 

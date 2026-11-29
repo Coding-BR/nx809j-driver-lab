@@ -29,7 +29,7 @@ Requisitos: Docker Desktop com Compose, Git e Python 3. O script assume que o re
 .\scripts\start-local.ps1 -OpenBrowser
 ```
 
-O script lê o repositório legado sem alterá-lo, grava um snapshot de metadados ignorado pelo Git em `data\legacy-import.json`, cria uma senha aleatória local em `.env` se necessário, sobe PostgreSQL e Hub no Docker e aguarda `/healthz`.
+O script lê o repositório legado sem alterá-lo, grava um snapshot de metadados ignorado pelo Git em `data\legacy-import.json`, cria uma senha aleatória local em `.env` se necessário, sobe PostgreSQL e Hub no Docker e aguarda `/healthz`. Para reproduzir um snapshot público, gere os metadados com `tools/import_legacy.py --source-ref <full-git-commit>`; essa opção lê mapas e manifesto diretamente do commit e ignora alterações não commitadas no checkout.
 
 O painel fica em `http://127.0.0.1:5187`. O servidor PostgreSQL não publica uma porta no host. O Hub é vinculado somente a `127.0.0.1`. `docker compose down` mantém o volume; `docker compose down --volumes` apaga os dados locais.
 
