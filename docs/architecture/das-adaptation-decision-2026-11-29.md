@@ -88,15 +88,37 @@ trees. For each `driver/function@stock_entry`, it should emit:
 The auditor must be append-only with respect to prior attestations, fail closed
 on missing dependency information, and distinguish a technically stale result
 from a failed historical result. Until function-level dependency closure is
-proven, retain the current whole-tree Joern check as the safe fallback. Do not
-mark existing tasks stale from this static audit alone: it inspected control
-flow and schemas but did not execute the verifier across the corpus or inspect
-all current gate records.
+proven, retain the current whole-tree Joern check as the safe fallback. A
+freshness report may classify evidence as stale, but it must not rewrite the
+historical microtask state or treat that classification as a failed gate.
 
 This confirms that DAS's scoped-invalidation idea is useful as a freshness
 index and scheduler policy, not as a replacement for the project's evidence
 store, function map, or deterministic gates. The implementation should be
 small and read-only first, then integrated only after its output is reviewed.
+
+## Read-only implementation result
+
+The first implementation is
+`tools/migration/audit_reconstruction_evidence_freshness.py`. It reads the
+legacy microtask manifests, stock module hashes, reconstruction maps, linked
+evidence, and the optional Docker engineering snapshot. Its report is
+`docs/migration/evidence-freshness-2026-11-29.json`.
+
+The run covered 24 driver directories and 731 microtasks: 0 `CURRENT`, 492
+`STALE`, and 239 `UNKNOWN`. For `zte_tpd`, 312 are stale and 55
+unknown. These are freshness states, not new gate verdicts. The tool preserves
+all historical manifest values and performs no scheduling, source edit,
+build, test, or promotion. It checks Joern against the current pinned lock and
+identifies byte, map, source-tree, and runner conflicts. Other gate-tool
+comparators and any dependency not represented by report inputs remain
+`UNKNOWN`.
+
+This is a first MIG-004/MIG-005 support artifact, not completion of their
+acceptance criteria: the report requires per-function review before reruns,
+and the regression suite has not been run. The older preliminary scan outputs
+were discarded; the report linked above was generated after making source-root
+ambiguity fail closed.
 
 No DAS package, dataset, prompt, model, or evaluator is added by this decision.
 

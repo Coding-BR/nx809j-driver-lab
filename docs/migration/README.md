@@ -179,3 +179,45 @@ promote a driver. Keep missing or conflicting evidence as `UNKNOWN`/`HOLD`.
 The separate [`audit_reconstruction_migration.py`](../../tools/migration/audit_reconstruction_migration.py)
 is the authoritative readiness audit; it also remains fail-closed when the
 official tree has no authenticated source revision or reviewed mappings.
+
+## Function-level evidence freshness (MIG-004)
+
+[`evidence-freshness-2026-11-29.json`](evidence-freshness-2026-11-29.json)
+is a read-only freshness scan of the clean legacy snapshot at commit
+`52d5f8deea2abed326e90fb27bd3d67700f29b4a` and the Docker engineering snapshot.
+It examined 24 driver directories and 731 microtasks:
+
+| Freshness | Microtasks |
+|---|---:|
+| `CURRENT` | 0 |
+| `STALE` | 492 |
+| `UNKNOWN` | 239 |
+
+The report does not rewrite a historical gate, schedule execution, alter a
+candidate, or promote a driver. `STALE` means a recorded byte hash, map,
+Joern input, or source-tree identity conflicts with the selected current
+inputs. `UNKNOWN` means an input is missing, the source copies differ, or the
+current tool identity cannot be compared. Neither state means the historical
+reconstruction itself failed. In particular, do not replay the 312 `STALE`
+and 55 `UNKNOWN` `zte_tpd` microtasks automatically; review each affected
+function and its evidence first, as required by MIG-005.
+
+The auditor verifies evidence-file hashes, stock-module identity, the current
+function-to-source mapping, strict Joern source-tree identity, and Joern's
+locked release/archive plus runner, query, map, and Ghidra input hashes. The
+other gate-tool versions still lack current comparators and therefore remain
+`UNKNOWN` where that comparison is required. The report is a scheduling index,
+not semantic, hardware, or release evidence.
+
+Reproduce without modifying either input tree, choosing a new output path for
+each preserved run:
+
+```powershell
+python tools/migration/audit_reconstruction_evidence_freshness.py `
+  --legacy-root <clean-legacy-snapshot> `
+  --engineering-root <docker-workspace>\engenharia `
+  --output docs/migration/evidence-freshness-<date>.json
+```
+
+The destination must be outside both input roots. The tool refuses to
+overwrite a report and never executes commands from evidence.
