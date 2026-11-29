@@ -1,0 +1,135 @@
+{
+  "schema": "nx809j-zte-tpd-stock-spi-linkage/v1",
+  "generated_utc": "2026-11-29T16:17:36Z",
+  "stock_artifact": {
+    "repository": "Coding-BR/zte-kernel-nx809j-drivers",
+    "commit": "52d5f8deea2abed326e90fb27bd3d67700f29b4a",
+    "path": "reference_modules/full_vendor_boot/zte_tpd.ko",
+    "git_blob": "49fe843f768aabd201f3edf1eeeb0fc18207fa1a",
+    "sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+    "bytes": 633536,
+    "gnu_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
+    "gnu_build_id_note_sha256": "9414886afdb69e84893c9cce410e0c9d2addf2ea7dadcd3393906e72c98dc41d"
+  },
+  "observed_device_binding": {
+    "model": "NX809J",
+    "kernel_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "driver": "synaptics_tcm_spi",
+    "spi_device": "spi19.0",
+    "module_owner": "zte_tpd",
+    "module_initstate": "live",
+    "module_note_path": "/sys/module/zte_tpd/notes/.note.gnu.build-id",
+    "module_note_sha256": "9414886afdb69e84893c9cce410e0c9d2addf2ea7dadcd3393906e72c98dc41d",
+    "device_file_path": "/vendor_dlkm/lib/modules/zte_tpd.ko",
+    "matches_stock_file_sha256": true,
+    "matches_stock_build_id_note": true,
+    "method": "ADB read-only sysfs and SHA-256 comparison"
+  },
+  "prior_capture": {
+    "capture_utc": "2026-11-29T15:25:41.170577Z",
+    "tool": "ADB and Perfetto v49.0",
+    "duration_ms_requested": 8000,
+    "trace_sha256": "b83086f0d934b0bff03437a04acdd7c6bad92517b26e7ae032a3bcff4ce7e4f0",
+    "trace_bytes": 1752785,
+    "trace_duration_ns": 7985089529,
+    "irq": 454,
+    "irq_label": "synaptics_tcm",
+    "spi_bus": 19,
+    "spi_chip_select": 0,
+    "irq_entries": 182,
+    "irq_exits": 182,
+    "spi_messages_submitted": 364,
+    "spi_messages_completed": 364,
+    "spi_transfers_started": 364,
+    "spi_transfers_completed": 364,
+    "irq_entries_with_following_spi_submission_within_20_ms": 182,
+    "irq_to_spi_min_ns": 7188,
+    "irq_to_spi_max_ns": 356980,
+    "reported_nonzero_error_or_loss_counters": 0,
+    "analysis": {
+      "script": "tools/migration/zte_tpd_spi_window.sql",
+      "processor": "Perfetto v56.1-c794fceab",
+      "processor_sha256": "becb22d3f2c51dc234627a3ffd5b066602575b50ad4eb082815156f1bc7cb65a",
+      "container": "node:24.22.1-bookworm-slim@sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c",
+      "network": "disabled",
+      "trace_mount": "read-only"
+    }
+  },
+  "stock_static_linkage": {
+    "tool": "pyelftools 0.33, AArch64 ELF relocation lookup by containing symbol",
+    "direct_calls": [
+      [
+        "init_module (alias zte_touch_init)",
+        "__platform_driver_register"
+      ],
+      [
+        "ztp_probe_work",
+        "syna_dev_module_init"
+      ],
+      [
+        "syna_dev_module_init",
+        "syna_hw_interface_init"
+      ],
+      [
+        "syna_dev_module_init",
+        "__platform_driver_register"
+      ],
+      [
+        "syna_hw_interface_init",
+        "__spi_register_driver"
+      ]
+    ],
+    "address_references": [
+      [
+        "init_module",
+        "zte_touch_device_driver"
+      ],
+      [
+        "zte_touch_device_driver",
+        "zte_touch_probe"
+      ],
+      [
+        "tpd_probe_work_init",
+        "ztp_probe_work"
+      ],
+      [
+        "tpd_workqueue_init",
+        "ztp_probe_work"
+      ],
+      [
+        "syna_dev_module_init",
+        "syna_dev_driver"
+      ],
+      [
+        "syna_hw_interface_init",
+        "syna_spi_driver"
+      ]
+    ],
+    "stock_map_sha256": "9f89609f60f9985fd60638c5d3d1d6c44f81a3482c4503265001605349c0b7ea",
+    "stock_map_git_blob": "01e7d344139ba9a108ea39583caf20730c0d274e",
+    "scope": "Relevant static edges. The SPI/IRQ trace does not observe the C registration calls."
+  },
+  "official_tree_composition": {
+    "tree": "NX809J_Android16_kernel(6.12.23)",
+    "path": "vendor/qcom/opensource/touch-drivers",
+    "file_sha256": {
+      "Kbuild": "3ca1f7dfdd15ca0e2fb0337f69073488ea51dff396c2ad43f8f92bd9a368779b",
+      "touch_modules.bzl": "c9ff7763901e0113c7612d6f4119a3ccff362a3a6b647b85be392fd0e278b832",
+      "synaptics_tcm/synaptics_tcm_core.c": "6e2226fe68c0592750e9ec9360297edcc49013aa60f857e112286d915bfd5e3b",
+      "synaptics_tcm/synaptics_tcm_i2c.c": "a43307c0472e8699b80b01434abe29e5b0a24fd48ff7a41323adeeae644fea7b",
+      "synaptics_tcm/synaptics_tcm_spi.c": "09bda20e921a030ddf99db761e23f23453a5a234be8990c5977ea969d3dd719e"
+    },
+    "checked_product": "synaptics_tcm_ts",
+    "selected_sources_in_kbuild_and_bazel": [
+      "synaptics_tcm_core.c",
+      "synaptics_tcm_i2c.c",
+      "synaptics_tcm_touch.c"
+    ],
+    "core_init_path_in_checked_source": "syna_tcm_module_init -> syna_tcm_bus_init -> i2c_add_driver",
+    "provided_spi_wrapper": "syna_tcm_bus_init_spi -> spi_register_driver",
+    "spi_source_selected_by_checked_rules": false,
+    "spi_wrapper_called_by_core_init": false,
+    "integration": "HOLD"
+  },
+  "scope": "Stock binding, event timing and static registration evidence. Candidate validation and source migration remain pending."
+}

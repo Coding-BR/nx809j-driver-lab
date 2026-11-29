@@ -1,0 +1,360 @@
+{
+  "schema": "nx809j-gki-symvers-stock-comparison/v1",
+  "scope": "Versioned imports in the identified stock files compared with the supplied table",
+  "symvers_sha256": "f14c17901de899939c53745b7618dc3f73fdf0e93f5440e85d0c4fc216d83c1c",
+  "gki_export_count": 9124,
+  "gki_module_layout_crc32": "e976b219",
+  "summary": {
+    "modules": 24,
+    "all_imports_match": 14,
+    "modules_with_missing_symbols": 10,
+    "modules_with_crc_mismatch": 0,
+    "matched_import_entries": 1080,
+    "missing_import_entries": 37,
+    "mismatched_import_entries": 0
+  },
+  "modules": [
+    {
+      "module": "aw86320",
+      "stock_sha256": "0ea02c77294f3cc5eeafb1ae1c47cd4e6e1d9f3491662f17ed26d3da2224fddc",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 46,
+      "matched": 46,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "aw9620x",
+      "stock_sha256": "3211fdc4b97aabe3c0db8f06f3ec07da8c3c382a6273412adb089940e9d4b532",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 63,
+      "matched": 63,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "fp_goodix",
+      "stock_sha256": "534bdb87c4612ef6b7fe5663a10203179181cf3da1ce407b602b5e4fa8e67562",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 74,
+      "matched": 68,
+      "missing_symbols": [
+        "panel_event_notifier_register",
+        "panel_event_notifier_unregister",
+        "zlog_client_notify",
+        "zlog_client_record",
+        "zlog_register_client",
+        "zlog_unregister_client"
+      ],
+      "mismatches": [],
+      "decision": "GKI_TABLE_INCOMPLETE_FOR_STOCK_IMPORTS"
+    },
+    {
+      "module": "ftmmod",
+      "stock_sha256": "fe598a656ef1dbbcc48c78b0f9eb94ee1e6fe05c07f4e073f3e1c6470abbc4eb",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 16,
+      "matched": 14,
+      "missing_symbols": [
+        "is_secboot_device",
+        "qcom_scm_qseecom_call"
+      ],
+      "mismatches": [],
+      "decision": "GKI_TABLE_INCOMPLETE_FOR_STOCK_IMPORTS"
+    },
+    {
+      "module": "gpio_keys_nubia",
+      "stock_sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 64,
+      "matched": 64,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "haptic_86938",
+      "stock_sha256": "05e946134e27ef741fcbb67cdb2dcc93bf9a75f439fa341178459c3e8825187e",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 86,
+      "matched": 86,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "nubia_hw_version",
+      "stock_sha256": "b24e66e189267f240d637d826169d1bcb28abda390260a88cf52124dbbabfc6c",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 25,
+      "matched": 25,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "rdbg",
+      "stock_sha256": "05aaaf7e0da03cbf25343e32d9a0a7a965de6907eef342a1d9d4b0b55cd11a12",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 36,
+      "matched": 35,
+      "missing_symbols": [
+        "qcom_smem_get"
+      ],
+      "mismatches": [],
+      "decision": "GKI_TABLE_INCOMPLETE_FOR_STOCK_IMPORTS"
+    },
+    {
+      "module": "soc_fan",
+      "stock_sha256": "4da6fb10051f99abf84552f6f0dd7ef2dc21f331871ec9988ce2e922e0012793",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 41,
+      "matched": 41,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "zlog_common",
+      "stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 32,
+      "matched": 31,
+      "missing_symbols": [
+        "zlog_write_internal"
+      ],
+      "mismatches": [],
+      "decision": "GKI_TABLE_INCOMPLETE_FOR_STOCK_IMPORTS"
+    },
+    {
+      "module": "zlog_exception",
+      "stock_sha256": "30948fd9026aa0a33d5602c0a395f8bf89c9aaa717317c4c2866e29ab7cad372",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 28,
+      "matched": 28,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "zlog_test",
+      "stock_sha256": "e595c91cb5ef517c620d362c82eb05bca98cd5726757b9a6cb7cb96a788747e1",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 18,
+      "matched": 13,
+      "missing_symbols": [
+        "zlog_client_notify",
+        "zlog_client_record",
+        "zlog_register_client",
+        "zlog_unregister_client",
+        "zte_misc_register_callback"
+      ],
+      "mismatches": [],
+      "decision": "GKI_TABLE_INCOMPLETE_FOR_STOCK_IMPORTS"
+    },
+    {
+      "module": "zte_charger_policy",
+      "stock_sha256": "0513da230bbc9b82efacdac8309bbc24f94c9ae40f7faefc617ca7e86bf8316c",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 40,
+      "matched": 34,
+      "missing_symbols": [
+        "zte_misc_register_callback",
+        "zte_power_supply_get_by_name",
+        "zte_power_supply_get_property",
+        "zte_power_supply_put",
+        "zte_power_supply_set_property",
+        "zte_poweroff_charging_status"
+      ],
+      "mismatches": [],
+      "decision": "GKI_TABLE_INCOMPLETE_FOR_STOCK_IMPORTS"
+    },
+    {
+      "module": "zte_fingerprint",
+      "stock_sha256": "4ad15396f5c4fa1f6153dbb6e469476a9ec437daee186498dce94bc28f7d8675",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 74,
+      "matched": 68,
+      "missing_symbols": [
+        "panel_event_notifier_register",
+        "panel_event_notifier_unregister",
+        "zlog_client_notify",
+        "zlog_client_record",
+        "zlog_register_client",
+        "zlog_unregister_client"
+      ],
+      "mismatches": [],
+      "decision": "GKI_TABLE_INCOMPLETE_FOR_STOCK_IMPORTS"
+    },
+    {
+      "module": "zte_imem_info",
+      "stock_sha256": "6a0fff182e40e9676a321e6c55796ed94d382faf3ec1e1999a53e5076ffd3e65",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 12,
+      "matched": 12,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "zte_ir",
+      "stock_sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 28,
+      "matched": 28,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "zte_led",
+      "stock_sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 62,
+      "matched": 59,
+      "missing_symbols": [
+        "zlog_client_notify",
+        "zlog_client_record",
+        "zlog_register_client"
+      ],
+      "mismatches": [],
+      "decision": "GKI_TABLE_INCOMPLETE_FOR_STOCK_IMPORTS"
+    },
+    {
+      "module": "zte_misc",
+      "stock_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 27,
+      "matched": 27,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "zte_power_supply",
+      "stock_sha256": "2ae6f7615c9a4fea48a84fb2595d2f52dd049c11749b7cd2a3d9037dfcd813e8",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 66,
+      "matched": 66,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "zte_ramdisk_reboot",
+      "stock_sha256": "598d5862b03a7f1fdc60318ca53fb6837716662c591991390e6f946aafb2d740",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 30,
+      "matched": 30,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "zte_reboot_ext",
+      "stock_sha256": "1e5b8e9e91f304236802d52a316570f6649b8f504b58558b28909d48c62d910f",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 32,
+      "matched": 31,
+      "missing_symbols": [
+        "get_ss_panic_buf_byte"
+      ],
+      "mismatches": [],
+      "decision": "GKI_TABLE_INCOMPLETE_FOR_STOCK_IMPORTS"
+    },
+    {
+      "module": "zte_sensor_sensitivity",
+      "stock_sha256": "1f1340bea19dddf3aa5d5b48028c47611f8a222f025b43dde883950573c64032",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 19,
+      "matched": 19,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "zte_stats_info",
+      "stock_sha256": "20f5f60ddbdc5412de08a5ec0a62d34bfe3dd8cebba0cb54cda6ffc7bdb64d96",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 45,
+      "matched": 45,
+      "missing_symbols": [],
+      "mismatches": [],
+      "decision": "ALL_STOCK_VERSIONED_IMPORTS_MATCH_GKI"
+    },
+    {
+      "module": "zte_tpd",
+      "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+      "stock_module_layout_crc32": "e976b219",
+      "stock_versioned_imports": 153,
+      "matched": 147,
+      "missing_symbols": [
+        "panel_event_notifier_register",
+        "panel_event_notifier_unregister",
+        "zlog_client_notify",
+        "zlog_client_record",
+        "zlog_register_client",
+        "zte_get_boot_mode"
+      ],
+      "mismatches": [],
+      "decision": "GKI_TABLE_INCOMPLETE_FOR_STOCK_IMPORTS"
+    }
+  ],
+  "generated_utc": "2026-11-29T16:17:36Z",
+  "gki_identity": {
+    "tag": "android16-6.12-2025-06_r8",
+    "build_id": 13761046,
+    "android_common_commit": "f1bdb13583da85a47fcf1632a78ef52d6e6da651",
+    "android_common_tree": "cd6d185cff679a2e93141170b08c46ab6b343669",
+    "kernel_build_commit": "1ce2b21bd48adc249b150c2eb33552ee0b28ac5e",
+    "clang_prebuilts_commit": "a741a2fd374428667c42fee262ff4d2deeda02b5",
+    "catalog": "https://source.android.com/docs/core/architecture/kernel/gki-android16-6_12-release-builds.json",
+    "tag_page": "https://android.googlesource.com/kernel/common/%2B/refs/tags/android16-6.12-2025-06_r8",
+    "artifacts": {
+      "kernel_aarch64_Module.symvers": {
+        "url": "https://ci.android.com/builds/submitted/13761046/kernel_aarch64/latest/raw/kernel_aarch64_Module.symvers",
+        "sha256": "f14c17901de899939c53745b7618dc3f73fdf0e93f5440e85d0c4fc216d83c1c",
+        "bytes": 558891
+      },
+      "kernel_aarch64_dot_config": {
+        "url": "https://ci.android.com/builds/submitted/13761046/kernel_aarch64/latest/raw/kernel_aarch64_dot_config",
+        "sha256": "be5ff2bf6ef47c79a6288e0d6c2191949a867c031171aece6cc9cb3a3e0c3b0a",
+        "bytes": 220156
+      },
+      "manifest_13761046.xml": {
+        "url": "https://ci.android.com/builds/submitted/13761046/kernel_aarch64/latest/raw/manifest_13761046.xml",
+        "sha256": "009098859a0da1d7017dd560633d7c88a0a07cc4541053672c5a3481f06bd917",
+        "bytes": 8814
+      }
+    }
+  },
+  "device_config_check": {
+    "model": "NX809J",
+    "kernel_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "source": "/proc/config.gz via direct ADB, uncompressed with zcat",
+    "sha256_normalized_lf": "be5ff2bf6ef47c79a6288e0d6c2191949a867c031171aece6cc9cb3a3e0c3b0a",
+    "bytes_after_normalization": 220156,
+    "matches_ci_config_after_lf_normalization": true,
+    "compared_config_options": 6391,
+    "changed_options": 0
+  },
+  "stock_inventory": {
+    "repository": "Coding-BR/zte-kernel-nx809j-drivers",
+    "commit": "52d5f8deea2abed326e90fb27bd3d67700f29b4a",
+    "root": "reference_modules/full_vendor_boot",
+    "input_inventory": "docs/migration/reviews/docker-curated-module-kmi-triage-2026-11-29.json"
+  },
+  "verification_environment": {
+    "docker_image": "python@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b",
+    "network": "disabled",
+    "input_mounts": "read-only",
+    "auditor_exit": 3
+  },
+  "limits": [
+    "The comparison covers versioned imports in the preserved stock modules.",
+    "Ten modules need additional vendor exports. Missing symbols remain unresolved.",
+    "The old reconstructed binaries still require rebuild. Independent review, device loading and official-tree integration are separate gates."
+  ]
+}

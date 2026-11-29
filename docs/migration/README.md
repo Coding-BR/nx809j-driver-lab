@@ -335,4 +335,26 @@ python tools/migration/audit_device_verified_kmi_corpus.py `
 
 ## Live touchscreen binding (2026-11-29)
 
-[The device binding report](reviews/device-touch-driver-binding-2026-11-29.json) records the live path `synaptics_tcm_touch` → `synaptics_tcm_spi` → module owner `zte_tpd`, with the on-device `zte_tpd.ko` hash matching the stock reference. The requested source tree contains `synaptics_tcm_spi.c`, but its checked Kbuild/Bazel rule omits the SPI object and the expected `zte_tpd` source subtree is absent. The report is a passive binding observation; no physical touch trace or candidate load has been performed. The next dynamic step is a short SPI trace around a controlled screen touch, followed by reconciliation of the module's actual source/build composition before any official-tree migration.
+[The device binding report](reviews/device-touch-driver-binding-2026-11-29.json) records the original passive binding observation. The live input `synaptics_tcm_touch` uses `synaptics_tcm_spi` inside `zte_tpd`.
+
+[The stock SPI follow-up](reviews/zte-tpd-stock-spi-linkage-2026-11-29.json) matches both the installed file SHA-256 and the loaded module's GNU build ID note to the stock reference. The previously authorized eight-second trace has 182 Synaptics IRQ entries and 364 SPI messages submitted on `spi19.0`. Every one of the 182 entries had a following SPI submission within the 20 ms pairing window. The observed delays ranged from 7,188 to 356,980 ns. [The Trace Processor query](../../tools/migration/zte_tpd_spi_window.sql) produces these counts from the local trace and checks reported error and loss counters. The raw trace stays local.
+
+The stock ELF relocations show `ztp_probe_work` calling `syna_dev_module_init`, which calls `syna_hw_interface_init` and registers the Synaptics SPI driver through `__spi_register_driver`. The checked Kbuild and Bazel rules in the extracted tree build `synaptics_tcm_ts` with the I²C source. Its core calls the I²C bus initializer, and the separate SPI wrapper has no call from that core initializer. Migration must account for the stock ZTE module composition and its registration path. The hardware gate for reconstructed code remains pending.
+
+## Official GKI build 13761046
+
+The local archive search documented above was limited to files already on disk. The [official Android GKI tag](https://android.googlesource.com/kernel/common/%2B/refs/tags/android16-6.12-2025-06_r8) links commit `f1bdb13583da85a47fcf1632a78ef52d6e6da651` to CI build `13761046`. Android CI supplied the build manifest, the ARM64 configuration, and `Module.symvers`. The CI configuration has the same SHA-256 as the NX809J's decompressed `/proc/config.gz` after newline normalization. The `module_layout` CRC is `e976b219`.
+
+[The Docker comparison](reviews/aosp-gki-13761046-stock-kmi-2026-11-29.json) found 1,080 matching versioned import entries across 24 hash verified stock modules, with zero CRC conflicts among the shared symbols. The table covers all versioned imports in 14 modules, including the 28 in `zte_ir` and the 64 in `gpio_keys_nubia`. Ten modules still need vendor exports. The table covers 147 of 153 in `zte_tpd` and 31 of 32 in `zlog_common`. The 37 missing entries count occurrences across modules. The old Docker candidates still need to be rebuilt with verified inputs.
+
+Reproduce the comparison with the pinned artifact and the existing stock inventory:
+
+~~~powershell
+python tools/migration/audit_gki_symvers_stock.py `
+  --symvers <kernel_aarch64_Module.symvers> `
+  --expected-symvers-sha256 f14c17901de899939c53745b7618dc3f73fdf0e93f5440e85d0c4fc216d83c1c `
+  --stock-root <full_vendor_boot> `
+  --inventory docs/migration/reviews/docker-curated-module-kmi-triage-2026-11-29.json
+~~~
+
+The tool emits JSON for every verified input set. Exit code 0 means full coverage, 2 means a CRC conflict, and 3 means missing coverage or incomplete input. Use the exact CI source, configuration, and symbol table when building modules. Compare each rebuilt module with its stock reference before considering a hardware test.
