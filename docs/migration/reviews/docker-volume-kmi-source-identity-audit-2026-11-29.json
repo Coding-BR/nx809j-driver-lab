@@ -1,0 +1,82 @@
+{
+  "report_schema": "nx809j-kmi-volume-source-audit/v1",
+  "report_type": "docker-volume-kmi-source-identity-audit",
+  "generated_utc": "2026-11-29T12:06:04Z",
+  "method": {
+    "docker_image": "python:3.13-alpine@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e",
+    "container_root_filesystem": "read-only",
+    "source_and_output_volume_mounts": "read-only",
+    "device_modules_loaded": false
+  },
+  "docker_volume_repositories": [
+    {
+      "volume": "nubia_sm8850_kernel_src",
+      "git_head": "e1ea0289c329945af9422e58256a37f7603fa098",
+      "repository": "Coding-BR/android_kernel_nubia_sm8850_qwjujube",
+      "commit_message": "configs: disable CONFIG_DEVTMPFS to prevent Android boot loop",
+      "commit_created_utc": "2026-07-11T17:43:48Z",
+      "commit_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/commit/e1ea0289c329945af9422e58256a37f7603fa098"
+    },
+    {
+      "volume": "nubia_sm8850_kernel_src_nx809j_release_20260711",
+      "git_head": "3356b35306d35d5a480e3b63df1a9f065b5d9f55",
+      "repository": "Coding-BR/android_kernel_nubia_sm8850_qwjujube",
+      "commit_message": "reconstruct",
+      "commit_created_utc": "2026-07-11T00:30:10Z",
+      "commit_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/commit/3356b35306d35d5a480e3b63df1a9f065b5d9f55",
+      "public_commit_diff_includes": [
+        "kernel_platform/common/drivers/soc/qcom/zte/Makefile",
+        "kernel_platform/common/kernel/module/main.c",
+        "vendor/qcom/opensource/zte-drivers/zte_stats_info/Kbuild",
+        "vendor/qcom/opensource/zte-drivers/zte_stats_info/zte_stats_info.c"
+      ],
+      "worktree_cleanliness_verified": false
+    },
+    {
+      "volume": "nubia_sm8850_kernel_src_nx809j_oout_20261030",
+      "git_head": "3356b35306d35d5a480e3b63df1a9f065b5d9f55",
+      "repository": "Coding-BR/android_kernel_nubia_sm8850_qwjujube",
+      "release_header": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k"
+    }
+  ],
+  "release_suffix_resolution": {
+    "device_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "config_localversion_auto": "y",
+    "matching_public_commit": "f1bdb13583da85a47fcf1632a78ef52d6e6da651",
+    "matching_public_commit_repository": "OnePlusOSS/android_kernel_common_oneplus_sm8850",
+    "matching_public_commit_message": "ANDROID: GKI: Update symbol list file for xiaomi",
+    "matching_public_commit_created_utc": "2025-07-09T10:22:53Z",
+    "commit_url": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8850/commit/f1bdb13583da85a47fcf1632a78ef52d6e6da651",
+    "interpretation": "The uname suffix is consistent with this public GKI source commit. It does not identify the complete Nubia downstream patch stack or authenticate the reconstructed Docker checkout."
+  },
+  "module_symvers": {
+    "sha256": "28083216e6811ec80cee75c23da0c33168eb1206e008cd2cc469fe4592f0ac83",
+    "bytes": 469648,
+    "module_layout_crc": "de6485ed",
+    "copies_in_source_release_output_volumes": 4,
+    "copies_in_gpio_keys_nubia_kbuild_volumes": 18,
+    "all_scanned_copies_byte_identical": true,
+    "target_stock_module_layout_crc": "e976b219",
+    "matches_target_stock": false
+  },
+  "configuration_comparison": {
+    "source_file": "Docker volume kernel/stock_config",
+    "source_sha256": "be5ff2bf6ef47c79a6288e0d6c2191949a867c031171aece6cc9cb3a3e0c3b0a",
+    "build_config_sha256": "b3ca00186d0849f409e760297023cd3b198202656f216f5726704c05fa944288",
+    "textual_option_difference_count": 8,
+    "differences": [
+      ["CONFIG_CC_CAN_LINK", "y", "missing"],
+      ["CONFIG_CC_CAN_LINK_STATIC", "y", "missing"],
+      ["CONFIG_GKI_HACKS_FOR_DEBUG_CONFIG", "missing", "n"],
+      ["CONFIG_KSU", "missing", "n"],
+      ["CONFIG_QCOM_SCM", "missing", "n"],
+      ["CONFIG_QCOM_VM_MEMORY_FEATURES_NONGKI", "missing", "n"],
+      ["CONFIG_SWIOTLB_NONLINEAR", "missing", "n"],
+      ["CONFIG_UAPI_HEADER_TEST", "n", "missing"]
+    ],
+    "device_config_identity_verified": false,
+    "interpretation": "The two saved files agree on the observed release and key module-versioning flags, but the full stock_config file was not independently hash-bound to the device's compressed /proc/config.gz. The eight textual differences do not establish the CRC cause."
+  },
+  "decision": "DOCKER_KMI_OUTPUTS_ARE_NOT_TARGET_COMPATIBLE",
+  "next_action": "Compare a clean build of the identified f1bdb GKI base plus authenticated NX809J downstream sources and full device configuration against the stock module CRC set. Do not load candidates or promote this Docker Module.symvers as target ABI."
+}
