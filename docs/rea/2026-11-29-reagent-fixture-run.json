@@ -32,9 +32,22 @@
     "python": "3.12.10",
     "uv": "0.13.10"
   },
+  "windows_bootstrap": {
+    "installer": "tools/reagent/setup-reagent.ps1",
+    "uv_asset": "uv-x86_64-pc-windows-msvc.zip",
+    "uv_asset_sha256": "297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683",
+    "uv_version_check": "PASS",
+    "python_version": "3.12.10",
+    "python_install_scope": "tools/rea/runs/uv-0.13.10/python",
+    "project_environment": "tools/reagent/.venv",
+    "locked_sync": "PASS",
+    "reagent_cli_version_check": "PASS"
+  },
   "checks": {
     "rea_and_bridge_compose_config": "PASS",
     "pinned_clang_version": "PASS",
+    "pinned_clang_prepare_script": "PASS",
+    "pinned_windows_reagent_bootstrap": "PASS",
     "fixture_repeat_build": "PASS",
     "aarch64_elf_inspection": "PASS",
     "ghidra_headless_import": "PASS",

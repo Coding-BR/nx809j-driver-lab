@@ -17,6 +17,7 @@
     "compiler_binary_sha256": "2603435cc1f030ded14648f6ad19c70fa640c9f4b53aad73a83321753571a4b5",
     "compiler_reported_version": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1",
     "compiler_llvm_source_revision": "b3a530ec6537146650e42be89f1089e9a3588460",
+    "installer_script": "tools/reagent/prepare-kernel-clang.ps1",
     "config_evidence": [
       {
         "path": "kernel_platform/common/build.config.constants",
@@ -94,7 +95,9 @@
       "source": "https://github.com/astral-sh/uv/releases/tag/0.13.10",
       "signed_release_commit_prefix": "e3e7c1e",
       "windows_asset": "uv-x86_64-pc-windows-msvc.zip",
+      "windows_asset_url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-pc-windows-msvc.zip",
       "windows_asset_sha256": "297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683",
+      "windows_installer_script": "tools/reagent/setup-reagent.ps1",
       "linux_asset": "uv-x86_64-unknown-linux-gnu.tar.gz",
       "linux_asset_sha256": "bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c"
     },

@@ -43,17 +43,19 @@ No PowerShell, verifique o container REA:
 .\tools\rea\run.ps1 doctor --provider ghidra --json
 ```
 
-Para reconstrução assistida por função, o padrão fixa Python 3.12.10, `auto-re-agent` 0.4.0 e `ghidra-ai-bridge` 0.2.0. A resolução completa das dependências está em `tools/reagent/uv.lock`; use `uv 0.13.10` e instale no ambiente isolado do projeto:
+Para reconstrução assistida por função, o padrão fixa Python 3.12.10, `uv` 0.13.10, `auto-re-agent` 0.4.0 e `ghidra-ai-bridge[headless]` 0.2.0. A resolução completa das dependências está em `tools/reagent/uv.lock`. O setup local baixa o asset oficial, confere o SHA-256 e prepara o ambiente isolado:
 
 ```powershell
-# Instalador oficial do uv 0.13.10 para Windows; confirme com `uv --version`.
-powershell -ExecutionPolicy Bypass -c "irm https://releases.astral.sh/github/uv/releases/download/0.13.10/uv-installer.ps1 | iex"
-uv sync --locked --project tools/reagent
-uv run --locked --project tools/reagent re-agent --version
-uv run --locked --project tools/reagent re-agent --config tools/reagent/re-agent.yaml.example doctor
+.\tools\reagent\setup-reagent.ps1
 ```
 
-Antes de apontar o ReAgent para um driver, siga [`tools/reagent/README.md`](tools/reagent/README.md): importe um fixture sintético no Ghidra, exporte a evidência com Ghidra Bridge, gere e revise um plano limitado e execute no máximo uma função. Codex CLI usa a sessão local autenticada; nenhuma chave de API entra no projeto. As saídas e logs do ReAgent ficam fora do Git. Build, paridade e validação no aparelho são gates diferentes; uma saída aceita pelo ReAgent continua sendo candidata até revisão independente.
+Prepare o compilador Linux Android `r536225` fixado para a árvore oficial e confira o fluxo com [`tools/reagent/README.md`](tools/reagent/README.md):
+
+```powershell
+.\tools\reagent\prepare-kernel-clang.ps1
+```
+
+O perfil de exemplo falha fechado enquanto não houver comandos de build e teste revisados e explicitamente confiáveis. Use Codex CLI com a sessão local autenticada; nenhuma chave de API entra no projeto. As saídas e logs do ReAgent ficam fora do Git. Build, paridade, validação diferencial e teste no aparelho são gates diferentes; `UNKNOWN` bloqueia promoção.
 
 O [Orchestrator 0.15.6](https://github.com/OrchestratorInc/agent-orchestrator/releases/tag/v0.15.6) é opcional para coordenar agentes locais. A CLI `ao.exe` vem no aplicativo desktop; não instale o antigo launcher npm. O setup oficial está na [documentação da CLI](https://docs.orchestrator.inc/cli/).
 

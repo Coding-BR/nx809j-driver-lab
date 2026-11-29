@@ -23,7 +23,15 @@ orchestrator:
   max_llm_calls_per_function: 12
   selection_strategy: dependency-order
 
-# Disabled by default. A real driver needs reviewed, meaningful build/test gates.
-# Keeping validation disabled allows exploration only and cannot establish PASS.
+# This profile fails closed until reviewed project-owned commands are configured.
+# Set trust_configured_commands only after auditing every configured command.
 validation:
-  enabled: false
+  enabled: true
+  copy_project: true
+  build_commands: []
+  test_commands: []
+  require_build: true
+  require_tests: true
+  require_verified: true
+  trust_configured_commands: false
+  parity_fail_on_red: true
