@@ -5,7 +5,7 @@ description = "Pinned ReAgent and Ghidra Bridge environment for NX809J driver re
 requires-python = "==3.12.*"
 dependencies = [
   "auto-re-agent[ghidra-bridge]==0.4.0",
-  "ghidra-ai-bridge==0.2.0",
+  "ghidra-ai-bridge[headless]==0.2.0",
 ]
 
 [tool.uv]

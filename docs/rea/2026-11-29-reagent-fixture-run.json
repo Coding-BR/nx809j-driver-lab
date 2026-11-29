@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-11-29",
+  "purpose": "Verify pinned Linux kernel Clang fixture reproducibility and exercise the Ghidra Bridge plus ReAgent lane.",
+  "toolchain": {
+    "clang_revision": "r536225",
+    "aosp_commit": "70a12c4fe88940ab2b0e6d763492dffa2f07e15a",
+    "archive_bytes": 1113345344,
+    "archive_sha256": "cab865c0a32a78af539b3b4f2a9fcc8022e7c4bc2cc7342b3795367a660c0f92",
+    "compiler_reported_version": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1",
+    "compiler_binary_sha256": "2603435cc1f030ded14648f6ad19c70fa640c9f4b53aad73a83321753571a4b5",
+    "fixture_source_sha256": "8da4f0d754babc3c2e93cd43af855a13964dd78d4955659783d690ad72e8bf68",
+    "compile_arguments": [
+      "--target=aarch64-linux-gnu",
+      "-O1",
+      "-fno-inline",
+      "-fno-pic",
+      "-c"
+    ],
+    "first_object_sha256": "a50f62259fcfbd4715524515851c6b830516185b0c419dfbac3bef7e2ec1bed0",
+    "repeat_object_sha256": "a50f62259fcfbd4715524515851c6b830516185b0c419dfbac3bef7e2ec1bed0",
+    "repeat_build_identical": true,
+    "object_format": "ELF64 ET_REL AArch64"
+  },
+  "analysis_stack": {
+    "rea_agents": "6.10.1",
+    "ghidra": "12.2",
+    "auto_re_agent": "0.4.0",
+    "ghidra_ai_bridge": "0.2.0",
+    "pyghidra": "3.2.0",
+    "jpype1": "1.7.1",
+    "python": "3.12.10",
+    "uv": "0.13.10"
+  },
+  "checks": {
+    "rea_and_bridge_compose_config": "PASS",
+    "pinned_clang_version": "PASS",
+    "fixture_repeat_build": "PASS",
+    "aarch64_elf_inspection": "PASS",
+    "ghidra_headless_import": "PASS",
+    "bridge_json_export": "PASS",
+    "reagent_doctor": "PASS",
+    "bounded_plan": "PASS",
+    "bounded_reverse_invocation": "COMPLETED_WITH_REJECTED_CANDIDATE"
+  },
+  "candidate_review": {
+    "selected_functions": 1,
+    "function": "nx809j_fixture_accumulate",
+    "reagent_status": "accepted",
+    "objective_checker": "PASS",
+    "candidate_validation": "UNKNOWN",
+    "validation_enabled": false,
+    "validation_checks": [],
+    "candidate_sha256": "5ed3e4dab205398f0e7c9c236c7bb2b33c256c4c6a459045111d77c0f59b7683",
+    "semantic_review": "FAIL",
+    "reason": "The generated candidate increments the pointer before dereferencing. The AArch64 object uses a post-indexed ldr w10,[x0],#0x4, which loads from the original pointer before incrementing. The candidate can skip the first element and read past the end.",
+    "promotion": "REJECTED"
+  },
+  "limitations": [
+    "The REA load-image provider does not independently verify ELF content; Ghidra import and export are evidence of the analysis path only.",
+    "This synthetic fixture does not validate a production driver, full kernel build, ABI compatibility, or physical-device behavior.",
+    "Do not interpret ReAgent acceptance or model checker PASS as semantic proof when candidate validation is UNKNOWN."
+  ]
+}

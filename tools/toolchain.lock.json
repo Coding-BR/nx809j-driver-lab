@@ -6,10 +6,17 @@
     "location": "NX809J_KERNEL_ROOT (mounted read-only at /workspace/kernel)"
   },
   "kernel_build_compiler": {
-    "status": "declared_revision_verified_binary_absent",
+    "status": "archive_and_compiler_verified_reproducible_fixture",
     "compiler": "Android Clang/LLVM",
     "revision": "r536225",
     "upstream_source": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+/refs/heads/main/clang-r536225/",
+    "upstream_commit": "70a12c4fe88940ab2b0e6d763492dffa2f07e15a",
+    "archive_url": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/70a12c4fe88940ab2b0e6d763492dffa2f07e15a/clang-r536225.tar.gz",
+    "archive_bytes": 1113345344,
+    "archive_sha256": "cab865c0a32a78af539b3b4f2a9fcc8022e7c4bc2cc7342b3795367a660c0f92",
+    "compiler_binary_sha256": "2603435cc1f030ded14648f6ad19c70fa640c9f4b53aad73a83321753571a4b5",
+    "compiler_reported_version": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1",
+    "compiler_llvm_source_revision": "b3a530ec6537146650e42be89f1089e9a3588460",
     "config_evidence": [
       {
         "path": "kernel_platform/common/build.config.constants",
@@ -33,8 +40,19 @@
       "acceptable_as_kernel_toolchain": false,
       "reason": "Different Clang revision and Windows host binary; must not be treated as equivalent to the target Linux r536225 toolchain."
     },
-    "reproducible_fixture_build": false,
-    "required_next_step": "Obtain and hash the Linux clang-r536225 toolchain pinned by the target build before treating a fixture build as reproducible."
+    "fixture_build": {
+      "source": "tools/reagent/fixture/src/fixture.c",
+      "source_sha256": "8da4f0d754babc3c2e93cd43af855a13964dd78d4955659783d690ad72e8bf68",
+      "arguments": ["--target=aarch64-linux-gnu", "-O1", "-fno-inline", "-fno-pic", "-c"],
+      "object_sha256": "a50f62259fcfbd4715524515851c6b830516185b0c419dfbac3bef7e2ec1bed0",
+      "repeat_object_sha256": "a50f62259fcfbd4715524515851c6b830516185b0c419dfbac3bef7e2ec1bed0",
+      "elf_class": "ELF64",
+      "elf_type": "ET_REL",
+      "machine": "AArch64",
+      "repeated_builds_identical": true
+    },
+    "reproducible_fixture_build": true,
+    "required_next_step": "Configure and review candidate validation commands before driver work; validation UNKNOWN is not an acceptable promotion result."
   },
   "static_re": {
     "host_runtime": {
@@ -76,7 +94,9 @@
       "source": "https://github.com/astral-sh/uv/releases/tag/0.13.10",
       "signed_release_commit_prefix": "e3e7c1e",
       "windows_asset": "uv-x86_64-pc-windows-msvc.zip",
-      "windows_asset_sha256": "297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683"
+      "windows_asset_sha256": "297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683",
+      "linux_asset": "uv-x86_64-unknown-linux-gnu.tar.gz",
+      "linux_asset_sha256": "bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c"
     },
     "reagent": {
       "distribution": "auto-re-agent",
@@ -92,9 +112,17 @@
       "version": "0.2.0",
       "source": "https://github.com/Dryxio/ghidra-bridge",
       "pypi_provenance_commit": "8d2bc22aa6498eaa7178957c2c9babef1d75d03d",
-      "wheel_sha256": "7be3c7d11e10367231f0aee12085afec24a89d8c2ccc3547d06b260898138779"
+      "wheel_sha256": "7be3c7d11e10367231f0aee12085afec24a89d8c2ccc3547d06b260898138779",
+      "extras": ["headless"],
+      "headless_dependencies": {
+        "pyghidra": "3.2.0",
+        "JPype1": "1.7.1",
+        "packaging": "26.4"
+      }
     },
     "provider": "authenticated local Codex CLI; no API key in project configuration",
+    "default_model": "gpt-5.6-terra",
+    "model_availability_note": "The selected model must be enabled for the contributor's ChatGPT account and installed Codex CLI.",
     "bounded_protocol": {
       "first_target": "synthetic fixture",
       "plan_max_depth": 2,
