@@ -28,11 +28,13 @@ Create a Git-based Docker Compose application in the `NX809J Driver Lab` project
 
 - Public repository: `https://github.com/Coding-BR/nx809j-driver-lab`
 - Branch: `main`
-- Docker Compose location: `/docker-compose.vps.yml`
+- Docker Compose location: `/docker-compose.coolify.yml`
 - Compose deployment mode: `Raw (deploy file as-is)`
 - No database password variable in Coolify; the Compose file reads the existing server-only `.env` file through a read-only secret mount.
 
-Raw mode is required because this file owns its Traefik labels, the internal PostgreSQL network, the stable Compose project name, and explicit volume names. The deployment must reuse the existing project `nx809j-redmagic` and named volumes `nx809j-redmagic-postgres` and `nx809j-redmagic-evidence`. Do not run `docker compose down -v` during adoption. The `data/legacy-import.json` file is intentionally excluded from Git and remains at the server path mounted above.
+This Coolify-specific Compose file deploys only the Hub. PostgreSQL remains the existing service on `nx809j-redmagic-data`; the Hub resolves it as `db` and reuses the existing `nx809j-redmagic-evidence` volume. The Compose file marks the Hub with `COOLIFY_RESOURCE_UUID` so Coolify can track the raw deployment, and it owns the Traefik labels because raw mode leaves proxy configuration to the file. Do not start the PostgreSQL service from `docker-compose.vps.yml` through this Coolify resource: Coolify assigns its own Compose project name, and starting another database would attach a second PostgreSQL process to the live data volume. Do not run `docker compose down -v` during adoption. The `data/legacy-import.json` file is intentionally excluded from Git and remains at the server path mounted above.
+
+The older standalone deployment uses `docker-compose.vps.yml` to create both Hub and PostgreSQL. Once the Hub is healthy in Coolify, remove only the old standalone Hub container. Keep the existing database container, PostgreSQL volume, evidence volume, internal network, server `.env`, and metadata snapshot.
 
 The custom host name and HTTP-to-HTTPS redirect are provided by the Compose Traefik labels. Do not add a second Coolify-managed domain route for the same host while using raw mode.
 

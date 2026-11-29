@@ -1,0 +1,57 @@
+services:
+  hub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      LAB_ENABLE_MCP: "false"
+      LAB_DB_PASSWORD_FILE: /run/secrets/server-env
+      LAB_IMPORT_FILE: /app/data/legacy-import.json
+      LAB_EVIDENCE_ROOT: /var/lib/nx809j/evidence
+    group_add:
+      - "1001"
+    secrets:
+      - server-env
+    volumes:
+      - /home/ubuntu/nx809j-driver-lab-redmagic/data:/app/data:ro
+      - nx809j-redmagic-evidence:/var/lib/nx809j/evidence
+    restart: unless-stopped
+    networks:
+      - data
+      - coolify
+    labels:
+      coolify.managed: "true"
+      coolify.applicationUuid: "${COOLIFY_RESOURCE_UUID:?Coolify resource UUID is required}"
+      coolify.type: application
+      traefik.enable: "true"
+      traefik.docker.network: coolify
+      traefik.http.routers.nx809j-redmagic.rule: Host(`redmagic.idealcreative.com.br`)
+      traefik.http.routers.nx809j-redmagic.entrypoints: https
+      traefik.http.routers.nx809j-redmagic.tls: "true"
+      traefik.http.routers.nx809j-redmagic.tls.certresolver: letsencrypt
+      traefik.http.routers.nx809j-redmagic.service: nx809j-redmagic
+      traefik.http.routers.nx809j-redmagic-http.rule: Host(`redmagic.idealcreative.com.br`)
+      traefik.http.routers.nx809j-redmagic-http.entrypoints: http
+      traefik.http.routers.nx809j-redmagic-http.middlewares: nx809j-redmagic-https
+      traefik.http.routers.nx809j-redmagic-http.service: nx809j-redmagic
+      traefik.http.middlewares.nx809j-redmagic-https.redirectscheme.scheme: https
+      traefik.http.services.nx809j-redmagic.loadbalancer.server.port: "8080"
+
+volumes:
+  nx809j-redmagic-evidence:
+    external: true
+    name: nx809j-redmagic-evidence
+
+secrets:
+  server-env:
+    file: /home/ubuntu/nx809j-driver-lab-redmagic/.env
+
+networks:
+  data:
+    name: nx809j-redmagic-data
+    external: true
+  coolify:
+    name: coolify
+    external: true
