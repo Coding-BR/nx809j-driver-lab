@@ -5,6 +5,37 @@
     "version": "Linux 6.12.23",
     "location": "NX809J_KERNEL_ROOT (mounted read-only at /workspace/kernel)"
   },
+  "kernel_build_compiler": {
+    "status": "declared_revision_verified_binary_absent",
+    "compiler": "Android Clang/LLVM",
+    "revision": "r536225",
+    "upstream_source": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+/refs/heads/main/clang-r536225/",
+    "config_evidence": [
+      {
+        "path": "kernel_platform/common/build.config.constants",
+        "sha256": "c0c28955e4fe2c38c76c1bd4a822a2c55ac06f03f3aab20782f3f9ee04f1192d",
+        "setting": "CLANG_VERSION=r536225"
+      },
+      {
+        "path": "kernel_platform/common/build.config.common",
+        "sha256": "110150b1d6f60697d8fa9518c5e2f7aede4132199f7da7e01defc92240f72595",
+        "setting": "CLANG_PREBUILT_BIN=prebuilts/clang/host/linux-x86/clang-${CLANG_VERSION}/bin"
+      }
+    ],
+    "expected_binary": "kernel_platform/common/prebuilts/clang/host/linux-x86/clang-r536225/bin/clang",
+    "expected_binary_present_in_official_tree": false,
+    "host_candidate": {
+      "distribution": "Android NDK r28c (28.2.13676358)",
+      "clang_version": "19.0.1",
+      "clang_revision": "r530567e",
+      "target": "x86_64-w64-windows-gnu",
+      "binary_sha256": "7d31c6f6fad98987b6c9d21b800afaa8b3e37f052e94aaddc941d42ff2a35579",
+      "acceptable_as_kernel_toolchain": false,
+      "reason": "Different Clang revision and Windows host binary; must not be treated as equivalent to the target Linux r536225 toolchain."
+    },
+    "reproducible_fixture_build": false,
+    "required_next_step": "Obtain and hash the Linux clang-r536225 toolchain pinned by the target build before treating a fixture build as reproducible."
+  },
   "static_re": {
     "host_runtime": {
       "node": "24.22.1",

@@ -1,0 +1,540 @@
+{
+  "schema": "nx809j.official-tree-content-provenance.v1",
+  "generated_utc": "2026-11-29T07:15:12+00:00",
+  "decision": "PARTIAL_CONTENT_MATCH",
+  "scope": {
+    "official_root_label": "NX809J_Android16_kernel(6.12.23)",
+    "official_root_git_metadata_present": false,
+    "reference_commit": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "reference_remote": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube.git",
+    "remote_branch": "main",
+    "remote_branch_tip": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "remote_branch_matches_commit": true,
+    "reference_checkout_dirty": true,
+    "reference_checkout_dirty_entry_count": 51,
+    "hashes_commit_blobs_not_worktree": true,
+    "official_tree_writes": false,
+    "reference_checkout_writes": false
+  },
+  "official_tree_manifest": {
+    "path_count": 100871,
+    "regular_file_and_symlink_bytes": 3795696455,
+    "content_tree_sha256": "c0071bb4138287d8a04469c1a9b0f1aeb65d11b7b85e309f7c09b812ac82685a",
+    "tree_hash_definition": "SHA256 over sorted UTF-8 relative path, entry type, size, and content SHA-256 records; excludes permissions and directory timestamps.",
+    "hash_coverage_complete": true,
+    "read_error_count": 0,
+    "changed_during_scan_count": 0
+  },
+  "comparison": {
+    "official_paths_exactly_matching_commit_blob": 95735,
+    "official_paths_with_size_difference": 188,
+    "official_paths_with_same_size_but_different_content": 1,
+    "official_paths_absent_from_reference_commit": 4947,
+    "official_paths_with_file_type_difference": 59,
+    "reference_blob_path_count": 201550,
+    "per_top_level": {
+      "external": {
+        "exact_git_blob_match_count": 1319,
+        "file_type_difference_count": 2,
+        "not_in_reference_count": 7,
+        "official_path_count": 1366,
+        "size_difference_count": 40
+      },
+      "kernel": {
+        "exact_git_blob_match_count": 468,
+        "not_in_reference_count": 3332,
+        "official_path_count": 3800
+      },
+      "kernel_platform": {
+        "exact_git_blob_match_count": 85590,
+        "file_type_difference_count": 50,
+        "not_in_reference_count": 1541,
+        "official_path_count": 87210,
+        "size_difference_count": 79
+      },
+      "vendor": {
+        "content_difference_count": 1,
+        "exact_git_blob_match_count": 8358,
+        "file_type_difference_count": 7,
+        "not_in_reference_count": 67,
+        "official_path_count": 8495,
+        "size_difference_count": 69
+      }
+    },
+    "samples": {
+      "not_in_reference": [],
+      "size_difference": [
+        {
+          "path": "external/iproute2/include/linux/xfrm.h",
+          "official_type": "file",
+          "official_size": 11757,
+          "official_sha256": "a1d33ee54cc1bb1122a28b56644d58e84e2c9ab01cf5cc439baa5e6a6a129ce2",
+          "reference_mode": "120000",
+          "reference_size": 20,
+          "reference_blob_oid": "f43ae1b45d2ef5a9a843a57c430ea32fc891946d"
+        },
+        {
+          "path": "external/iptables/extensions/libip6t_hl.c",
+          "official_type": "file",
+          "official_size": 2837,
+          "official_sha256": "9f96fd0e2be6ee147385319a37eeb699a3f1fb61510c830857e8d02ada531942",
+          "reference_mode": "100644",
+          "reference_size": 3417,
+          "reference_blob_oid": "37922f6fe0b02f7913d2cc2880153619b122f5cc"
+        },
+        {
+          "path": "external/iptables/extensions/libip6t_hl.man",
+          "official_type": "file",
+          "official_size": 589,
+          "official_sha256": "1928cf95590230fe407eb30f936e0850796f6751abc23e46bb85803c88d1be01",
+          "reference_mode": "100644",
+          "reference_size": 307,
+          "reference_blob_oid": "dfbfaf890f082608b259ea89856967a00e36aaf1"
+        },
+        {
+          "path": "external/iptables/extensions/libip6t_hl.t",
+          "official_type": "file",
+          "official_size": 257,
+          "official_sha256": "18b883aef8c7c97b6548faa5a4e38bcb4d1ccfd33425485f28e8d5d1411c1314",
+          "reference_mode": "100644",
+          "reference_size": 178,
+          "reference_blob_oid": "b02816afb827be46740b062606cb30bd0071b26d"
+        },
+        {
+          "path": "external/iptables/extensions/libipt_ttl.c",
+          "official_type": "file",
+          "official_size": 2856,
+          "official_sha256": "ca2c2eea632e9eafcb046ee6d56b444b28d7495345eb25f660f3d86fbbdb48cc",
+          "reference_mode": "100644",
+          "reference_size": 3676,
+          "reference_blob_oid": "86ba554ef92a87e068861690b6f7cfe925e57ed3"
+        },
+        {
+          "path": "external/iptables/extensions/libipt_ttl.man",
+          "official_type": "file",
+          "official_size": 619,
+          "official_sha256": "1870276f8682af0396b2a436dd85a738141af81be9bea7300944b651db43b7a7",
+          "reference_mode": "100644",
+          "reference_size": 297,
+          "reference_blob_oid": "1f322779e14284fb343aa54e6f399b4f27972f24"
+        },
+        {
+          "path": "external/iptables/extensions/libipt_ttl.t",
+          "official_type": "file",
+          "official_size": 275,
+          "official_sha256": "730844da72ca069384d292d55a269b29a1b1efe90503af920682434091768d5a",
+          "reference_mode": "100644",
+          "reference_size": 485,
+          "reference_blob_oid": "ebe5b3a21a2689b41b8799a438da47f4bb0d24e0"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_CONNMARK.man",
+          "official_type": "file",
+          "official_size": 336,
+          "official_sha256": "bc46fbe7ab5428c06c404807948e2ee9dcde1d3a25606cf47519dc3392f9c0bb",
+          "reference_mode": "100644",
+          "reference_size": 2201,
+          "reference_blob_oid": "ccd7da61f040c1da563ff7d43948bcea139894eb"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_DSCP.man",
+          "official_type": "file",
+          "official_size": 425,
+          "official_sha256": "b530365f6d57bb68a9e4ab776c76b23a8e07be6bf10484d95af3d2e5702e1477",
+          "reference_mode": "100644",
+          "reference_size": 343,
+          "reference_blob_oid": "5385c97a9750278a939ffb4e2cb6d48196d39ecc"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_DSCP.txlate",
+          "official_type": "file",
+          "official_size": 263,
+          "official_sha256": "740746978c67c04ebd9ae9960180e6396a9ef4b3aacc05df93d1cb8f0ce75657",
+          "reference_mode": "100644",
+          "reference_size": 218,
+          "reference_blob_oid": "f7801a8362151fb29b6ed675f34b5d860662c185"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_MARK.c",
+          "official_type": "file",
+          "official_size": 3969,
+          "official_sha256": "7dad3ef0566aac405c93ccb4799d156aadbd07f22eca504b32d96caa0b7c38b5",
+          "reference_mode": "100644",
+          "reference_size": 10198,
+          "reference_blob_oid": "703d894f233d988c73328fe80971d26192b6aadb"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_MARK.txlate",
+          "official_type": "file",
+          "official_size": 265,
+          "official_sha256": "39c8937e6850e210af328dcbc867163b773d43eb59f97284845fc93d2498c40f",
+          "reference_mode": "100644",
+          "reference_size": 1705,
+          "reference_blob_oid": "cef8239a599f50596ccbf01e987561ca58b91171"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_RATEEST.man",
+          "official_type": "file",
+          "official_size": 3716,
+          "official_sha256": "8c98db749960fa61ae32d9650367fe78f707883e3a4b632635e338a5705d3643",
+          "reference_mode": "100644",
+          "reference_size": 506,
+          "reference_blob_oid": "37de7599cfee45f98e01edbdc2a9ae56bb232421"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_SET.c",
+          "official_type": "file",
+          "official_size": 21037,
+          "official_sha256": "e3b46ce38f0f5482897feb14eb671bb28170717856b2514a035559d868e7cf23",
+          "reference_mode": "100644",
+          "reference_size": 16499,
+          "reference_blob_oid": "2a7640a07efc3ec4000978482f95849d22759fb4"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_TCPMSS.t",
+          "official_type": "file",
+          "official_size": 430,
+          "official_sha256": "7365de0a929fc713a0b003a392908436e5b7ddb0165186e6df298b080749feda",
+          "reference_mode": "100644",
+          "reference_size": 251,
+          "reference_blob_oid": "b3639cc17a93507aa11fefc791013322dba71857"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_TOS.c",
+          "official_type": "file",
+          "official_size": 4109,
+          "official_sha256": "6005ab719133656fe0c2aa1a4453530e46d5058889f00596d06faf182b3f8019",
+          "reference_mode": "100644",
+          "reference_size": 7325,
+          "reference_blob_oid": "4fc849bd2468b8e6affac305639d151edc9becb5"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_TOS.t",
+          "official_type": "file",
+          "official_size": 548,
+          "official_sha256": "1a85ad8a6aa502d01c5872e3b4851183f096cbaa560e5bc1682a314a604fafc6",
+          "reference_mode": "100644",
+          "reference_size": 763,
+          "reference_blob_oid": "9f8e33fda71160ff8b7608fe45b579b832297499"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_connmark.c",
+          "official_type": "file",
+          "official_size": 20039,
+          "official_sha256": "bf46ea34e2870cc38ac305f4f95ed87b894ead34bc8d2ee4c94cbd1e063c854d",
+          "reference_mode": "100644",
+          "reference_size": 5103,
+          "reference_blob_oid": "cb4264e5f7720f75638aeed41b1db5ef7b01dc80"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_connmark.t",
+          "official_type": "file",
+          "official_size": 392,
+          "official_sha256": "08546ff7e62188f74d087b4413777dfb7c0c1ec400af20ec219358cbbbf719b0",
+          "reference_mode": "100644",
+          "reference_size": 336,
+          "reference_blob_oid": "353970a8995f6e6a7cfc9371bbed9a721348f9f6"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_connmark.txlate",
+          "official_type": "file",
+          "official_size": 1177,
+          "official_sha256": "1b5b47886d84a0b01edcc50a4d0f56b72a2edee1448acdcdf6adc5b6fb42d9b2",
+          "reference_mode": "100644",
+          "reference_size": 664,
+          "reference_blob_oid": "e7bfd721ca9929511b4ae51e846c7285abf8c301"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_dscp.c",
+          "official_type": "file",
+          "official_size": 3773,
+          "official_sha256": "03ff83d3e5b07ad72eacce58affd37a8a70b4eaefd6e5ea9dc8841171657ff60",
+          "reference_mode": "100644",
+          "reference_size": 3893,
+          "reference_blob_oid": "d5c732363bd223c19c38618ae13b56734bb6afea"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_dscp.t",
+          "official_type": "file",
+          "official_size": 400,
+          "official_sha256": "8bfb370d1ec5a3718c86df4dff554de90df3c46b858ee16fd31d1944debedb6d",
+          "reference_mode": "100644",
+          "reference_size": 321,
+          "reference_blob_oid": "e010190661ae8ff05bd7927fa33801906b33b0c3"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_mark.man",
+          "official_type": "file",
+          "official_size": 1227,
+          "official_sha256": "36925184b42762d7866ec101b13e3cca23bd080cfda9b980f71ed111e8f84348",
+          "reference_mode": "100644",
+          "reference_size": 331,
+          "reference_blob_oid": "264b17dff64236dec4977a5434856e58164f37fe"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_mark.t",
+          "official_type": "file",
+          "official_size": 287,
+          "official_sha256": "a628f9bd9a437cd85700289cf833153d869fabff591b9d16db5ba2eb7d2e6a1f",
+          "reference_mode": "100644",
+          "reference_size": 243,
+          "reference_blob_oid": "b8dc3cb31aecca4c2b0fd33a4386ebe03b3222c0"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_rateest.c",
+          "official_type": "file",
+          "official_size": 4627,
+          "official_sha256": "430bee199582412e41eac90f0620f44aa22fd75a14b53dc2a5d1949446a4b766",
+          "reference_mode": "100644",
+          "reference_size": 11829,
+          "reference_blob_oid": "fb244121fafe29ce96f7ce133b97b884049321c7"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_rateest.t",
+          "official_type": "file",
+          "official_size": 110,
+          "official_sha256": "6ab08d85c0e6a9bc87f47eec11505e3672dec7a486a4766c121ed8021e5b83c0",
+          "reference_mode": "100644",
+          "reference_size": 1434,
+          "reference_blob_oid": "c5158614f46a3db062d34a45e18d7eb85dd90be8"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_set.man",
+          "official_type": "file",
+          "official_size": 1580,
+          "official_sha256": "d837fe3e5c931528ed5a34ad3c37f95e9c2986dc87dfd08f6b807868257c910c",
+          "reference_mode": "100644",
+          "reference_size": 2864,
+          "reference_blob_oid": "5c6f64e386fe1d9a409e594eccb49a75a8db244d"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_set.t",
+          "official_type": "file",
+          "official_size": 85,
+          "official_sha256": "d192a65fa12003e582a0a7b7eede6ce95cdb40cde48e4782d1cf9242ddbd51bf",
+          "reference_mode": "100644",
+          "reference_size": 116,
+          "reference_blob_oid": "dd9e9f175b5f8b77f22ec06e684064f86551a5e3"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_tcpmss.c",
+          "official_type": "file",
+          "official_size": 3870,
+          "official_sha256": "7533adfcc3111d147f84724814f94531f9612cfbc672070fd6a32572517f2f9a",
+          "reference_mode": "100644",
+          "reference_size": 2408,
+          "reference_blob_oid": "61b853d19aca9b4b916e3b97ef4e8a2811c77f04"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_tcpmss.man",
+          "official_type": "file",
+          "official_size": 1763,
+          "official_sha256": "4abd4f03e4d195e59bb3c2a4e99c3648f3a13e28e432f53d5ad740e37cd72719",
+          "reference_mode": "100644",
+          "reference_size": 411,
+          "reference_blob_oid": "8253c363418f818aa5350876a6f7ab9ca3e47a5e"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_tcpmss.txlate",
+          "official_type": "file",
+          "official_size": 370,
+          "official_sha256": "2cff752b55b02f1e64809c396937ffa7ad4ceaf7659b523bc99dc91874850c45",
+          "reference_mode": "100644",
+          "reference_size": 487,
+          "reference_blob_oid": "82475e67029dbe3a69b9cc4480d89825fa3ea284"
+        },
+        {
+          "path": "external/iptables/extensions/libxt_tos.man",
+          "official_type": "file",
+          "official_size": 1716,
+          "official_sha256": "999a4d3531dbd1ca207ba7f566612ef2f5bc0ce3a7b01fb325732a6bc005f9b7",
+          "reference_mode": "100644",
+          "reference_size": 625,
+          "reference_blob_oid": "ae73e63b939186c4cab97e473d6755f040c3009b"
+        },
+        {
+          "path": "external/iptables/include/linux/netfilter/xt_RATEEST.h",
+          "official_type": "file",
+          "official_size": 774,
+          "official_sha256": "1e6a98554e602448b7fd5841017e598a6c4611ddcfe7d8560195ede9032bee78",
+          "reference_mode": "100644",
+          "reference_size": 305,
+          "reference_blob_oid": "6605e20ad8cf0ccf8052f6502a8bf51dcd49ec1b"
+        },
+        {
+          "path": "external/iptables/include/linux/netfilter/xt_connmark.h",
+          "official_type": "file",
+          "official_size": 199,
+          "official_sha256": "e15d96fe80c7dbe980e0620920161e667af83993399e7cbb74f30957088ea204",
+          "reference_mode": "100644",
+          "reference_size": 646,
+          "reference_blob_oid": "41b578ccd03b847d388d9a69248a542f4824efcc"
+        },
+        {
+          "path": "external/iptables/include/linux/netfilter/xt_dscp.h",
+          "official_type": "file",
+          "official_size": 634,
+          "official_sha256": "9f80c3345c6d2ceab4a1357c9b7aca2bc3746811ed4b7dcee928051af28be443",
+          "reference_mode": "100644",
+          "reference_size": 638,
+          "reference_blob_oid": "15f8932ad5ce64ea4adceaa6dd764dda9c233bf6"
+        },
+        {
+          "path": "external/iptables/include/linux/netfilter/xt_mark.h",
+          "official_type": "file",
+          "official_size": 121,
+          "official_sha256": "4ef7695925384d828e3a81261fa45db8b21bda535a3e7bf6ac1d680ee9b764bf",
+          "reference_mode": "100644",
+          "reference_size": 197,
+          "reference_blob_oid": "ecadc40d5cdedcfc3ec4b17ecdc8273c46395316"
+        },
+        {
+          "path": "external/iptables/include/linux/netfilter/xt_tcpmss.h",
+          "official_type": "file",
+          "official_size": 172,
+          "official_sha256": "db74da24680cb2f5394717bafe8b1e14198d2eccb6ecb75c01c34a514ede1f40",
+          "reference_mode": "100644",
+          "reference_size": 190,
+          "reference_blob_oid": "fbac56b9e667ec7784d2c3545ba01122fb28a8d4"
+        },
+        {
+          "path": "external/iptables/include/linux/netfilter_ipv4/ipt_ttl.h",
+          "official_type": "file",
+          "official_size": 312,
+          "official_sha256": "739c2ea7211434fa528dae11d48149fe55fbeba61408360c3e1a858d3bbc1a2c",
+          "reference_mode": "100644",
+          "reference_size": 368,
+          "reference_blob_oid": "37bee44424860f19e801f1d431b93c9facf3e1cf"
+        },
+        {
+          "path": "external/iptables/include/linux/netfilter_ipv6/ip6t_hl.h",
+          "official_type": "file",
+          "official_size": 345,
+          "official_sha256": "a7900c5e344997b9b4a76d7d532eadbe0996cdb7ef328eba94447671f9ab3efd",
+          "reference_mode": "100644",
+          "reference_size": 395,
+          "reference_blob_oid": "6e76dbc6c19aa0c7f0d15205535501f0035acdcb"
+        },
+        {
+          "path": "external/iptables/iptables/NOTICE",
+          "official_type": "file",
+          "official_size": 20091,
+          "official_sha256": "172bfbd9f55e9d188b9520646f208c8b4432fb5d4ffd7a05adffe94e368c43db",
+          "reference_mode": "120000",
+          "reference_size": 9,
+          "reference_blob_oid": "7e1b82f6e6a127bf52ee50d47173841995cd1ca2"
+        },
+        {
+          "path": "kernel_platform/common/Documentation/Changes",
+          "official_type": "file",
+          "official_size": 15628,
+          "official_sha256": "49d6d33b106d5d5b927a179e9fcd574384dd2fc76a0c2c65837dc48158789b31",
+          "reference_mode": "120000",
+          "reference_size": 19,
+          "reference_blob_oid": "7564ae1682bae84b10e025026dcd080e34dc98ce"
+        },
+        {
+          "path": "kernel_platform/common/arch/arm/boot/dts/allwinner/sun8i-a23-ippo-q8h-v1.2.dts",
+          "official_type": "file",
+          "official_size": 2557,
+          "official_sha256": "fc5ca5befd41abb6ba0d7429a114926abe29b1871860832af1d5787428b94840",
+          "reference_mode": "120000",
+          "reference_size": 23,
+          "reference_blob_oid": "c2f22fc3381107322545a350fa5b9620ba8647af"
+        },
+        {
+          "path": "kernel_platform/common/arch/arm/boot/dts/allwinner/sun8i-a23-ippo-q8h-v5.dts",
+          "official_type": "file",
+          "official_size": 2557,
+          "official_sha256": "fc5ca5befd41abb6ba0d7429a114926abe29b1871860832af1d5787428b94840",
+          "reference_mode": "120000",
+          "reference_size": 23,
+          "reference_blob_oid": "c2f22fc3381107322545a350fa5b9620ba8647af"
+        },
+        {
+          "path": "kernel_platform/common/arch/arm/boot/dts/allwinner/sun8i-a33-et-q8-v1.6.dts",
+          "official_type": "file",
+          "official_size": 2249,
+          "official_sha256": "46871a883c8bad125418b630ed78837f7b244c5d1386326f7fc8010b7852f535",
+          "reference_mode": "120000",
+          "reference_size": 23,
+          "reference_blob_oid": "4519fd791a8f9077bfb769c88027b0b0df47f627"
+        },
+        {
+          "path": "kernel_platform/common/arch/arm/boot/dts/allwinner/sun8i-a33-ippo-q8h-v1.2.dts",
+          "official_type": "file",
+          "official_size": 2249,
+          "official_sha256": "46871a883c8bad125418b630ed78837f7b244c5d1386326f7fc8010b7852f535",
+          "reference_mode": "120000",
+          "reference_size": 23,
+          "reference_blob_oid": "4519fd791a8f9077bfb769c88027b0b0df47f627"
+        },
+        {
+          "path": "kernel_platform/common/arch/arm64/boot/dts/renesas/r9a07g054l2-smarc-cru-csi-ov5645.dtso",
+          "official_type": "file",
+          "official_size": 518,
+          "official_sha256": "9b1e9436027e800a3089a47d0b94504fbfc3af48dcab5c74173613b6c2b61b6b",
+          "reference_mode": "120000",
+          "reference_size": 37,
+          "reference_blob_oid": "0f175341d3ed3d515b656aa58a9c28fdbbfb001c"
+        },
+        {
+          "path": "kernel_platform/common/arch/arm64/tools/syscall_64.tbl",
+          "official_type": "file",
+          "official_size": 17237,
+          "official_sha256": "8872daa692005172eccfee147ee38591ce2c005103026ea33a049f044418d41d",
+          "reference_mode": "120000",
+          "reference_size": 28,
+          "reference_blob_oid": "63135cf34b6595a4a656e4939839ed4912a77082"
+        },
+        {
+          "path": "kernel_platform/common/arch/powerpc/configs/kvm_guest.config",
+          "official_type": "file",
+          "official_size": 702,
+          "official_sha256": "6c7c33b7a049f81af6117964758ebb7213a7f0f181c7b4a3d9a8978a7cba1b24",
+          "reference_mode": "120000",
+          "reference_size": 40,
+          "reference_blob_oid": "a5f7a2fa74ef089fb1b2c0451a70100cf2b8da58"
+        },
+        {
+          "path": "kernel_platform/common/drivers/Kconfig",
+          "official_type": "file",
+          "official_size": 4063,
+          "official_sha256": "7b1b5b56831c26a302f77f225bcb9a210a679b93aae47ab1f08f5bd7cf066795",
+          "reference_mode": "100644",
+          "reference_size": 4097,
+          "reference_blob_oid": "8b7e750f515dd0dc03351012d1a7e348940ff450"
+        },
+        {
+          "path": "kernel_platform/common/drivers/Makefile",
+          "official_type": "file",
+          "official_size": 5504,
+          "official_sha256": "05ad8e0e0448b9247f5f15ba02b6ec138e3185cfeb7e5630d1ab63e9116e219d",
+          "reference_mode": "100644",
+          "reference_size": 5536,
+          "reference_blob_oid": "ecac01f87b12afd0f16a0537f67e96ef2a82c32b"
+        }
+      ],
+      "content_difference": [
+        {
+          "path": "vendor/qcom/opensource/mm-drivers/hw_fence/include/hw_fence_drv_interop.h",
+          "official_type": "file",
+          "official_size": 3660,
+          "official_sha256": "f6f2d09c5a56a960198459e9150f54f4d6cfd9e6968e1583697ff4eaf52e0da9",
+          "reference_mode": "100644",
+          "reference_size": 3660,
+          "reference_blob_oid": "89f598d30cca6c860b0efd7b0d183b280acffaf4"
+        }
+      ],
+      "read_error": []
+    }
+  },
+  "interpretation": "An exact blob match proves byte identity for that path at the selected commit. It does not prove the extracted tree is complete, legally redistributable, or originated from that commit. Any path not matched remains outside the provenance claim.",
+  "tooling": {
+    "script_path": "tools/migration/verify_official_tree_content_against_git.py",
+    "script_sha256": "c47baaa59add169fdea53683caad7158170e9b137d49d1cbf24767b49c459b7d",
+    "python_version": "3.12.10",
+    "git_version": "git version 2.56.1.windows.1",
+    "started_utc": "2026-11-29T06:42:36+00:00"
+  }
+}

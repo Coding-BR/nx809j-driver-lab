@@ -78,6 +78,47 @@ python tools/migration/compare_official_root_to_reference_commit.py `
   --output docs/migration/official-root-reference-comparison-<date>.json
 ```
 
+## Full content provenance check
+
+[`official-tree-content-provenance-2026-11-29.json`](official-tree-content-provenance-2026-11-29.json)
+records a read-only, per-file Git blob comparison against the immutable public
+kernel commit. Unlike the path/size scan above, it reads every file in the
+extracted tree, computes a deterministic SHA-256 tree fingerprint, and checks
+same-path bytes against the selected commit's blob ID. It reads Git objects,
+not the dirty reference worktree, and writes only the small JSON report.
+
+An exact blob match proves that particular path's bytes occur in that commit.
+Even if every extracted path matches, that does not prove the extraction is
+complete or that the commit was the bundle's recorded origin; extra files and
+the unrecorded extraction history remain explicit. A mismatch stays outside
+the provenance claim and must be traced before source migration.
+
+The completed scan returned `PARTIAL_CONTENT_MATCH`: all 100,871 official
+paths were hashed with zero read errors and zero files changing during the
+scan. Of these, 95,735 match a blob in the commit exactly, 188 have a size
+difference (59 also differ in file type), one has the same size but different
+content, and 4,947 are absent from the reference commit. The same-size content
+mismatch is `vendor/qcom/opensource/mm-drivers/hw_fence/include/hw_fence_drv_interop.h`:
+the reference declares `h_synx` as `u64`, while the official tree declares it
+as `u32`. The official-tree content fingerprint is
+`c0071bb4138287d8a04469c1a9b0f1aeb65d11b7b85e309f7c09b812ac82685a`.
+The selected commit `efee6f411184886b0fbdaf63fc9db36b3ed96036` matched remote
+`main` during the scan; Git objects from that commit were used even though the
+local reference checkout is dirty. The official tree therefore remains
+**unproven as a complete extraction or as originating from that commit**.
+No source migration or automatic mapping is authorized by these matches.
+
+Reproduce with a new output path:
+
+```powershell
+python tools/migration/verify_official_tree_content_against_git.py `
+  --reference-root <public-kernel-git-checkout> `
+  --official-root <NX809J_Android16_kernel(6.12.23)> `
+  --reference <full-commit-id> `
+  --remote-branch main `
+  --output docs/migration/official-tree-content-provenance-<date>.json
+```
+
 ## Existing drivers in the public kernel repository
 
 [`reviews/public-kernel-existing-driver-audit-2026-11-29-v2.json`](reviews/public-kernel-existing-driver-audit-2026-11-29-v2.json)
