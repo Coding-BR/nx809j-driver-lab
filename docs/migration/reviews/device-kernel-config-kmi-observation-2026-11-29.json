@@ -1,0 +1,64 @@
+{
+  "report_schema": "nx809j-device-observation/v1",
+  "report_type": "running-kernel-config-kmi-observation",
+  "generated_utc": "2026-11-29T11:42:30Z",
+  "observation_time_utc": "not captured separately",
+  "method": {
+    "access": "read-only root command through nx809j-driver-lab-mcp",
+    "mcp_commit": "81a7484",
+    "command_pattern": "zcat /proc/config.gz | grep -E <selected CONFIG_* keys>",
+    "exact_filter_preserved": false
+  },
+  "device": {
+    "model": "NX809J",
+    "android_release": "Android 16",
+    "build_variant": "userdebug",
+    "serial": "WITHHELD"
+  },
+  "running_kernel": {
+    "release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "compiler": "Android clang 19.0.1, toolchain base r536225",
+    "clang_source_commit": "b3a530ec6537146650e42be89f1089e9a3588460",
+    "linker": "LLD 19.0.1",
+    "build_timestamp_utc": "2025-07-09T10:22:53Z"
+  },
+  "config_artifact": {
+    "path": "/proc/config.gz",
+    "sha256": "b69f1bdde82c25eaf2b93136181f6ee9a3b52b63f9f34b0a3d0d75619c60f1e2",
+    "readable": true
+  },
+  "observed_config": {
+    "CONFIG_CC_IS_CLANG": "y",
+    "CONFIG_CLANG_VERSION": "190001",
+    "CONFIG_LOCALVERSION": "-4k",
+    "CONFIG_LOCALVERSION_AUTO": "y",
+    "CONFIG_PREEMPT": "y",
+    "CONFIG_IKCONFIG": "y",
+    "CONFIG_IKCONFIG_PROC": "y",
+    "CONFIG_IKHEADERS": "m",
+    "CONFIG_KALLSYMS": "y",
+    "CONFIG_SMP": "y",
+    "CONFIG_CFI_CLANG": "y",
+    "CONFIG_MODULES": "y",
+    "CONFIG_MODULE_UNLOAD": "y",
+    "CONFIG_MODVERSIONS": "y",
+    "CONFIG_EXTENDED_MODVERSIONS": "y",
+    "CONFIG_MODULE_SIG_FORCE": "unset"
+  },
+  "kmi_assessment": {
+    "module_symvers_obtained": false,
+    "candidate_rebuild_ready": false,
+    "decision": "HOLD_FOR_EXACT_KMI_INPUTS",
+    "reason": "The running configuration confirms extended module versioning, but it does not contain exported symbol CRCs. The exact Module.symvers and matching source/build inputs for this kernel are still unavailable."
+  },
+  "limitations": [
+    "No module was loaded, unloaded, or modified during this configuration query.",
+    "The configuration and compiler identity alone do not reproduce the target KMI.",
+    "The exact observation timestamp was not captured separately; generated_utc records report creation time."
+  ],
+  "next_required": [
+    "Locate the exact NX809J kernel build output or authenticated build artifact containing Module.symvers for the running release.",
+    "Match the source revision, configuration, clang/LLD toolchain, and module-signing policy before rebuilding any candidate.",
+    "Re-run the candidate-to-stock CRC comparison before another device load attempt."
+  ]
+}
